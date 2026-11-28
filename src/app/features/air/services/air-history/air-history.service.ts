@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import {ApiConnectService} from '@core/services/api/api-connect.service';
+import { ApiConnectService } from '@core/services/api/api-connect.service';
 
 @Injectable({
   providedIn: 'root',
