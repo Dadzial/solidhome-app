@@ -15,3 +15,61 @@ export interface AirMeasurement {
   pressure: number;
   createdAt?: string;
 }
+
+/**
+ * Odpowiedź zawierająca aktualne dane pogodowe
+ *
+ * @interface WeatherCurrent
+ * @property temperature Temperatura powietrza w stopniach Celsjusza.
+ * @property feelsLike Temperatura odczuwalna w stopniach Celsjusza.
+ * @property humidity Wilgotność powietrza w procentach.
+ * @property pressure Ciśnienie atmosferyczne w hPa.
+ * @property windSpeed Prędkość wiatru w m/s.
+ * @property clouds Zachmurzenie w procentach.
+ * @property condition Ogólna kondycja pogodowa (np. "Clear", "Clouds").
+ * @property description Szczegółowy opis warunków pogodowych (np. "clear sky").
+ * @property icon Kod ikony reprezentującej warunki pogodowe.
+ * @property updatedAt Data i czas ostatniej aktualizacji danych pogodowych w formacie ISO 8601.
+ */
+export interface WeatherCurrent {
+  temperature: number;
+  feelsLike: number;
+  humidity: number;
+  pressure: number;
+  windSpeed: number;
+  clouds: number;
+  condition: string;
+  description: string;
+  icon: string;
+  updatedAt: string;
+}
+
+/**
+ * Pojedynczy slot prognozy pogody (co 3 godziny).
+ *
+ * @interface WeatherForecastItem
+ * @property timestamp Znacznik czasu w formacie UNIX (sekundy od 1970-01-01).
+ * @property dateTime Data i czas prognozy w formacie ISO 8601.
+ * @property temperature Temperatura powietrza w stopniach Celsjusza.
+ * @property condition Ogólna kondycja pogodowa (np. "Clear", "Clouds").
+ * @property icon Kod ikony reprezentującej warunki pogodowe.
+ */
+export interface WeatherForecastItem {
+  timestamp: number;
+  dateTime: string;
+  temperature: number;
+  condition: string;
+  icon: string;
+}
+
+/**
+ * Prognoza pogody (4 najbliższe sloty) z endpointu GET /api/weather/forecast.
+ *
+ * @interface WeatherForecast
+ * @property items Tablica obiektów typu WeatherForecastItem reprezentujących prognozę pogody dla kolejnych 4 slotów co 3 godziny.
+ * @property updatedAt Data i czas ostatniej aktualizacji prognozy pogody w formacie ISO 8601.
+ */
+export interface WeatherForecast {
+  items: WeatherForecastItem[];
+  updatedAt: string;
+}
