@@ -60,6 +60,26 @@ describe('AirPageComponent', () => {
       humidity: 50,
       createdAt: '2026-11-25T20:00:00Z',
     });
+
+    const weatherReq = httpMock.expectOne('/api/weather/current');
+    weatherReq.flush({
+      temperature: 15,
+      feelsLike: 14,
+      humidity: 60,
+      pressure: 1015,
+      windSpeed: 10,
+      clouds: 20,
+      condition: 'Clear',
+      description: 'Bezchmurnie',
+      icon: '01d',
+      updatedAt: '2026-11-25T20:00:00Z',
+    });
+
+    const forecastReq = httpMock.expectOne('/api/weather/forecast');
+    forecastReq.flush({
+      items: [],
+      updatedAt: '2026-11-25T20:00:00Z',
+    });
     await fixture.whenStable();
   });
 

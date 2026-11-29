@@ -1,6 +1,11 @@
 <div
-  class="@container w-full h-full p-4 max-md:p-4 flex flex-col bg-background-secondary rounded-3xl shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] relative"
+  class="@container w-full h-full p-4 max-md:p-4 flex flex-col bg-background-secondary rounded-3xl shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] relative overflow-hidden"
 >
+  <!-- Nakładka błędu — wyświetlana gdy nie udało się pobrać danych pogodowych -->
+  @if (errorMessage(); as errorMsg) {
+    <app-error-overlay [title]="errorMsg" (retry)="onRetry()"></app-error-overlay>
+  }
+
   <div class="flex-1 min-h-0 flex flex-col gap-3">
     <!-- Nagłówek -->
     <div class="flex flex-row items-center justify-between shrink-0">
@@ -24,16 +29,23 @@
     >
       <div class="flex flex-col gap-1.5">
         <div class="flex items-baseline gap-1">
-          <span class="text-headline-h1-36-bold text-text-primary leading-none">14.3</span>
+          <span class="text-headline-h1-36-bold text-text-primary leading-none">
+            {{ currentWeather()?.temperature !== undefined ? currentWeather()?.temperature : '--' }}
+          </span>
           <span class="text-body-24-semibold text-text-primary/50 leading-none">°C</span>
         </div>
-        <span class="text-body-14-medium text-accent">Zachmurzenie umiarkowane</span>
+        <span class="text-body-14-medium text-accent">
+          {{ currentWeather()?.description || '--' }}
+        </span>
         <span class="text-body-12-regular text-text-primary">
-          {{ 'outsideData.feelsLike' | translate }} 12.8 °C
+          {{ 'outsideData.feelsLike' | translate }}
+          {{
+            currentWeather()?.feelsLike !== undefined ? currentWeather()?.feelsLike + ' °C' : '--'
+          }}
         </span>
       </div>
       <svg-icon
-        src="assets/icons/sun.svg"
+        [src]="currentWeatherIcon()"
         [applyClass]="true"
         class="w-14 h-14 text-accent shrink-0"
       ></svg-icon>
@@ -49,7 +61,9 @@
           </span>
         </div>
         <div class="flex items-baseline gap-0.5">
-          <span class="text-body-18-bold text-text-primary leading-none">62</span>
+          <span class="text-body-18-bold text-text-primary leading-none">
+            {{ currentWeather()?.humidity !== undefined ? currentWeather()?.humidity : '--' }}
+          </span>
           <span class="text-body-12-regular text-text-primary/50">%</span>
         </div>
       </div>
@@ -62,7 +76,9 @@
           </span>
         </div>
         <div class="flex items-baseline gap-1">
-          <span class="text-body-18-bold text-text-primary leading-none">1016</span>
+          <span class="text-body-18-bold text-text-primary leading-none">
+            {{ currentWeather()?.pressure !== undefined ? currentWeather()?.pressure : '--' }}
+          </span>
           <span class="text-body-12-regular text-text-primary/50">hPa</span>
         </div>
       </div>
@@ -75,7 +91,9 @@
           </span>
         </div>
         <div class="flex items-baseline gap-1">
-          <span class="text-body-18-bold text-text-primary leading-none">14.4</span>
+          <span class="text-body-18-bold text-text-primary leading-none">
+            {{ currentWeather()?.windSpeed !== undefined ? currentWeather()?.windSpeed : '--' }}
+          </span>
           <span class="text-body-12-regular text-text-primary/50">km/h</span>
         </div>
       </div>
@@ -88,7 +106,9 @@
           </span>
         </div>
         <div class="flex items-baseline gap-0.5">
-          <span class="text-body-18-bold text-text-primary leading-none">40</span>
+          <span class="text-body-18-bold text-text-primary leading-none">
+            {{ currentWeather()?.clouds !== undefined ? currentWeather()?.clouds : '--' }}
+          </span>
           <span class="text-body-12-regular text-text-primary/50">%</span>
         </div>
       </div>
@@ -100,50 +120,21 @@
         {{ 'outsideData.forecast' | translate }}
       </span>
       <div class="grid grid-cols-4 gap-2 flex-1 min-h-0">
-        <div
-          class="bg-background-primary rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5"
-        >
-          <span class="text-body-12-regular text-text-primary">12:00</span>
-          <svg-icon
-            src="assets/icons/sun.svg"
-            [applyClass]="true"
-            class="w-6 h-6 text-accent"
-          ></svg-icon>
-          <span class="text-body-14-medium text-text-primary">14°</span>
-        </div>
-        <div
-          class="bg-background-primary rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5"
-        >
-          <span class="text-body-12-regular text-text-primary">15:00</span>
-          <svg-icon
-            src="assets/icons/sun.svg"
-            [applyClass]="true"
-            class="w-6 h-6 text-accent"
-          ></svg-icon>
-          <span class="text-body-14-medium text-text-primary">16°</span>
-        </div>
-        <div
-          class="bg-background-primary rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5"
-        >
-          <span class="text-body-12-regular text-text-primary">18:00</span>
-          <svg-icon
-            src="assets/icons/weather.svg"
-            [applyClass]="true"
-            class="w-6 h-6 text-accent"
-          ></svg-icon>
-          <span class="text-body-14-medium text-text-primary">13°</span>
-        </div>
-        <div
-          class="bg-background-primary rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5"
-        >
-          <span class="text-body-12-regular text-text-primary">21:00</span>
-          <svg-icon
-            src="assets/icons/moon.svg"
-            [applyClass]="true"
-            class="w-6 h-6 text-accent"
-          ></svg-icon>
-          <span class="text-body-14-medium text-text-primary">10°</span>
-        </div>
+        @for (item of forecastItems(); track item.timestamp) {
+          <div
+            class="bg-background-primary rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5"
+          >
+            <span class="text-body-12-regular text-text-primary">
+              {{ formatForecastTime(item.dateTime) }}
+            </span>
+            <svg-icon
+              [src]="getWeatherIcon(item.icon)"
+              [applyClass]="true"
+              class="w-6 h-6 text-accent"
+            ></svg-icon>
+            <span class="text-body-14-medium text-text-primary"> {{ item.temperature }}° </span>
+          </div>
+        }
       </div>
     </div>
 
@@ -154,7 +145,7 @@
       <span class="text-body-12-medium text-text-primary">{{
         'outsideData.tempDifference' | translate
       }}</span>
-      <span class="text-body-14-medium text-accent">+8.1 °C</span>
+      <span class="text-body-14-medium text-accent">{{ temperatureDifference() }}</span>
     </div>
   </div>
 </div>
