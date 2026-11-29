@@ -31,7 +31,7 @@ import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-ov
   styles: ``,
 })
 export class AirPageComponent implements OnInit {
-  /** Inject AirDataReadService do pobierania danych o jakości powietrza. */
+  /** Serwis do pobierania danych o jakości powietrza. */
   public readonly airDataService = inject(AirDataReadService);
 
   /**

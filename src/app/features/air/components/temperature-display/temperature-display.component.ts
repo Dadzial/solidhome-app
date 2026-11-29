@@ -11,7 +11,7 @@ import { AirDataReadService } from '@features/air/services/air-data-read/air-dat
   styles: ``,
 })
 export class TemperatureDisplayComponent {
-  /** Inject AirDataReadService do pobierania danych o jakości powietrza. */
+  /** Serwis do pobierania danych o jakości powietrza. */
   public readonly airDataService = inject(AirDataReadService);
 
   /**
