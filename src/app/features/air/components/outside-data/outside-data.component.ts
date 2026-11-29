@@ -5,6 +5,7 @@ import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-ov
 import { OutsideDataReadService } from '@features/air/services/outside-data-read/outside-data-read.service';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
 import { TimeFormatService } from '@features/settings/services/time-format/time-format.service';
+import { TranslationsService } from '@core/services/translations/translations.service';
 
 @Component({
   selector: 'app-outside-data',
@@ -22,6 +23,9 @@ export class OutsideDataComponent implements OnInit {
 
   /** Serwis obsługujący format czasu w aplikacji. */
   public readonly timeFormatService = inject(TimeFormatService);
+
+  /** Serwis obsługujący aktualny język i translacje. */
+  private translate = inject(TranslationsService);
 
   /** Bieżąca pogoda. */
   public readonly currentWeather = this.outsideDataService.currentWeather;
@@ -89,6 +93,19 @@ export class OutsideDataComponent implements OnInit {
       return iconCode.endsWith('n') ? 'assets/icons/moon.svg' : 'assets/icons/sun.svg';
     }
     return 'assets/icons/weather.svg';
+  }
+
+  /**
+   * Pobiera opis warunków pogodowych i tłumaczy go.
+   *
+   * @param {string | undefined} desc - Opis warunków pogodowych.
+   * @returns {string} Przetłumaczony opis lub oryginalny opis, jeśli tłumaczenie nie jest dostępne.
+   */
+  public getWeatherDescription(desc?: string): string {
+    if (!desc) return '--';
+    const key = `outsideData.weatherDesc.${desc.toLowerCase()}`;
+    const translated = this.translate.instant(key);
+    return translated !== key ? translated : desc;
   }
 
   /**

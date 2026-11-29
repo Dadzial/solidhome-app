@@ -198,7 +198,20 @@
     "wind": "Wiatr",
     "cloudiness": "Zachmurzenie",
     "forecast": "Prognoza",
-    "tempDifference": "Różn. temp. (Wewn./Zewn.)"
+    "tempDifference": "Różn. temp. (Wewn./Zewn.)",
+    "weatherDesc": {
+      "clear sky": "Bezchmurnie",
+      "few clouds": "Niewielkie zachmurzenie",
+      "scattered clouds": "Zachmurzenie umiarkowane",
+      "broken clouds": "Pochmurno",
+      "overcast clouds": "Całkowite zachmurzenie",
+      "light rain": "Lekki deszcz",
+      "moderate rain": "Umiarkowany deszcz",
+      "heavy intensity rain": "Ulewny deszcz",
+      "snow": "Śnieg",
+      "thunderstorm": "Burza",
+      "mist": "Mgła"
+    }
   },
   "airCharts": {
     "title": "Historia",

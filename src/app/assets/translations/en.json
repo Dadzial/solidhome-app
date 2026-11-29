@@ -198,7 +198,20 @@
     "wind": "Wind",
     "cloudiness": "Cloudiness",
     "forecast": "Forecast",
-    "tempDifference": "Temp. diff. (In/Out)"
+    "tempDifference": "Temp. diff. (In/Out)",
+    "weatherDesc": {
+      "clear sky": "Clear sky",
+      "few clouds": "Few clouds",
+      "scattered clouds": "Scattered clouds",
+      "broken clouds": "Broken clouds",
+      "overcast clouds": "Overcast clouds",
+      "light rain": "Light rain",
+      "moderate rain": "Moderate rain",
+      "heavy intensity rain": "Heavy rain",
+      "snow": "Snow",
+      "thunderstorm": "Thunderstorm",
+      "mist": "Mist"
+    }
   },
   "airCharts": {
     "title": "History",

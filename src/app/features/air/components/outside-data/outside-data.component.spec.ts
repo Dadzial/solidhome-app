@@ -205,6 +205,20 @@ describe('OutsideDataComponent', () => {
     });
   });
 
+  describe('getWeatherDescription', () => {
+    it('should return -- when description is undefined or empty', () => {
+      expect(component.getWeatherDescription(undefined)).toBe('--');
+      expect(component.getWeatherDescription('')).toBe('--');
+    });
+
+    it('should return translated description or fallback', () => {
+      expect(component.getWeatherDescription('scattered clouds')).toBeDefined();
+      expect(component.getWeatherDescription('custom unknown weather')).toBe(
+        'custom unknown weather',
+      );
+    });
+  });
+
   describe('error overlay', () => {
     it('should not render error overlay when errorMessage is null', () => {
       component.outsideDataService.errorMessage.set(null);

@@ -35,7 +35,7 @@
           <span class="text-body-24-semibold text-text-primary/50 leading-none">°C</span>
         </div>
         <span class="text-body-14-medium text-accent capitalize">
-          {{ currentWeather()?.description || '--' }}
+          {{ getWeatherDescription(currentWeather()?.description) }}
         </span>
         <span class="text-body-12-regular text-text-primary">
           {{ 'outsideData.feelsLike' | translate }}
