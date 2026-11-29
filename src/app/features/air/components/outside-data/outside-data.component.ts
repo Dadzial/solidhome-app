@@ -71,16 +71,7 @@ export class OutsideDataComponent implements OnInit {
   }
 
   /**
-   * Ponawia pobranie danych pogodowych po wystąpieniu błędu.
-   *
-   * @returns {void}
-   */
-  public onRetry(): void {
-    this.outsideDataService.loadOutsideData();
-  }
-
-  /**
-   * Mapuje kod ikony OpenWeatherMap (np. '01d', '01n', '03d') na ścieżkę lokalnego pliku SVG.
+   * Mapuje kod ikony OpenWeatherMap (np. '01d', '02d', '10n') na ścieżkę lokalnego pliku SVG.
    *
    * @param {string | undefined} iconCode - Kod ikony OpenWeatherMap.
    * @returns {string} Ścieżka do lokalnej ikony SVG odpowiadającej kodowi.
@@ -89,10 +80,32 @@ export class OutsideDataComponent implements OnInit {
     if (!iconCode) {
       return 'assets/icons/weather.svg';
     }
-    if (iconCode.startsWith('01')) {
-      return iconCode.endsWith('n') ? 'assets/icons/moon.svg' : 'assets/icons/sun.svg';
+
+    const code = iconCode.slice(0, 2);
+    const isNight = iconCode.endsWith('n');
+
+    switch (code) {
+      case '01':
+        return isNight ? 'assets/icons/weather_moon.svg' : 'assets/icons/weather_sun.svg';
+      case '02':
+        return isNight ? 'assets/icons/cloud_moon.svg' : 'assets/icons/cloud_sun.svg';
+      case '03':
+        return 'assets/icons/cloud.svg';
+      case '04':
+        return 'assets/icons/cloudy.svg';
+      case '09':
+        return 'assets/icons/drizzle.svg';
+      case '10':
+        return isNight ? 'assets/icons/cloud_moon_rain.svg' : 'assets/icons/cloud_sun_rain.svg';
+      case '11':
+        return 'assets/icons/thunderstorm.svg';
+      case '13':
+        return 'assets/icons/snow.svg';
+      case '50':
+        return 'assets/icons/mist.svg';
+      default:
+        return 'assets/icons/weather.svg';
     }
-    return 'assets/icons/weather.svg';
   }
 
   /**
@@ -117,5 +130,14 @@ export class OutsideDataComponent implements OnInit {
   public formatForecastTime(dateTime: string): string {
     const timePart = dateTime.slice(11, 16);
     return this.timeFormatService.formatTimeString(timePart);
+  }
+
+  /**
+   * Ponawia pobranie danych pogodowych po wystąpieniu błędu.
+   *
+   * @returns {void}
+   */
+  public onRetry(): void {
+    this.outsideDataService.loadOutsideData();
   }
 }

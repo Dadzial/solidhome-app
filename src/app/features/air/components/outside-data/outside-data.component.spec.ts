@@ -98,18 +98,20 @@ describe('OutsideDataComponent', () => {
       expect(component.getWeatherIcon('')).toBe('assets/icons/weather.svg');
     });
 
-    it('should return sun icon when code is 01d', () => {
-      expect(component.getWeatherIcon('01d')).toBe('assets/icons/sun.svg');
-    });
-
-    it('should return moon icon when code is 01n', () => {
-      expect(component.getWeatherIcon('01n')).toBe('assets/icons/moon.svg');
-    });
-
-    it('should return default weather icon for cloudy/other codes (02d, 03d, 10d)', () => {
-      expect(component.getWeatherIcon('02d')).toBe('assets/icons/weather.svg');
-      expect(component.getWeatherIcon('03d')).toBe('assets/icons/weather.svg');
-      expect(component.getWeatherIcon('10d')).toBe('assets/icons/weather.svg');
+    it('should map OpenWeather codes to dedicated stroke weather icons', () => {
+      expect(component.getWeatherIcon('01d')).toBe('assets/icons/weather_sun.svg');
+      expect(component.getWeatherIcon('01n')).toBe('assets/icons/weather_moon.svg');
+      expect(component.getWeatherIcon('02d')).toBe('assets/icons/cloud_sun.svg');
+      expect(component.getWeatherIcon('02n')).toBe('assets/icons/cloud_moon.svg');
+      expect(component.getWeatherIcon('03d')).toBe('assets/icons/cloud.svg');
+      expect(component.getWeatherIcon('04d')).toBe('assets/icons/cloudy.svg');
+      expect(component.getWeatherIcon('09d')).toBe('assets/icons/drizzle.svg');
+      expect(component.getWeatherIcon('10d')).toBe('assets/icons/cloud_sun_rain.svg');
+      expect(component.getWeatherIcon('10n')).toBe('assets/icons/cloud_moon_rain.svg');
+      expect(component.getWeatherIcon('11d')).toBe('assets/icons/thunderstorm.svg');
+      expect(component.getWeatherIcon('13d')).toBe('assets/icons/snow.svg');
+      expect(component.getWeatherIcon('50d')).toBe('assets/icons/mist.svg');
+      expect(component.getWeatherIcon('99d')).toBe('assets/icons/weather.svg');
     });
 
     it('should compute currentWeatherIcon based on currentWeather', () => {
@@ -117,10 +119,10 @@ describe('OutsideDataComponent', () => {
       expect(component.currentWeatherIcon()).toBe('assets/icons/weather.svg');
 
       component.outsideDataService.currentWeather.set(mockWeather);
-      expect(component.currentWeatherIcon()).toBe('assets/icons/sun.svg');
+      expect(component.currentWeatherIcon()).toBe('assets/icons/weather_sun.svg');
 
       component.outsideDataService.currentWeather.set({ ...mockWeather, icon: '01n' });
-      expect(component.currentWeatherIcon()).toBe('assets/icons/moon.svg');
+      expect(component.currentWeatherIcon()).toBe('assets/icons/weather_moon.svg');
     });
   });
 
