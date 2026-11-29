@@ -9,7 +9,9 @@ describe('OutsideDataReadService', () => {
   let service: OutsideDataReadService;
   let reconnectSubject: Subject<void>;
   let disconnectSubject: Subject<void>;
+  let sseEventSubject: Subject<any>;
   let sseServiceMock: {
+    onEvent: ReturnType<typeof vi.fn>;
     onReconnect: ReturnType<typeof vi.fn>;
     onDisconnect: ReturnType<typeof vi.fn>;
   };
@@ -53,7 +55,9 @@ describe('OutsideDataReadService', () => {
   beforeEach(() => {
     reconnectSubject = new Subject<void>();
     disconnectSubject = new Subject<void>();
+    sseEventSubject = new Subject<any>();
     sseServiceMock = {
+      onEvent: vi.fn().mockReturnValue(sseEventSubject.asObservable()),
       onReconnect: vi.fn().mockReturnValue(reconnectSubject.asObservable()),
       onDisconnect: vi.fn().mockReturnValue(disconnectSubject.asObservable()),
     };
@@ -154,5 +158,35 @@ describe('OutsideDataReadService', () => {
     service.errorMessage.set('apiErrors.unauthorized');
     disconnectSubject.next();
     expect(service.errorMessage()).toBe('apiErrors.unauthorized');
+  });
+
+  describe('SSE air:weather_updated', () => {
+    it('should subscribe to air:weather_updated on creation', () => {
+      expect(sseServiceMock.onEvent).toHaveBeenCalledWith('air', 'weather_updated');
+    });
+
+    it('should update signals and clear errorMessage on valid SSE weather update', () => {
+      service.errorMessage.set('apiErrors.server');
+
+      sseEventSubject.next({
+        current: mockCurrentWeather,
+        forecast: mockWeatherForecast,
+      });
+
+      expect(service.currentWeather()).toEqual(mockCurrentWeather);
+      expect(service.weatherForecast()).toEqual(mockWeatherForecast);
+      expect(service.forecastItems()).toEqual(mockWeatherForecast.items);
+      expect(service.errorMessage()).toBeNull();
+    });
+
+    it('should ignore invalid or incomplete SSE payload', () => {
+      service.currentWeather.set(mockCurrentWeather);
+      service.errorMessage.set('apiErrors.server');
+
+      sseEventSubject.next({ current: null, forecast: null });
+
+      expect(service.currentWeather()).toEqual(mockCurrentWeather);
+      expect(service.errorMessage()).toBe('apiErrors.server');
+    });
   });
 });

@@ -73,3 +73,15 @@ export interface WeatherForecast {
   items: WeatherForecastItem[];
   updatedAt: string;
 }
+
+/**
+ * Zdarzenie rozgłoszenia aktualizacji pogody przez SSE (air:weather_updated).
+ *
+ * @interface WeatherUpdatedEvent
+ * @property current Aktualne dane pogodowe.
+ * @property forecast Prognoza pogody na najbliższe sloty.
+ */
+export interface WeatherUpdatedEvent {
+  current: WeatherCurrent;
+  forecast: WeatherForecast;
+}

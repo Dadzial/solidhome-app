@@ -5,6 +5,7 @@ import {
   WeatherCurrent,
   WeatherForecast,
   WeatherForecastItem,
+  WeatherUpdatedEvent,
 } from '@features/air/models/air.models';
 import { Observable, forkJoin } from 'rxjs';
 import { ApiError } from '@core/models/core.models';
@@ -101,11 +102,19 @@ export class OutsideDataReadService {
   }
 
   /**
-   * Subskrybuje zdarzenia utraty oraz przywrócenia połączenia SSE.
+   * Subskrybuje zdarzenia rozgłaszania pogody oraz utraty i przywrócenia połączenia SSE.
    *
    * @returns {void}
    */
   public listenToSseUpdates(): void {
+    this.sseService.onEvent<WeatherUpdatedEvent>('air', 'weather_updated').subscribe((data) => {
+      if (data?.current && data?.forecast) {
+        this.currentWeather.set(data.current);
+        this.weatherForecast.set(data.forecast);
+        this.errorMessage.set(null);
+      }
+    });
+
     this.sseService.onReconnect().subscribe(() => {
       this.loadOutsideData();
     });
