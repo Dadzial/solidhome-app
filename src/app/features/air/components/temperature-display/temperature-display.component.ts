@@ -3,6 +3,14 @@ import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
 
+/**
+ * Komponent wyświetlający bieżącą temperaturę powietrza w aplikacji.
+ *
+ * ### Zasady działania:
+ * - Pobiera bieżącą temperaturę z serwisu `AirDataReadService`.
+ * - Oblicza status komfortu termicznego na podstawie zakresów temperatur.
+ * - Wyświetla odpowiedni komunikat w zależności od statusu komfortu.
+ */
 @Component({
   selector: 'app-temperature-display',
   imports: [SvgIconComponent, TranslateModule],

@@ -7,6 +7,14 @@ import { AirDataReadService } from '@features/air/services/air-data-read/air-dat
 import { TimeFormatService } from '@features/settings/services/time-format/time-format.service';
 import { TranslationsService } from '@core/services/translations/translations.service';
 
+/**
+ * Komponent wyświetlający dane o pogodzie zewnętrznej w aplikacji.
+ *
+ * ### Zasady działania:
+ * - Pobiera bieżącą pogodę i prognozę z serwisu `OutsideDataReadService`.
+ * - Wyświetla ikonę, temperaturę, opis warunków pogodowych oraz prognozę na najbliższe sloty czasowe.
+ * - Obsługuje błędy i umożliwia ponowne pobranie danych po wystąpieniu błędu.
+ */
 @Component({
   selector: 'app-outside-data',
   imports: [SvgIconComponent, TranslateModule, ErrorOverlayComponent],

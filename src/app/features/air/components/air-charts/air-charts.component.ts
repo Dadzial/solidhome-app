@@ -14,6 +14,14 @@ import {
   ApexTooltip,
 } from 'ng-apexcharts';
 
+/**
+ * Komponent wyświetlający wykresy jakości powietrza w aplikacji.
+ *
+ * ### Zasady działania:
+ * - Umożliwia wybór przedziału czasowego (today, week, month) oraz parametru (temperature, humidity, pressure).
+ * - Wyświetla wykres z danymi historycznymi na podstawie wybranych opcji.
+ * - Obsługuje dynamiczne aktualizacje wykresu przy zmianie parametrów.
+ */
 @Component({
   selector: 'app-air-charts',
   imports: [SvgIconComponent, TranslateModule, ChartComponent],

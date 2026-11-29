@@ -3,6 +3,14 @@ import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
 
+/**
+ * Komponent wyświetlający bieżącą wilgotność powietrza w aplikacji.
+ *
+ * ### Zasady działania:
+ * - Pobiera bieżącą wilgotność z serwisu `AirDataReadService`.
+ * - Oblicza status wilgotności na podstawie zakresów procentowych.
+ * - Wyświetla odpowiedni komunikat w zależności od statusu wilgotności.
+ */
 @Component({
   selector: 'app-humidity-display',
   imports: [SvgIconComponent, TranslateModule],

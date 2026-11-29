@@ -3,6 +3,14 @@ import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
 
+/**
+ * Komponent wyświetlający bieżące ciśnienie atmosferyczne w aplikacji.
+ *
+ * ### Zasady działania:
+ * - Pobiera bieżące ciśnienie z serwisu `AirDataReadService`.
+ * - Oblicza status ciśnienia na podstawie zakresów wartości.
+ * - Wyświetla odpowiedni komunikat w zależności od statusu ciśnienia.
+ */
 @Component({
   selector: 'app-pressure-display',
   imports: [SvgIconComponent, TranslateModule],
