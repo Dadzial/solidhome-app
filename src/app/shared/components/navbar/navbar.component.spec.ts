@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { signal } from '@angular/core';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideRouter, Router } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
@@ -7,6 +8,7 @@ import { SvgIconRegistryService } from 'angular-svg-icon';
 import { NavbarComponent } from './navbar.component';
 import { LogoutService } from '@features/auth/services/logout/logout.service';
 import { SseService } from '@core/services/sse/sse.service';
+import { HardwareStatusService } from '@core/services/hardware-status/hardware-status.service';
 import { of, throwError } from 'rxjs';
 
 describe('NavbarComponent', () => {
@@ -39,6 +41,7 @@ describe('NavbarComponent', () => {
         provideTranslateService(),
         { provide: SvgIconRegistryService, useValue: mockSvgRegistry },
         { provide: SseService, useValue: sseServiceMock },
+        { provide: HardwareStatusService, useValue: { isBoardOnline: signal(true) } },
       ],
     }).compileComponents();
 

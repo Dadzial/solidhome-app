@@ -53,7 +53,11 @@
       "air": "Powietrze",
       "security": "Bezpieczeństwo",
       "settings": "Ustawienia",
-      "logout": "Wyloguj"
+      "logout": "Wyloguj",
+      "boardOnline": "Online",
+      "boardOffline": "Offline",
+      "boardOnlineTooltip": "Połączono z mikrokontrolerem",
+      "boardOfflineTooltip": "Brak połączenia z mikrokontrolerem"
     },
     "settingsModal": {
       "themeColor": "Kolor akcentu",

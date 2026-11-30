@@ -4,6 +4,7 @@ import { SvgIconComponent } from 'angular-svg-icon';
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { LogoutService } from '@features/auth/services/logout/logout.service';
 import { SseService } from '@core/services/sse/sse.service';
+import { HardwareStatusService } from '@core/services/hardware-status/hardware-status.service';
 import { ClickOutsideDirective } from '@shared/directives/click-outside/click-outside.directive';
 import { SettingsModalComponent } from '@features/settings/components/settings-modal/settings-modal.component';
 
@@ -43,6 +44,12 @@ export class NavbarComponent {
 
   /** Serwis do obsługi Server-Sent Events (SSE). */
   private sseService = inject(SseService);
+
+  /** Serwis do monitorowania stanu fizycznej płytki mikrokontrolera. */
+  private hardwareStatus = inject(HardwareStatusService);
+
+  /** Sygnał określający stan połączenia z mikrokontrolerem. */
+  public isBoardOnline = this.hardwareStatus.isBoardOnline;
 
   /**
    * Sygnał określający stan otwarcia menu mobilnego.

@@ -54,8 +54,43 @@
     >
       {{ 'home.navbar.security' | translate }}
     </a>
-    <!-- Przyciski akcji: Ustawienia i Wylogowanie -->
-    <div class="flex items-center gap-5">
+    <!-- Kontrolka statusu mikrokontrolera oraz Przyciski akcji: Ustawienia i Wylogowanie -->
+    <div class="flex items-center gap-4">
+      <!-- Kontrolka w toolbarze: po najechaniu myszą wyświetla pełny komunikat -->
+      <div class="group flex items-center">
+        <button
+          type="button"
+          class="px-3 py-0.5 rounded-full text-body-16-semibold transition-all duration-300 border bg-transparent tracking-tight select-none text-center cursor-help focus:outline-none"
+          [class.text-text-success]="isBoardOnline()"
+          [class.border-text-success]="isBoardOnline()"
+          [class.text-text-error]="!isBoardOnline()"
+          [class.border-text-error]="!isBoardOnline()"
+          [attr.aria-label]="
+            (isBoardOnline() ? 'home.navbar.boardOnlineTooltip' : 'home.navbar.boardOfflineTooltip')
+              | translate
+          "
+        >
+          {{
+            (isBoardOnline() ? 'home.navbar.boardOnline' : 'home.navbar.boardOffline') | translate
+          }}
+        </button>
+
+        <!-- Tooltip -->
+        <div
+          role="tooltip"
+          class="absolute top-12 mt-1.5 right-3 pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 bg-background-secondary border shadow-2xl rounded-xl px-3 py-1.5 text-body-12-medium text-center whitespace-normal sm:whitespace-nowrap max-w-70"
+          [class.text-text-error]="!isBoardOnline()"
+          [class.border-text-error]="!isBoardOnline()"
+          [class.text-text-success]="isBoardOnline()"
+          [class.border-text-success]="isBoardOnline()"
+        >
+          {{
+            (isBoardOnline() ? 'home.navbar.boardOnlineTooltip' : 'home.navbar.boardOfflineTooltip')
+              | translate
+          }}
+        </div>
+      </div>
+
       <svg-icon
         src="assets/icons/settings.svg"
         [applyClass]="true"
@@ -70,14 +105,48 @@
       />
     </div>
   </div>
-  <!-- Przycisk menu mobilnego -->
-  <div id="mobile-menu-btn" class="flex lg:hidden items-center">
-    <svg-icon
-      src="assets/icons/menu_mobile.svg"
-      [applyClass]="true"
-      class="w-7 h-7 text-text-primary cursor-pointer transition-transform duration-200 active:scale-90"
-      (click)="toggleMobileMenu()"
-    />
+  <!-- Przycisk menu mobilnego i kontrolka statusu mikrokontrolera -->
+  <div class="flex lg:hidden items-center gap-3">
+    <!-- Kontrolka statusu mikrokontrolera na mobile -->
+    <div class="group flex items-center">
+      <button
+        type="button"
+        class="px-2.5 py-0.5 rounded-full text-body-14-semibold transition-all duration-300 border bg-transparent select-none text-center cursor-help focus:outline-none"
+        [class.text-text-success]="isBoardOnline()"
+        [class.border-text-success]="isBoardOnline()"
+        [class.text-text-error]="!isBoardOnline()"
+        [class.border-text-error]="!isBoardOnline()"
+        [attr.aria-label]="
+          (isBoardOnline() ? 'home.navbar.boardOnlineTooltip' : 'home.navbar.boardOfflineTooltip')
+            | translate
+        "
+      >
+        {{ (isBoardOnline() ? 'home.navbar.boardOnline' : 'home.navbar.boardOffline') | translate }}
+      </button>
+
+      <!-- Tooltip -->
+      <div
+        role="tooltip"
+        class="absolute top-12 mt-1.5 right-2 pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 bg-background-secondary border shadow-2xl rounded-xl px-2.5 py-1.5 text-body-12-medium text-center whitespace-normal w-max max-w-40"
+        [class.text-text-error]="!isBoardOnline()"
+        [class.border-text-error]="!isBoardOnline()"
+        [class.text-text-success]="isBoardOnline()"
+        [class.border-text-success]="isBoardOnline()"
+      >
+        {{
+          (isBoardOnline() ? 'home.navbar.boardOnlineTooltip' : 'home.navbar.boardOfflineTooltip')
+            | translate
+        }}
+      </div>
+    </div>
+    <div id="mobile-menu-btn" class="flex items-center">
+      <svg-icon
+        src="assets/icons/menu_mobile.svg"
+        [applyClass]="true"
+        class="w-7 h-7 text-text-primary cursor-pointer transition-transform duration-200 active:scale-90"
+        (click)="toggleMobileMenu()"
+      />
+    </div>
   </div>
 </div>
 <!-- Rozwijane menu mobilne z dyrektywą click-outside -->
