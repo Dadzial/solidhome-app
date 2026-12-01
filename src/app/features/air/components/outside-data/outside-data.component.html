@@ -2,8 +2,8 @@
   class="@container w-full h-full p-4 max-md:p-4 flex flex-col bg-background-secondary rounded-3xl shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] relative overflow-hidden"
 >
   <!-- Nakładka błędu — wyświetlana gdy nie udało się pobrać danych pogodowych -->
-  @if (errorMessage(); as errorMsg) {
-    <app-error-overlay [title]="errorMsg" (retry)="onRetry()"></app-error-overlay>
+  @if (errorMessage() && !hideError()) {
+    <app-error-overlay [title]="errorMessage() ?? ''" (retry)="onRetry()"></app-error-overlay>
   }
 
   <div class="flex-1 min-h-0 flex flex-col gap-3">

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, computed } from '@angular/core';
+import { Component, OnInit, inject, computed, input } from '@angular/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
@@ -43,6 +43,11 @@ export class OutsideDataComponent implements OnInit {
 
   /** Klucz błędu translacji i18n otrzymany z serwisu pogody. */
   public readonly errorMessage = this.outsideDataService.errorMessage;
+
+  /**
+   * Flaga wymuszająca ukrycie lokalnej nakładki błędu (np. gdy aktywna jest globalna nakładka strony).
+   */
+  public hideError = input<boolean>(false);
 
   /**
    * Ścieżka do lokalnej ikony SVG dla aktualnych warunków pogodowych.

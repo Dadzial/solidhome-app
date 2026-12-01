@@ -121,4 +121,63 @@ describe('AirPageComponent', () => {
     });
     expect(component.airDataService.errorMessage()).toBeNull();
   });
+
+  describe('global error overlay and allFailed computed', () => {
+    it('should evaluate allFailed as false when not all services failed', () => {
+      component.airDataService.errorMessage.set('apiErrors.server');
+      component.airHistoryService.errorMessage.set(null);
+      component.outsideDataService.errorMessage.set('apiErrors.server');
+
+      expect(component.allFailed()).toBe(false);
+      fixture.detectChanges();
+
+      const globalOverlay = fixture.nativeElement.querySelector(
+        'app-error-overlay[data-testid="page-error-overlay"]',
+      );
+      expect(globalOverlay).toBeNull();
+    });
+
+    it('should evaluate allFailed as true and render global error overlay when all services failed', () => {
+      component.airDataService.errorMessage.set('apiErrors.network');
+      component.airHistoryService.errorMessage.set('apiErrors.server');
+      component.outsideDataService.errorMessage.set('apiErrors.server');
+
+      expect(component.allFailed()).toBe(true);
+      fixture.detectChanges();
+
+      const globalOverlay = fixture.nativeElement.querySelector(
+        'app-error-overlay[data-testid="page-error-overlay"]',
+      );
+      expect(globalOverlay).toBeTruthy();
+    });
+
+    it('should call retryAll on all 3 services when retry is clicked on global overlay', () => {
+      component.airDataService.errorMessage.set('apiErrors.server');
+      component.airHistoryService.errorMessage.set('apiErrors.server');
+      component.outsideDataService.errorMessage.set('apiErrors.server');
+      fixture.detectChanges();
+
+      const loadCurrentAirSpy = vi
+        .spyOn(component.airDataService, 'loadCurrentAir')
+        .mockImplementation(() => {});
+      const loadAirHistorySpy = vi
+        .spyOn(component.airHistoryService, 'loadAirHistory')
+        .mockImplementation(() => {});
+      const loadOutsideDataSpy = vi
+        .spyOn(component.outsideDataService, 'loadOutsideData')
+        .mockImplementation(() => {});
+
+      const globalOverlay = fixture.nativeElement.querySelector(
+        'app-error-overlay[data-testid="page-error-overlay"]',
+      );
+      expect(globalOverlay).toBeTruthy();
+
+      const retryBtn = globalOverlay.querySelector('button') as HTMLButtonElement;
+      retryBtn.click();
+
+      expect(loadCurrentAirSpy).toHaveBeenCalled();
+      expect(loadAirHistorySpy).toHaveBeenCalled();
+      expect(loadOutsideDataSpy).toHaveBeenCalled();
+    });
+  });
 });
