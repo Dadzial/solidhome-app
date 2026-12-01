@@ -85,3 +85,44 @@ export interface WeatherUpdatedEvent {
   current: WeatherCurrent;
   forecast: WeatherForecast;
 }
+
+/**
+ * Opcje okresu dla historii pomiarów powietrza.
+ */
+export type AirTimeframe = 'today' | 'week' | 'month';
+
+/**
+ * Dostępne parametry (metryki) jakości powietrza wyświetlane na wykresie.
+ */
+export type AirMetric = 'temperature' | 'humidity' | 'pressure';
+
+/**
+ * Model danych historii pomiarów powietrza zwracany przez endpoint GET /api/air/history.
+ *
+ * @interface AirHistoryData
+ * @property timeframe Wybrany przedział czasu ('today', 'week', 'month').
+ * @property categories Etykiety osi X wykresu (godziny 'HH:mm', dni tygodnia lub tygodnie miesiąca).
+ * @property temperature Zagregowane wartości temperatury (°C) dla kolejnych kategorii.
+ * @property humidity Zagregowane wartości wilgotności (%) dla kolejnych kategorii.
+ * @property pressure Zagregowane wartości ciśnienia (hPa) dla kolejnych kategorii.
+ */
+export interface AirHistoryData {
+  timeframe: AirTimeframe;
+  categories: string[];
+  temperature: (number | null)[];
+  humidity: (number | null)[];
+  pressure: (number | null)[];
+}
+
+/**
+ * Odpowiedź serwera po pomyślnym wyczyszczeniu historii pomiarów powietrza.
+ *
+ * @interface ClearAirHistoryResponse
+ * @property message Komunikat potwierdzający operację (np. 'History cleared successfully').
+ * @property deletedCount Liczba usuniętych rekordów z bazy danych.
+ */
+export interface ClearAirHistoryResponse {
+  message: string;
+  deletedCount: number;
+}
+
