@@ -125,4 +125,3 @@ export interface ClearAirHistoryResponse {
   message: string;
   deletedCount: number;
 }
-
