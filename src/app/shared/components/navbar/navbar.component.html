@@ -55,9 +55,9 @@
       {{ 'home.navbar.security' | translate }}
     </a>
     <!-- Kontrolka statusu mikrokontrolera oraz Przyciski akcji: Ustawienia i Wylogowanie -->
-    <div class="flex items-center gap-4">
-      <!-- Kontrolka w toolbarze: po najechaniu myszą wyświetla pełny komunikat -->
-      <div class="group flex items-center">
+    <div class="flex items-center gap-5 -ml-2">
+      <!-- Kontrolka w toolbarze: po najechaniu myszą lub kliknięciu wyświetla pełny komunikat -->
+      <div class="relative group flex items-center" (appClickOutside)="isTooltipOpen.set(false)">
         <button
           type="button"
           class="px-3 py-0.5 rounded-full text-body-16-semibold border bg-transparent tracking-tight select-none text-center cursor-help focus:outline-none"
@@ -69,16 +69,19 @@
             (isBoardOnline() ? 'home.navbar.boardOnlineTooltip' : 'home.navbar.boardOfflineTooltip')
               | translate
           "
+          (click)="toggleTooltip()"
         >
           {{
             (isBoardOnline() ? 'home.navbar.boardOnline' : 'home.navbar.boardOffline') | translate
           }}
         </button>
 
-        <!-- Tooltip -->
+        <!-- Tooltip wyśrodkowany względem napisu -->
         <div
           role="tooltip"
-          class="absolute top-12 mt-1.5 right-3 pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 bg-background-secondary border shadow-2xl rounded-xl px-3 py-1.5 text-body-12-medium text-center whitespace-normal sm:whitespace-nowrap max-w-70"
+          class="absolute top-full mt-3.5 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 bg-background-secondary border shadow-2xl rounded-xl px-3 py-1.5 text-body-12-medium text-center whitespace-nowrap"
+          [class.opacity-100]="isTooltipOpen()"
+          [class.visible]="isTooltipOpen()"
           [class.text-text-error]="!isBoardOnline()"
           [class.border-text-error]="!isBoardOnline()"
           [class.text-text-success]="isBoardOnline()"
@@ -108,7 +111,7 @@
   <!-- Przycisk menu mobilnego i kontrolka statusu mikrokontrolera -->
   <div class="flex lg:hidden items-center gap-3">
     <!-- Kontrolka statusu mikrokontrolera na mobile -->
-    <div class="group flex items-center">
+    <div class="group flex items-center" (appClickOutside)="isTooltipOpen.set(false)">
       <button
         type="button"
         class="px-2.5 py-0.5 rounded-full text-body-14-semibold border bg-transparent select-none text-center cursor-help focus:outline-none"
@@ -120,6 +123,7 @@
           (isBoardOnline() ? 'home.navbar.boardOnlineTooltip' : 'home.navbar.boardOfflineTooltip')
             | translate
         "
+        (click)="toggleTooltip()"
       >
         {{ (isBoardOnline() ? 'home.navbar.boardOnline' : 'home.navbar.boardOffline') | translate }}
       </button>
@@ -128,6 +132,8 @@
       <div
         role="tooltip"
         class="absolute top-12 mt-1.5 right-2 pointer-events-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 bg-background-secondary border shadow-2xl rounded-xl px-2.5 py-1.5 text-body-12-medium text-center whitespace-normal w-max max-w-40"
+        [class.opacity-100]="isTooltipOpen()"
+        [class.visible]="isTooltipOpen()"
         [class.text-text-error]="!isBoardOnline()"
         [class.border-text-error]="!isBoardOnline()"
         [class.text-text-success]="isBoardOnline()"

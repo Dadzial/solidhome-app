@@ -64,6 +64,21 @@ export class NavbarComponent {
   public isSettingsOpen = signal(false);
 
   /**
+   * Sygnał określający stan widoczności dymka (tooltipa) statusu płytki (obsługa dotyku na mobile/tablecie).
+   * @type {signal}
+   */
+  public isTooltipOpen = signal(false);
+
+  /**
+   * Przełącza widoczność dymka statusu mikrokontrolera (przydatne na urządzeniach dotykowych).
+   *
+   * @returns {void}
+   */
+  public toggleTooltip(): void {
+    this.isTooltipOpen.update((val) => !val);
+  }
+
+  /**
    * Przełącza stan widoczności menu mobilnego.
    * W przypadku otwarcia zamyka modal ustawień.
    *
