@@ -80,6 +80,15 @@ describe('AirPageComponent', () => {
       items: [],
       updatedAt: '2026-11-25T20:00:00Z',
     });
+
+    const historyReq = httpMock.expectOne('/api/air/history?timeframe=today');
+    historyReq.flush({
+      timeframe: 'today',
+      categories: [],
+      temperature: [],
+      humidity: [],
+      pressure: [],
+    });
     await fixture.whenStable();
   });
 

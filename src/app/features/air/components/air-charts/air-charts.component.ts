@@ -1,6 +1,8 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, inject, OnInit, input } from '@angular/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
+import { TranslationsService } from '@core/services/translations/translations.service';
+import { TimeFormatService } from '@features/settings/services/time-format/time-format.service';
 import {
   ChartComponent,
   ApexAxisChartSeries,
@@ -13,34 +15,75 @@ import {
   ApexDataLabels,
   ApexTooltip,
 } from 'ng-apexcharts';
+import { AirHistoryService } from '@features/air/services/air-history/air-history.service';
+import { AirTimeframe, AirMetric } from '@features/air/models/air.models';
+import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
 
 /**
- * Komponent wyświetlający wykresy jakości powietrza w aplikacji.
+ * Etykiety dni tygodnia w zależności od wybranego języka interfejsu.
+ */
+const WEEKDAYS = {
+  pl: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'],
+  en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+} as const;
+
+/**
+ * Etykiety tygodni miesiąca w zależności od wybranego języka interfejsu.
+ */
+const MONTH_WEEKS = {
+  pl: ['Tydz 1', 'Tydz 2', 'Tydz 3', 'Tydz 4'],
+  en: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'],
+} as const;
+
+/**
+ * Komponent wyświetlający wykresy historii jakości powietrza w systemie SolidHome.
+ *
+ * Wyświetla interaktywny wykres liniowo-obszarowy ApexCharts ze średnimi pomiarami
+ * temperatury, wilgotności oraz ciśnienia w wybranym przedziale czasu.
  *
  * ### Zasady działania:
- * - Umożliwia wybór przedziału czasowego (today, week, month) oraz parametru (temperature, humidity, pressure).
- * - Wyświetla wykres z danymi historycznymi na podstawie wybranych opcji.
- * - Obsługuje dynamiczne aktualizacje wykresu przy zmianie parametrów.
+ * - Pobiera dane historyczne z API za pośrednictwem `AirHistoryService`.
+ * - W widoku dziennym wykres prezentuje bufor minutowy (format `HH:mm`) aktualizowany w czasie rzeczywistym przez SSE.
+ * - Umożliwia filtrowanie po przedziale czasowym ('today', 'week', 'month') oraz po metryce ('temperature', 'humidity', 'pressure').
+ * - Oś Y dynamicznie dostosowuje zakres i formatowanie do wybranego parametru powietrza.
+ * - Udostępnia czyszczenie historii oraz eksport danych wykresu do pliku CSV.
  */
 @Component({
   selector: 'app-air-charts',
-  imports: [SvgIconComponent, TranslateModule, ChartComponent],
+  imports: [SvgIconComponent, TranslateModule, ChartComponent, ErrorOverlayComponent],
   standalone: true,
   templateUrl: './air-charts.component.html',
   styles: ``,
 })
-export class AirChartsComponent {
+export class AirChartsComponent implements OnInit {
+  /** Serwis obsługujący aktualny język i translacje. */
+  private translationsService = inject(TranslationsService);
+
+  /** Serwis obsługujący preferencje formatowania czasu. */
+  private timeFormatService = inject(TimeFormatService);
+
+  /** Serwis zarządzający pobieraniem i historią danych jakości powietrza. */
+  private airHistoryService = inject(AirHistoryService);
+
+  /** Klucz błędu translacji i18n otrzymany z serwisu historii powietrza. */
+  public readonly errorMessage = this.airHistoryService.errorMessage;
+
+  /**
+   * Flaga wymuszająca ukrycie lokalnej nakładki błędu (np. gdy aktywna jest globalna nakładka strony).
+   */
+  public hideError = input<boolean>(false);
+
   /**
    * Sygnał wskazujący, które menu rozwijane (dropdown) jest aktualnie otwarte.
    * @type {signal<'metric' | 'timeframe' | null>}
    */
   public activeDropdown = signal<'metric' | 'timeframe' | null>(null);
 
-  /** Sygnał reprezentujący wybrany przedział czasu (na ten moment lokalny). */
-  public selectedTimeframe = signal<'today' | 'week' | 'month'>('today');
+  /** Sygnał reprezentujący wybrany przedział czasu (delegowany z serwisu). */
+  public selectedTimeframe = this.airHistoryService.currentTimeframe;
 
-  /** Sygnał reprezentujący wybrany parametr (na ten moment lokalny) */
-  public selectedMetric = signal<'temperature' | 'humidity' | 'pressure'>('temperature');
+  /** Sygnał reprezentujący wybrany parametr (delegowany z serwisu). */
+  public selectedMetric = this.airHistoryService.currentMetric;
 
   /**
    * Dostępne opcje wyboru przedziału czasowego wraz z kluczami translacji i18n.
@@ -60,35 +103,39 @@ export class AirChartsComponent {
     { value: 'pressure', labelKey: 'pressureDisplay.title' },
   ] as const;
 
-  /**
-   * Sygnał obliczeniowy zwracający etykietę dla wybranego przedziału czasowego.
-   * @type {computed}
-   */
-  public selectedTimeframeLabel = computed(
-    () =>
-      this.timeframeOptions.find((t) => t.value === this.selectedTimeframe())?.labelKey ??
-      'lightsPage.today',
-  );
+  /** Sygnał przechowujący pobrane dane historii powietrza z serwisu. */
+  public readonly historyData = this.airHistoryService.historyData;
 
   /**
-   * Sygnał obliczeniowy zwracający etykietę dla wybranego parametru.
+   * Sygnał obliczeniowy pobierający tablicę wartości punktów wykresu dla aktywnej metryki.
    * @type {computed}
    */
-  public selectedMetricLabel = computed(
-    () =>
-      this.metricOptions.find((m) => m.value === this.selectedMetric())?.labelKey ??
-      'temperatureDisplay.title',
-  );
+  public chartData = computed<(number | null)[]>(() => {
+    const data = this.historyData();
+    const metric = this.selectedMetric();
+    return data?.[metric] ?? [];
+  });
 
   /**
-   * Pusta seria danych wykresu (do podpięcia pod serwis historii powietrza).
+   * Sygnał obliczeniowy wyliczający etykiety osi X (kategorie) z uwzględnieniem danych API i i18n.
+   * Dla widoku dziennego wykorzystuje kategorie czasowe z API (bufor minutowy).
+   * Dla widoku tygodniowego i miesięcznego stosuje zlokalizowane skróty dni i tygodni.
+   * @type {computed}
    */
-  public readonly chartSeries: ApexAxisChartSeries = [
-    {
-      name: '',
-      data: [],
-    },
-  ];
+  public translatedCategories = computed<string[]>(() => {
+    const timeframe = this.selectedTimeframe();
+    const dataLen = this.chartData().length;
+
+    if (timeframe === 'today') {
+      const data = this.historyData();
+      return data?.categories ?? [];
+    }
+
+    const lang = this.translationsService.currentLang();
+    const fullList: readonly string[] = timeframe === 'month' ? MONTH_WEEKS[lang] : WEEKDAYS[lang];
+
+    return dataLen > 0 ? fullList.slice(0, dataLen) : [...fullList];
+  });
 
   /**
    * Statyczna konfiguracja wykresu ApexCharts zapobiegająca niszczeniu i ponownemu tworzeniu kontenera DOM.
@@ -122,24 +169,35 @@ export class AirChartsComponent {
   };
 
   /**
-   * Konfiguracja osi poziomej X.
+   * Sygnał obliczeniowy osi poziomej X.
+   * Reaguje na zmianę języka oraz formatu czasu i aktualizuje etykiety w ng-apexcharts.
+   * @type {computed}
    */
-  public readonly xaxisConfig: ApexXAxis = {
-    type: 'category',
-    tickPlacement: 'on',
-    tickAmount: 5,
-    labels: {
-      rotate: 0,
-      rotateAlways: false,
-      hideOverlappingLabels: true,
-      trim: false,
-      style: {
-        colors: 'var(--text-primary)',
-        fontSize: '11px',
-        fontFamily: 'inherit',
+  public readonly xaxisConfig = computed<ApexXAxis>(() => {
+    this.translationsService.currentLang();
+    this.timeFormatService.timeFormat();
+    const timeframe = this.selectedTimeframe();
+
+    return {
+      type: 'category',
+      tickPlacement: 'on',
+      tickAmount: timeframe === 'today' ? 5 : undefined,
+      labels: {
+        rotate: 0,
+        rotateAlways: false,
+        hideOverlappingLabels: true,
+        trim: false,
+        formatter: (val: string) => {
+          return timeframe === 'today' ? this.timeFormatService.formatTimeString(val) : val;
+        },
+        style: {
+          colors: 'var(--text-primary)',
+          fontSize: '11px',
+          fontFamily: 'inherit',
+        },
       },
-    },
-  };
+    };
+  });
 
   /**
    * Sygnał obliczeniowy osi pionowej Y dostosowujący zakres do wybranego parametru powietrza.
@@ -214,10 +272,82 @@ export class AirChartsComponent {
   /** Kolorystyka serii wykresu oparta na zmiennej CSS akcentu aplikacji. */
   public readonly colorsConfig: string[] = ['var(--color-accent, #00C7CE)'];
 
-  /** Konfiguracja tooltipa wykresu. */
-  public readonly tooltipConfig: ApexTooltip = {
-    theme: 'dark',
-  };
+  /**
+   * Sygnał obliczeniowy konfiguracji tooltipa z formatowaniem wartości oraz jednostki.
+   * Tworzy nową referencję przy zmianie języka lub metryki, co wymusza natychmiastowe przerysowanie tooltipa w ApexCharts.
+   * @type {computed}
+   */
+  public readonly tooltipConfig = computed<ApexTooltip>(() => {
+    this.translationsService.currentLang();
+    this.timeFormatService.timeFormat();
+    const metric = this.selectedMetric();
+    const unit = metric === 'temperature' ? '°C' : metric === 'humidity' ? '%' : ' hPa';
+
+    return {
+      theme: 'dark',
+      x: {
+        show: false,
+      },
+      y: {
+        formatter: (val: number) =>
+          typeof val === 'number'
+            ? `${metric === 'pressure' ? val.toFixed(0) : val.toFixed(1)}${unit}`
+            : '',
+      },
+    };
+  });
+
+  /**
+   * Sygnał obliczeniowy serii danych wykresu mapujący punkty { x, y } z wartościami i etykietami.
+   * @type {computed}
+   */
+  public readonly chartSeries = computed<ApexAxisChartSeries>(() => {
+    const chartData = this.chartData();
+    const categories = this.translatedCategories();
+
+    const points = chartData.map((val, idx) => ({
+      x: categories[idx] ?? `P${idx}`,
+      y: val,
+    }));
+
+    const seriesName = this.translationsService.instant(this.selectedMetricLabel());
+
+    return [
+      {
+        name: seriesName,
+        data: points,
+      },
+    ];
+  });
+
+  /**
+   * Sygnał obliczeniowy zwracający etykietę dla wybranego przedziału czasowego.
+   * @type {computed}
+   */
+  public selectedTimeframeLabel = computed(
+    () =>
+      this.timeframeOptions.find((t) => t.value === this.selectedTimeframe())?.labelKey ??
+      'lightsPage.today',
+  );
+
+  /**
+   * Sygnał obliczeniowy zwracający etykietę dla wybranego parametru.
+   * @type {computed}
+   */
+  public selectedMetricLabel = computed(
+    () =>
+      this.metricOptions.find((m) => m.value === this.selectedMetric())?.labelKey ??
+      'temperatureDisplay.title',
+  );
+
+  /**
+   * Inicjalizuje komponent — pobiera początkowe dane historii powietrza z API.
+   *
+   * @returns {void}
+   */
+  public ngOnInit(): void {
+    this.airHistoryService.loadAirHistory(this.selectedTimeframe());
+  }
 
   /**
    * Przełącza widoczność menu rozwijanego (timeframe lub metric).
@@ -230,24 +360,86 @@ export class AirChartsComponent {
   }
 
   /**
-   * Ustawia wybrany przedział czasu i zamyka dropdown.
+   * Ustawia wybrany przedział czasu, zamyka dropdown i odświeża historię pomiarów.
    *
-   * @param {'today' | 'week' | 'month'} timeframe Wybrany przedział czasu ('today', 'week', 'month').
+   * @param {AirTimeframe} timeframe Wybrany przedział czasu ('today', 'week', 'month').
    * @returns {void}
    */
-  public selectTimeframe(timeframe: 'today' | 'week' | 'month'): void {
+  public selectTimeframe(timeframe: AirTimeframe): void {
     this.activeDropdown.set(null);
-    this.selectedTimeframe.set(timeframe);
+    this.airHistoryService.loadAirHistory(timeframe);
   }
 
   /**
-   * Ustawia wybrany parametr, zamyka dropdown i odświeża statystyki.
+   * Ustawia wybrany parametr powietrza i zamyka dropdown.
    *
-   * @param metric Wybrany parametr ('temperature', 'humidity', 'pressure').
+   * @param {AirMetric} metric Wybrany parametr ('temperature', 'humidity', 'pressure').
    * @returns {void}
    */
-  public selectMetric(metric: 'temperature' | 'humidity' | 'pressure'): void {
+  public selectMetric(metric: AirMetric): void {
     this.activeDropdown.set(null);
     this.selectedMetric.set(metric);
+  }
+
+  /**
+   * Eksportuje dane wybranej metryki powietrza do pliku CSV dla aktualnego przedziału czasu.
+   *
+   * @returns {void}
+   */
+  public exportData(): void {
+    const categories = this.translatedCategories();
+    const data = this.chartData();
+    const timeframe = this.selectedTimeframe();
+    const metric = this.selectedMetric();
+
+    if (!data || data.length === 0) return;
+
+    const unit = metric === 'temperature' ? '°C' : metric === 'humidity' ? '%' : 'hPa';
+    const headers = [
+      `"${this.translationsService.instant('lightsPage.time')}"`,
+      `"${this.translationsService.instant(this.selectedMetricLabel())} (${unit})"`,
+    ];
+
+    const rows = categories.map((label, index) => [
+      `"${timeframe === 'today' ? this.timeFormatService.formatTimeString(label) : label}"`,
+      data[index] ?? '',
+    ]);
+
+    const csvContent =
+      '\uFEFF' + [headers.join(','), ...rows.map((row) => row.join(','))].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+
+    const today = new Date().toISOString().split('T')[0];
+    anchor.href = url;
+    anchor.download = `solidhome-powietrze-${metric}-${timeframe}-${today}.csv`;
+    anchor.click();
+
+    URL.revokeObjectURL(url);
+  }
+
+  /**
+   * Czyści dane wykresu historii powietrza i odświeża widok.
+   *
+   * @returns {void}
+   */
+  public clearData(): void {
+    this.airHistoryService.clearAirHistory().subscribe({
+      next: () => {
+        this.airHistoryService.loadAirHistory(this.selectedTimeframe());
+      },
+      error: (err) => console.error('Error:', err),
+    });
+  }
+
+  /**
+   * Ponawia pobranie danych historii powietrza po wystąpieniu błędu.
+   *
+   * @returns {void}
+   */
+  public onRetry(): void {
+    this.airHistoryService.loadAirHistory(this.selectedTimeframe());
   }
 }

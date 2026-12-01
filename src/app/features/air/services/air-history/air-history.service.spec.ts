@@ -251,6 +251,35 @@ describe('AirHistoryService', () => {
       expect(apiServiceMock.get).not.toHaveBeenCalled();
     });
 
+    it('should overwrite last measurement when air_updated arrives in the same minute', () => {
+      const now = new Date('2026-12-01T18:02:30');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const sameMinuteLabel = `${hh}:${mm}`;
+
+      service.currentTimeframe.set('today');
+      service.historyData.set({
+        timeframe: 'today',
+        categories: ['18:00', '18:01', sameMinuteLabel],
+        temperature: [21.5, 21.6, 21.7],
+        humidity: [45.0, 45.2, 45.5],
+        pressure: [1013.2, 1013.4, 1013.5],
+      });
+
+      sseAirUpdatedSubject.next({
+        temperature: 22.9,
+        humidity: 47.0,
+        pressure: 1015.0,
+        createdAt: now.toISOString(),
+      });
+
+      const updated = service.historyData();
+      expect(updated?.categories.length).toBe(3);
+      expect(updated?.temperature[2]).toBe(22.9);
+      expect(updated?.humidity[2]).toBe(47.0);
+      expect(updated?.pressure[2]).toBe(1015.0);
+    });
+
     it('should call loadAirHistory for today when historyData is null', () => {
       service.currentTimeframe.set('today');
       service.historyData.set(null);

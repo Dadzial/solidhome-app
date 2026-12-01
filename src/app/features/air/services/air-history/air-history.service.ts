@@ -77,14 +77,31 @@ export class AirHistoryService {
 
       const date = measurement.createdAt ? new Date(measurement.createdAt) : new Date();
       const timeLabel = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+      const lastIndex = currentData.categories.length - 1;
 
-      this.historyData.set({
-        ...currentData,
-        categories: [...currentData.categories, timeLabel].slice(-60),
-        temperature: [...currentData.temperature, measurement.temperature].slice(-60),
-        humidity: [...currentData.humidity, measurement.humidity].slice(-60),
-        pressure: [...currentData.pressure, measurement.pressure].slice(-60),
-      });
+      if (lastIndex >= 0 && currentData.categories[lastIndex] === timeLabel) {
+        const temperature = [...currentData.temperature];
+        const humidity = [...currentData.humidity];
+        const pressure = [...currentData.pressure];
+        temperature[lastIndex] = measurement.temperature;
+        humidity[lastIndex] = measurement.humidity;
+        pressure[lastIndex] = measurement.pressure;
+
+        this.historyData.set({
+          ...currentData,
+          temperature,
+          humidity,
+          pressure,
+        });
+      } else {
+        this.historyData.set({
+          ...currentData,
+          categories: [...currentData.categories, timeLabel].slice(-60),
+          temperature: [...currentData.temperature, measurement.temperature].slice(-60),
+          humidity: [...currentData.humidity, measurement.humidity].slice(-60),
+          pressure: [...currentData.pressure, measurement.pressure].slice(-60),
+        });
+      }
       this.errorMessage.set(null);
     });
 

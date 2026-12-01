@@ -3,14 +3,79 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { SvgIconRegistryService } from 'angular-svg-icon';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
+import { signal } from '@angular/core';
 import { AirChartsComponent } from './air-charts.component';
+import { AirHistoryService } from '@features/air/services/air-history/air-history.service';
+import { TranslationsService } from '@core/services/translations/translations.service';
+import { TimeFormatService } from '@features/settings/services/time-format/time-format.service';
+import { AirHistoryData, AirMetric, AirTimeframe } from '@features/air/models/air.models';
 
 describe('AirChartsComponent', () => {
   let component: AirChartsComponent;
   let fixture: ComponentFixture<AirChartsComponent>;
 
+  let historyDataSignal: ReturnType<typeof signal<AirHistoryData | null>>;
+  let currentTimeframeSignal: ReturnType<typeof signal<AirTimeframe>>;
+  let currentMetricSignal: ReturnType<typeof signal<AirMetric>>;
+  let errorMessageSignal: ReturnType<typeof signal<string | null>>;
+  let currentLangSignal: ReturnType<typeof signal<'pl' | 'en'>>;
+  let timeFormatSignal: ReturnType<typeof signal<'24h' | '12h'>>;
+
+  let airHistoryServiceMock: {
+    historyData: typeof historyDataSignal;
+    currentTimeframe: typeof currentTimeframeSignal;
+    currentMetric: typeof currentMetricSignal;
+    errorMessage: typeof errorMessageSignal;
+    loadAirHistory: ReturnType<typeof vi.fn>;
+    clearAirHistory: ReturnType<typeof vi.fn>;
+  };
+
+  let translationsServiceMock: {
+    currentLang: typeof currentLangSignal;
+    instant: ReturnType<typeof vi.fn>;
+  };
+
+  let timeFormatServiceMock: {
+    timeFormat: typeof timeFormatSignal;
+    formatTimeString: ReturnType<typeof vi.fn>;
+  };
+
+  const mockHistoryData: AirHistoryData = {
+    timeframe: 'today',
+    categories: ['12:00', '13:00', '14:00'],
+    temperature: [20.5, 21.0, 22.5],
+    humidity: [50.0, 52.5, 55.0],
+    pressure: [1012, 1013, 1014],
+  };
+
   beforeEach(async () => {
+    historyDataSignal = signal<AirHistoryData | null>(mockHistoryData);
+    currentTimeframeSignal = signal<AirTimeframe>('today');
+    currentMetricSignal = signal<AirMetric>('temperature');
+    errorMessageSignal = signal<string | null>(null);
+    currentLangSignal = signal<'pl' | 'en'>('pl');
+    timeFormatSignal = signal<'24h' | '12h'>('24h');
+
+    airHistoryServiceMock = {
+      historyData: historyDataSignal,
+      currentTimeframe: currentTimeframeSignal,
+      currentMetric: currentMetricSignal,
+      errorMessage: errorMessageSignal,
+      loadAirHistory: vi.fn(),
+      clearAirHistory: vi.fn().mockReturnValue(of({ message: 'Cleared', deletedCount: 5 })),
+    };
+
+    translationsServiceMock = {
+      currentLang: currentLangSignal,
+      instant: vi.fn((key: string) => key),
+    };
+
+    timeFormatServiceMock = {
+      timeFormat: timeFormatSignal,
+      formatTimeString: vi.fn((val: string) => val),
+    };
+
     const mockSvgRegistry: Partial<SvgIconRegistryService> = {
       loadSvg: () => of(undefined),
     };
@@ -21,6 +86,9 @@ describe('AirChartsComponent', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideTranslateService(),
+        { provide: AirHistoryService, useValue: airHistoryServiceMock },
+        { provide: TranslationsService, useValue: translationsServiceMock },
+        { provide: TimeFormatService, useValue: timeFormatServiceMock },
         { provide: SvgIconRegistryService, useValue: mockSvgRegistry },
       ],
     }).compileComponents();
@@ -30,8 +98,14 @@ describe('AirChartsComponent', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.clearAllMocks();
+  });
+
+  it('should create and call loadAirHistory on init', () => {
     expect(component).toBeTruthy();
+    expect(airHistoryServiceMock.loadAirHistory).toHaveBeenCalledWith('today');
   });
 
   it('should initialize with default dropdown state and labels', () => {
@@ -54,17 +128,12 @@ describe('AirChartsComponent', () => {
       expect(component.activeDropdown()).toBeNull();
     });
 
-    it('should select timeframe, update computed label and close dropdown', () => {
+    it('should select timeframe, call loadAirHistory and close dropdown', () => {
       component.toggleDropdown('timeframe');
       component.selectTimeframe('week');
 
-      expect(component.selectedTimeframe()).toBe('week');
-      expect(component.selectedTimeframeLabel()).toBe('lightsPage.week');
+      expect(airHistoryServiceMock.loadAirHistory).toHaveBeenCalledWith('week');
       expect(component.activeDropdown()).toBeNull();
-
-      component.selectTimeframe('month');
-      expect(component.selectedTimeframe()).toBe('month');
-      expect(component.selectedTimeframeLabel()).toBe('lightsPage.month');
     });
 
     it('should select metric, update computed label and close dropdown', () => {
@@ -97,16 +166,75 @@ describe('AirChartsComponent', () => {
 
       dropdownOptions[1].click();
       fixture.detectChanges();
-      expect(component.selectedTimeframe()).toBe('week');
+      expect(airHistoryServiceMock.loadAirHistory).toHaveBeenCalledWith('week');
       expect(component.activeDropdown()).toBeNull();
     });
   });
 
+  describe('chartSeries and translatedCategories', () => {
+    it('should compute chartSeries as { x, y } points for selected metric', () => {
+      const series = component.chartSeries();
+      expect(series).toEqual([
+        {
+          name: 'temperatureDisplay.title',
+          data: [
+            { x: '12:00', y: 20.5 },
+            { x: '13:00', y: 21.0 },
+            { x: '14:00', y: 22.5 },
+          ],
+        },
+      ]);
+
+      component.selectMetric('humidity');
+      expect(component.chartSeries()[0].data).toEqual([
+        { x: '12:00', y: 50.0 },
+        { x: '13:00', y: 52.5 },
+        { x: '14:00', y: 55.0 },
+      ]);
+    });
+
+    it('should return empty data array when historyData is null', () => {
+      historyDataSignal.set(null);
+      expect(component.chartSeries()[0].data).toEqual([]);
+    });
+
+    it('should translate week and month categories based on currentLang', () => {
+      currentTimeframeSignal.set('week');
+      historyDataSignal.set({
+        ...mockHistoryData,
+        timeframe: 'week',
+        categories: ['Pn', 'Wt'],
+        temperature: [null, 22.0],
+      });
+
+      expect(component.translatedCategories()).toEqual(['Pn', 'Wt']);
+
+      currentLangSignal.set('en');
+      expect(component.translatedCategories()).toEqual(['Mon', 'Tue']);
+
+      currentTimeframeSignal.set('month');
+      historyDataSignal.set({
+        ...mockHistoryData,
+        timeframe: 'month',
+        categories: ['Tydz 1'],
+        temperature: [21.5],
+      });
+      expect(component.translatedCategories()).toEqual(['Wk 1']);
+
+      currentLangSignal.set('pl');
+      expect(component.translatedCategories()).toEqual(['Tydz 1']);
+    });
+  });
+
   describe('chart configuration', () => {
-    it('should initialize with empty chartSeries and area chart config', () => {
-      expect(component.chartSeries).toEqual([{ name: '', data: [] }]);
-      expect(component.chartConfig.type).toBe('area');
-      expect(component.chartConfig.toolbar?.show).toBe(false);
+    it('should set tickAmount to 5 on today and undefined on week/month in xaxisConfig', () => {
+      expect(component.xaxisConfig().tickAmount).toBe(5);
+
+      currentTimeframeSignal.set('week');
+      expect(component.xaxisConfig().tickAmount).toBeUndefined();
+
+      currentTimeframeSignal.set('month');
+      expect(component.xaxisConfig().tickAmount).toBeUndefined();
     });
 
     it('should update yaxisConfig range and formatter when metric changes', () => {
@@ -131,10 +259,84 @@ describe('AirChartsComponent', () => {
       expect(pressFormatter?.(1013.4)).toBe('1013');
     });
 
+    it('should hide x header and format y unit in tooltipConfig', () => {
+      const tooltip = component.tooltipConfig();
+      expect(tooltip.x).toEqual({ show: false });
+
+      const getYFormatter = () =>
+        (component.tooltipConfig().y as { formatter?: (val: number) => string })?.formatter;
+
+      expect(getYFormatter()?.(21.5)).toBe('21.5°C');
+
+      component.selectMetric('humidity');
+      expect(getYFormatter()?.(60)).toBe('60.0%');
+
+      component.selectMetric('pressure');
+      expect(getYFormatter()?.(1013)).toBe('1013 hPa');
+    });
+
     it('should render apx-chart element in template', () => {
       fixture.detectChanges();
       const chartEl = fixture.nativeElement.querySelector('apx-chart');
       expect(chartEl).toBeTruthy();
+    });
+  });
+
+  describe('actions and error overlay', () => {
+    it('should call clearAirHistory and reload on clearData', () => {
+      airHistoryServiceMock.loadAirHistory.mockClear();
+      component.clearData();
+
+      expect(airHistoryServiceMock.clearAirHistory).toHaveBeenCalledTimes(1);
+      expect(airHistoryServiceMock.loadAirHistory).toHaveBeenCalledWith('today');
+    });
+
+    it('should log error when clearAirHistory fails', () => {
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+      airHistoryServiceMock.clearAirHistory.mockReturnValue(throwError(() => new Error('Failed')));
+
+      component.clearData();
+
+      expect(consoleSpy).toHaveBeenCalledWith('Error:', expect.anything());
+    });
+
+    it('should export CSV when data is available and skip when empty', () => {
+      const createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-url');
+      const revokeObjectURLSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+      const anchorMock = {
+        href: '',
+        download: '',
+        click: vi.fn(),
+      } as unknown as HTMLAnchorElement;
+      const createElementSpy = vi.spyOn(document, 'createElement').mockReturnValue(anchorMock);
+
+      component.exportData();
+
+      expect(createElementSpy).toHaveBeenCalledWith('a');
+      expect(anchorMock.click).toHaveBeenCalledTimes(1);
+      expect(anchorMock.download).toContain('solidhome-powietrze-temperature-today-');
+      expect(revokeObjectURLSpy).toHaveBeenCalledWith('blob:mock-url');
+
+      createObjectURLSpy.mockClear();
+      historyDataSignal.set(null);
+      component.exportData();
+      expect(createObjectURLSpy).not.toHaveBeenCalled();
+    });
+
+    it('should call loadAirHistory on onRetry', () => {
+      airHistoryServiceMock.loadAirHistory.mockClear();
+      component.onRetry();
+      expect(airHistoryServiceMock.loadAirHistory).toHaveBeenCalledWith('today');
+    });
+
+    it('should show error overlay when errorMessage is set and hide when hideError is true', () => {
+      errorMessageSignal.set('apiErrors.server');
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('app-error-overlay')).toBeTruthy();
+
+      fixture.componentRef.setInput('hideError', true);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('app-error-overlay')).toBeFalsy();
     });
   });
 });
