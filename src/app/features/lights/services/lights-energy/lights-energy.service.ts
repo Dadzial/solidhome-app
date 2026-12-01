@@ -26,7 +26,7 @@ export class LightsEnergyService {
 
   /**
    * Sygnał przechowujący bieżące dane statystyk zużycia energii pobrane z API.
-   * @type {signal}
+   * @type {signal<LightEnergyData | null>}
    */
   public readonly energyData = signal<LightEnergyData | null>(null);
 
