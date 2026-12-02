@@ -4,6 +4,7 @@ import {
   PressureUnit,
   HumidityUnit,
 } from '@features/settings/models/settings.models';
+import { AirMetric } from '@features/air/models/air.models';
 
 /**
  * Serwis odpowiedzialny za zarządzanie jednostkami pomiarowymi (temperatura, ciśnienie, wilgotność) w aplikacji.
@@ -84,19 +85,61 @@ export class AirUnitsFormatService {
   }
 
   /**
-   * Konwertuje ciąg temperatury, ciśnienia i wilgotności na odpowiednie jednostki w zależności od aktualnych ustawień.
+   * Przelicza wartość wybranego parametru powietrza z jednostki bazowej API (°C, hPa, %)
+   * na aktualnie wybraną jednostkę użytkownika i zwraca ją jako sformatowany ciąg tekstowy.
    *
    * ### Zasady działania:
-   * - Dla temperatury: konwertuje z °C na °F, jeśli aktualna jednostka to `'F'`.
-   * - Dla ciśnienia: konwertuje z hPa na mmHg, jeśli aktualna jednostka to `'mmHg'`.
-   * - Dla wilgotności: konwertuje z % na g/m³, jeśli aktualna jednostka to `'g/m³'`.
+   * - `'temperature'`: konwertuje z `°C` na `°F`, jeśli aktywna jednostka to `'F'`.
+   * - `'pressure'`: konwertuje z `hPa` na `mmHg`, jeśli aktywna jednostka to `'mmHg'`.
+   * - `'humidity'`: konwertuje z `%` na `g/m³` (wzór Magnusa, wymaga `tempC` w °C), jeśli aktywna jednostka to `'g/m³'`.
+   * - Gdy `value` ma wartość `null`, `undefined` lub `NaN` (albo brak `tempC` przy konwersji na `g/m³`), zwraca `'--'`.
    *
-   * @param {string} tempStr Ciąg reprezentujący temperaturę w stopniach Celsjusza (np. `"25.0"`).
-   * @param {string} pressureStr Ciąg reprezentujący ciśnienie w hPa (np. `"1013"`).
-   * @param {string} humidityStr Ciąg reprezentujący wilgotność w procentach (np. `"60"`).
-   * @returns {string} Sformatowany ciąg z temperaturą, ciśnieniem i wilgotnością w odpowiednich jednostkach.
+   * @param {AirMetric} metric Rodzaj parametru powietrza (`'temperature' | 'pressure' | 'humidity'`).
+   * @param {number | null | undefined} value Wartość pomiaru w jednostce bazowej z API (`°C`, `hPa` lub `%`).
+   * @param {boolean} [withUnit=true] Określa, czy do wyniku ma zostać doklejony symbol jednostki (np. `' °C'`).
+   * @param {number | null} [tempC] Opcjonalna temperatura w `°C` wymagana do przeliczenia wilgotności względnej na `g/m³`.
+   * @returns {string} Przeliczona wartość jako ciąg znaków (np. `"77 °F"`, `"77"` lub `"--"`).
    */
-  public formatUnitsString(tempStr: string, pressureStr: string, humidityStr: string): string {}
+  public formatAirUnit(
+    metric: AirMetric,
+    value: number | null | undefined,
+    withUnit = true,
+    tempC?: number | null,
+  ): string {
+    if (value === null || value === undefined || Number.isNaN(value)) {
+      return '--';
+    }
+
+    let converted = value;
+    let unit: string;
+
+    if (metric === 'temperature') {
+      const tempUnit = this.temperatureUnit();
+      unit = tempUnit === 'F' ? '°F' : '°C';
+      if (tempUnit === 'F') {
+        converted = (value * 9) / 5 + 32;
+      }
+    } else if (metric === 'pressure') {
+      const pressUnit = this.pressureUnit();
+      unit = pressUnit;
+      if (pressUnit === 'mmHg') {
+        converted = value * 0.750062;
+      }
+    } else {
+      const humUnit = this.humidityUnit();
+      unit = humUnit;
+      if (humUnit === 'g/m³') {
+        if (tempC === undefined || tempC === null || Number.isNaN(tempC)) {
+          return '--';
+        }
+        const saturationVaporPressure = 6.112 * Math.exp((17.67 * tempC) / (tempC + 243.5));
+        converted = (saturationVaporPressure * value * 2.1674) / (273.15 + tempC);
+      }
+    }
+
+    const formattedNumber = String(Number(converted.toFixed(1)));
+    return withUnit ? `${formattedNumber} ${unit}` : formattedNumber;
+  }
 
   /**
    * Odczytuje zapisany format temperatury z pamięci lokalnej przeglądarki (`localStorage`).
