@@ -4,7 +4,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
 import { OutsideDataReadService } from '@features/air/services/outside-data-read/outside-data-read.service';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
-import { TimeFormatService } from '@features/settings/services/time-format/time-format.service';
+import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
 import { TranslationsService } from '@core/services/translations/translations.service';
 
 /**
@@ -30,7 +30,7 @@ export class OutsideDataComponent implements OnInit {
   public readonly airDataService = inject(AirDataReadService);
 
   /** Serwis obsługujący format czasu w aplikacji. */
-  public readonly timeFormatService = inject(TimeFormatService);
+  public readonly timeFormatService = inject(TimeUnitsFormatService);
 
   /** Serwis obsługujący aktualny język i translacje. */
   private translate = inject(TranslationsService);

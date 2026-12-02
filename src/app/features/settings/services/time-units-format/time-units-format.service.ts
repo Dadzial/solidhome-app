@@ -17,11 +17,11 @@ export type TimeFormat = '12h' | '24h';
 @Injectable({
   providedIn: 'root',
 })
-export class TimeFormatService {
+export class TimeUnitsFormatService {
   /**
    * Klucz używany do przechowywania formatu czasu w localStorage.
    */
-  private readonly storageKey = 'solidhome-time-format';
+  private readonly storageKey = 'solidhome-time-units-format';
 
   /**
    * Sygnał przechowujący aktualny format czasu.

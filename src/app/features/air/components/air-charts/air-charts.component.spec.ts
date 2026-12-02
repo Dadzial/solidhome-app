@@ -8,7 +8,7 @@ import { signal } from '@angular/core';
 import { AirChartsComponent } from './air-charts.component';
 import { AirHistoryService } from '@features/air/services/air-history/air-history.service';
 import { TranslationsService } from '@core/services/translations/translations.service';
-import { TimeFormatService } from '@features/settings/services/time-format/time-format.service';
+import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
 import { AirHistoryData, AirMetric, AirTimeframe } from '@features/air/models/air.models';
 
 describe('AirChartsComponent', () => {
@@ -88,7 +88,7 @@ describe('AirChartsComponent', () => {
         provideTranslateService(),
         { provide: AirHistoryService, useValue: airHistoryServiceMock },
         { provide: TranslationsService, useValue: translationsServiceMock },
-        { provide: TimeFormatService, useValue: timeFormatServiceMock },
+        { provide: TimeUnitsFormatService, useValue: timeFormatServiceMock },
         { provide: SvgIconRegistryService, useValue: mockSvgRegistry },
       ],
     }).compileComponents();

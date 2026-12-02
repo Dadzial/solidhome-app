@@ -2,7 +2,7 @@ import { Component, signal, computed, inject, OnInit, input } from '@angular/cor
 import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslationsService } from '@core/services/translations/translations.service';
-import { TimeFormatService } from '@features/settings/services/time-format/time-format.service';
+import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
 import {
   ChartComponent,
   ApexAxisChartSeries,
@@ -60,7 +60,7 @@ export class AirChartsComponent implements OnInit {
   private translationsService = inject(TranslationsService);
 
   /** Serwis obsługujący preferencje formatowania czasu. */
-  private timeFormatService = inject(TimeFormatService);
+  private timeFormatService = inject(TimeUnitsFormatService);
 
   /** Serwis zarządzający pobieraniem i historią danych jakości powietrza. */
   private airHistoryService = inject(AirHistoryService);

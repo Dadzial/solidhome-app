@@ -9,7 +9,7 @@ import { LightsEnergyService } from '@features/lights/services/lights-energy/lig
 import { LightEnergyData } from '@features/lights/models/lights.models';
 
 import { TranslationsService } from '@core/services/translations/translations.service';
-import { TimeFormatService } from '@features/settings/services/time-format/time-format.service';
+import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
 
 const mockEnergyData: LightEnergyData = {
   name: 'entireHouse',
@@ -35,7 +35,7 @@ describe('LightsEnergyComponent', () => {
   let fixture: ComponentFixture<LightsEnergyComponent>;
   let lightsEnergyService: LightsEnergyService;
   let translationsService: TranslationsService;
-  let timeFormatService: TimeFormatService;
+  let timeFormatService: TimeUnitsFormatService;
 
   beforeEach(async () => {
     localStorage.clear();
@@ -57,7 +57,7 @@ describe('LightsEnergyComponent', () => {
 
     lightsEnergyService = TestBed.inject(LightsEnergyService);
     translationsService = TestBed.inject(TranslationsService);
-    timeFormatService = TestBed.inject(TimeFormatService);
+    timeFormatService = TestBed.inject(TimeUnitsFormatService);
 
     vi.spyOn(translationsService, 'instant').mockImplementation((key: string) => {
       if (key === 'lightsPage.energyConsumptionKwh') {

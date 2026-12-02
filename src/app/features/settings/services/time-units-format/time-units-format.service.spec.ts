@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
-import { TimeFormatService } from './time-format.service';
+import { TimeUnitsFormatService } from './time-units-format.service';
 
-describe('TimeFormatService', () => {
-  let service: TimeFormatService;
+describe('TimeUnitsFormatService', () => {
+  let service: TimeUnitsFormatService;
 
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [TimeFormatService],
+      providers: [TimeUnitsFormatService],
     });
-    service = TestBed.inject(TimeFormatService);
+    service = TestBed.inject(TimeUnitsFormatService);
   });
 
   afterEach(() => {
@@ -24,16 +24,16 @@ describe('TimeFormatService', () => {
 
   describe('initialization from localStorage', () => {
     it('should initialize with "12h" when saved in localStorage', () => {
-      localStorage.setItem('solidhome-time-format', '12h');
+      localStorage.setItem('solidhome-time-units-format', '12h');
 
-      const customService = new TimeFormatService();
+      const customService = new TimeUnitsFormatService();
       expect(customService.timeFormat()).toBe('12h');
     });
 
     it('should fallback to "24h" when localStorage contains invalid format', () => {
-      localStorage.setItem('solidhome-time-format', 'invalid_format');
+      localStorage.setItem('solidhome-time-units-format', 'invalid_format');
 
-      const customService = new TimeFormatService();
+      const customService = new TimeUnitsFormatService();
       expect(customService.timeFormat()).toBe('24h');
     });
   });
@@ -43,12 +43,12 @@ describe('TimeFormatService', () => {
       service.setTimeFormat('12h');
 
       expect(service.timeFormat()).toBe('12h');
-      expect(localStorage.getItem('solidhome-time-format')).toBe('12h');
+      expect(localStorage.getItem('solidhome-time-units-format')).toBe('12h');
 
       service.setTimeFormat('24h');
 
       expect(service.timeFormat()).toBe('24h');
-      expect(localStorage.getItem('solidhome-time-format')).toBe('24h');
+      expect(localStorage.getItem('solidhome-time-units-format')).toBe('24h');
     });
   });
 
