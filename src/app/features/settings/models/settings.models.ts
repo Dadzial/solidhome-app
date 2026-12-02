@@ -32,3 +32,18 @@ export interface UpdateUserResponse {
  * Typ reprezentujący dostępne formaty czasu w aplikacji.
  */
 export type TimeFormat = '12h' | '24h';
+
+/**
+ * Typ reprezentujący dostępne jednostki temperatury w aplikacji.
+ */
+export type TemperatureUnit = 'C' | 'F';
+
+/**
+ * Typ reprezentujący dostępne jednostki ciśnienia w aplikacji.
+ */
+export type PressureUnit = 'hPa' | 'mmHg';
+
+/**
+ * Typ reprezentujący dostępne jednostki wilgotności w aplikacji.
+ */
+export type HumidityUnit = '%' | 'g/m³';
