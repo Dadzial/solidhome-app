@@ -1,10 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-
-/**
- * Typ reprezentujący dostępne formaty czasu w aplikacji.
- * @type TimeFormat
- */
-export type TimeFormat = '12h' | '24h';
+import { TimeFormat } from '@features/settings/models/settings.models';
 
 /**
  * Serwis odpowiedzialny za zarządzanie formatem czasu (12h/24h) w aplikacji.

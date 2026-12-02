@@ -27,3 +27,8 @@ export interface UpdateUserResponse {
   _id: string;
   userName: string;
 }
+
+/**
+ * Typ reprezentujący dostępne formaty czasu w aplikacji.
+ */
+export type TimeFormat = '12h' | '24h';
