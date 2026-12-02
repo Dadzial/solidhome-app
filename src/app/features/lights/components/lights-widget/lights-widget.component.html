@@ -151,7 +151,7 @@
                 item.name | translate
               }}</span>
               <!-- Akcja wykonana przez użytkownika — imię użytkownika wyróżnione kolorem -->
-              <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary/60">
+              <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
                 {{
                   (item.action === 'ON'
                     ? 'home.lightsWidget.turnOnBy'
@@ -166,7 +166,7 @@
           </div>
           <!-- Znacznik czasu zdarzenia -->
           <span
-            class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary/50 text-right shrink-0"
+            class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
           >
             {{
               (item.action === 'ON'
