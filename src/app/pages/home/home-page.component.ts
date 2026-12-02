@@ -5,6 +5,7 @@ import { NavbarComponent } from '@shared/components/navbar/navbar.component';
 import { FooterComponent } from '@shared/components/footer/footer.component';
 import { LightsWidgetComponent } from '@features/lights/components/lights-widget/lights-widget.component';
 import { AirWidgetComponent } from '@features/air/components/air-widget/air-widget.component';
+import { EntrancesWidgetComponent } from '@features/entrances/components/entrances-widget/entrances-widget.component';
 
 /**
  * Komponent strony głównej aplikacji po zalogowaniu.
@@ -26,6 +27,7 @@ import { AirWidgetComponent } from '@features/air/components/air-widget/air-widg
     FooterComponent,
     LightsWidgetComponent,
     AirWidgetComponent,
+    EntrancesWidgetComponent,
   ],
   standalone: true,
   templateUrl: './home-page.component.html',
