@@ -379,11 +379,21 @@
           >{{ 'home.settingsModal.temperature' | translate }}
         </span>
         <div class="flex items-center p-1">
-          <button class="px-3 py-1 text-body-12-regular text-accent transition-all cursor-pointer">
+          <button
+            (click)="airUnitsFormatService.setTemperatureUnit('C')"
+            [class.text-accent]="airUnitsFormatService.temperatureUnit() === 'C'"
+            [class.text-text-primary]="airUnitsFormatService.temperatureUnit() !== 'C'"
+            [class.opacity-75]="airUnitsFormatService.temperatureUnit() !== 'C'"
+            class="px-3 py-1 text-body-12-regular transition-all cursor-pointer"
+          >
             °C
           </button>
           <button
-            class="px-3 py-1 text-body-12-regular text-text-primary opacity-75 hover:opacity-100 transition-all cursor-pointer"
+            (click)="airUnitsFormatService.setTemperatureUnit('F')"
+            [class.text-accent]="airUnitsFormatService.temperatureUnit() === 'F'"
+            [class.text-text-primary]="airUnitsFormatService.temperatureUnit() !== 'F'"
+            [class.opacity-75]="airUnitsFormatService.temperatureUnit() !== 'F'"
+            class="px-3 py-1 text-body-12-regular transition-all cursor-pointer"
           >
             °F
           </button>
@@ -395,11 +405,21 @@
           >{{ 'home.settingsModal.pressure' | translate }}
         </span>
         <div class="flex items-center p-1">
-          <button class="px-3 py-1 text-body-12-regular text-accent transition-all cursor-pointer">
+          <button
+            (click)="airUnitsFormatService.setPressureUnit('hPa')"
+            [class.text-accent]="airUnitsFormatService.pressureUnit() === 'hPa'"
+            [class.text-text-primary]="airUnitsFormatService.pressureUnit() !== 'hPa'"
+            [class.opacity-75]="airUnitsFormatService.pressureUnit() !== 'hPa'"
+            class="px-3 py-1 text-body-12-regular transition-all cursor-pointer"
+          >
             hPa
           </button>
           <button
-            class="px-3 py-1 text-body-12-regular text-text-primary opacity-75 hover:opacity-100 transition-all cursor-pointer"
+            (click)="airUnitsFormatService.setPressureUnit('mmHg')"
+            [class.text-accent]="airUnitsFormatService.pressureUnit() === 'mmHg'"
+            [class.text-text-primary]="airUnitsFormatService.pressureUnit() !== 'mmHg'"
+            [class.opacity-75]="airUnitsFormatService.pressureUnit() !== 'mmHg'"
+            class="px-3 py-1 text-body-12-regular transition-all cursor-pointer"
           >
             mmHg
           </button>
@@ -411,11 +431,21 @@
           'home.settingsModal.humidity' | translate
         }}</span>
         <div class="flex items-center p-1">
-          <button class="px-3 py-1 text-body-12-regular text-accent transition-all cursor-pointer">
+          <button
+            (click)="airUnitsFormatService.setHumidityUnit('%')"
+            [class.text-accent]="airUnitsFormatService.humidityUnit() === '%'"
+            [class.text-text-primary]="airUnitsFormatService.humidityUnit() !== '%'"
+            [class.opacity-75]="airUnitsFormatService.humidityUnit() !== '%'"
+            class="px-3 py-1 text-body-12-regular transition-all cursor-pointer"
+          >
             %
           </button>
           <button
-            class="px-3 py-1 text-body-12-regular text-text-primary opacity-75 hover:opacity-100 transition-all cursor-pointer"
+            (click)="airUnitsFormatService.setHumidityUnit('g/m³')"
+            [class.text-accent]="airUnitsFormatService.humidityUnit() === 'g/m³'"
+            [class.text-text-primary]="airUnitsFormatService.humidityUnit() !== 'g/m³'"
+            [class.opacity-75]="airUnitsFormatService.humidityUnit() !== 'g/m³'"
+            class="px-3 py-1 text-body-12-regular transition-all cursor-pointer"
           >
             g/m³
           </button>

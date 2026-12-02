@@ -6,6 +6,7 @@ import { ClickOutsideDirective } from '@shared/directives/click-outside/click-ou
 import { AccentColorService } from '@core/services/accent-color/accent-color.service';
 import { UserSettingsService } from '@features/settings/services/user-settings/user-settings.service';
 import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
+import { AirUnitsFormatService } from '@features/settings/services/air-units-format/air-units-format.service';
 import { LoginService } from '@features/auth/services/login/login.service';
 import { ApiError } from '@core/models/core.models';
 import {
@@ -46,6 +47,9 @@ export class SettingsModalComponent {
 
   /** Serwis obsługujący aktualizację danych profilu użytkownika. */
   private userSettingsService = inject(UserSettingsService);
+
+  /** Serwis obsługujący format jednostek powietrza w aplikacji. */
+  public airUnitsFormatService = inject(AirUnitsFormatService);
 
   /** Serwis obsługujący format czasu w aplikacji. */
   public timeFormatService = inject(TimeUnitsFormatService);

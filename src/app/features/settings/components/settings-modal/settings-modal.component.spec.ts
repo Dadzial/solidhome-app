@@ -483,4 +483,40 @@ describe('SettingsModalComponent', () => {
       expect(component.timeFormatService.timeFormat()).toBe('24h');
     });
   });
+
+  describe('airUnitsFormatService', () => {
+    it('should switch temperature, pressure and humidity units when clicking buttons', () => {
+      const setTempSpy = vi.spyOn(component.airUnitsFormatService, 'setTemperatureUnit');
+      const setPressSpy = vi.spyOn(component.airUnitsFormatService, 'setPressureUnit');
+      const setHumSpy = vi.spyOn(component.airUnitsFormatService, 'setHumidityUnit');
+
+      const buttons = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLElement[];
+      const findBtn = (label: string) =>
+        buttons.find((b) => b.textContent?.trim() === label) as HTMLElement;
+
+      findBtn('°F').click();
+      expect(setTempSpy).toHaveBeenCalledWith('F');
+      expect(component.airUnitsFormatService.temperatureUnit()).toBe('F');
+
+      findBtn('°C').click();
+      expect(setTempSpy).toHaveBeenCalledWith('C');
+      expect(component.airUnitsFormatService.temperatureUnit()).toBe('C');
+
+      findBtn('mmHg').click();
+      expect(setPressSpy).toHaveBeenCalledWith('mmHg');
+      expect(component.airUnitsFormatService.pressureUnit()).toBe('mmHg');
+
+      findBtn('hPa').click();
+      expect(setPressSpy).toHaveBeenCalledWith('hPa');
+      expect(component.airUnitsFormatService.pressureUnit()).toBe('hPa');
+
+      findBtn('g/m³').click();
+      expect(setHumSpy).toHaveBeenCalledWith('g/m³');
+      expect(component.airUnitsFormatService.humidityUnit()).toBe('g/m³');
+
+      findBtn('%').click();
+      expect(setHumSpy).toHaveBeenCalledWith('%');
+      expect(component.airUnitsFormatService.humidityUnit()).toBe('%');
+    });
+  });
 });
