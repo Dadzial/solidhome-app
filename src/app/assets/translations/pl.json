@@ -224,5 +224,8 @@
   },
   "entrances": {
     "title": "Bramy i drzwi"
+  },
+  "security": {
+    "title": "Bezpieczeństwo"
   }
 }
