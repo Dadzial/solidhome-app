@@ -2,6 +2,7 @@ import { Component, signal, computed, inject, OnInit, input } from '@angular/cor
 import { TranslateModule } from '@ngx-translate/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslationsService } from '@core/services/translations/translations.service';
+import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
 import { LightsScheduleService } from '@features/lights/services/lights-schedule/lights-schedule.service';
 import { ROOMS_NAMES_TRANSLATIONS } from '@features/lights/services/lights-history/lights-history.service';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
@@ -31,6 +32,9 @@ export class LightsScheduleComponent implements OnInit {
 
   /** Serwis zarządzający regułami harmonogramu oświetlenia w systemie. */
   public lightsScheduleService = inject(LightsScheduleService);
+
+  /** Serwis obsługujący format czasu w aplikacji. */
+  public timeFormatService = inject(TimeUnitsFormatService);
 
   /** Sygnał określający dostępność fizycznej płytki sterownika. */
   public readonly isBoardOnline = this.lightsScheduleService.hardwareStatusService.isBoardOnline;

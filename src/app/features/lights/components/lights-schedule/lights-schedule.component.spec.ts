@@ -314,5 +314,31 @@ describe('LightsScheduleComponent', () => {
       expect(toggleBtn.classList.contains('cursor-not-allowed')).toBe(true);
       expect(toggleBtn.classList.contains('opacity-50')).toBe(true);
     });
+
+    it('should format rule and creation form times according to TimeUnitsFormatService', () => {
+      lightsScheduleService.schedule.set([
+        {
+          id: 'r1',
+          name: 'Evening rule',
+          days: [1],
+          startTime: '18:00',
+          endTime: '22:30',
+          rooms: ['entireHouse'],
+          active: true,
+        },
+      ]);
+      component.timeFormatService.setTimeFormat('12h');
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.textContent).toContain('6:00 PM - 10:30 PM');
+
+      component.enableAddSchedule.set(true);
+      component.start.set(14);
+      component.end.set(20);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.textContent).toContain('2:00 PM');
+      expect(fixture.nativeElement.textContent).toContain('8:00 PM');
+    });
   });
 });

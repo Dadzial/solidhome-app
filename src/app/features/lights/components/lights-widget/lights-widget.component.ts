@@ -5,6 +5,7 @@ import { NgClass } from '@angular/common';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
 import { LightsControlService } from '@features/lights/services/lights-control/lights-control.service';
 import { LightsHistoryService } from '@features/lights/services/lights-history/lights-history.service';
+import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
 
 /**
  * Komponent widgetu sterowania oświetleniem domowym.
@@ -32,6 +33,9 @@ export class LightsWidgetComponent implements OnInit {
 
   /** Serwis obsługujący pobieranie i resetowanie historii zmian świateł. */
   public lightsHistoryService = inject(LightsHistoryService);
+
+  /** Serwis obsługujący format czasu w aplikacji. */
+  public readonly timeFormatService = inject(TimeUnitsFormatService);
 
   /**
    * Klucz i18n tytułu widgetu wyświetlanego w nagłówku.

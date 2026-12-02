@@ -218,5 +218,26 @@ describe('LightsWidgetComponent', () => {
 
       expect(toggleAllSpy).not.toHaveBeenCalled();
     });
+
+    it('should format history item time according to TimeUnitsFormatService', () => {
+      lightsHistoryService.history.set([
+        {
+          id: 'h1',
+          name: 'home.lightsWidget.rooms.livingRoom',
+          action: 'ON',
+          time: '18:35',
+          user: 'Admin',
+        },
+      ]);
+      component.timeFormatService.setTimeFormat('12h');
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.textContent).toContain('6:35 PM');
+
+      component.timeFormatService.setTimeFormat('24h');
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.textContent).toContain('18:35');
+    });
   });
 });
