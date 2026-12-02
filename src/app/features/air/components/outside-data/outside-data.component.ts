@@ -5,6 +5,7 @@ import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-ov
 import { OutsideDataReadService } from '@features/air/services/outside-data-read/outside-data-read.service';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
 import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
+import { AirUnitsFormatService } from '@features/settings/services/air-units-format/air-units-format.service';
 import { TranslationsService } from '@core/services/translations/translations.service';
 
 /**
@@ -31,6 +32,9 @@ export class OutsideDataComponent implements OnInit {
 
   /** Serwis obsługujący format czasu w aplikacji. */
   public readonly timeFormatService = inject(TimeUnitsFormatService);
+
+  /** Serwis formatujący jednostki parametrów powietrza. */
+  public readonly airUnitsFormatService = inject(AirUnitsFormatService);
 
   /** Serwis obsługujący aktualny język i translacje. */
   private translate = inject(TranslationsService);
@@ -69,9 +73,12 @@ export class OutsideDataComponent implements OnInit {
       return '--';
     }
 
-    const diff = indoor - outdoor;
+    const isF = this.airUnitsFormatService.temperatureFormat() === 'F';
+    const rawDiff = indoor - outdoor;
+    const diff = isF ? (rawDiff * 9) / 5 : rawDiff;
     const sign = diff > 0 ? '+' : '';
-    return `${sign}${diff.toFixed(1)} °C`;
+    const unit = isF ? '°F' : '°C';
+    return `${sign}${diff.toFixed(1)} ${unit}`;
   });
 
   /**

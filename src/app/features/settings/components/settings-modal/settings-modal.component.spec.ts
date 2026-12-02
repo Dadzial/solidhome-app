@@ -486,9 +486,9 @@ describe('SettingsModalComponent', () => {
 
   describe('airUnitsFormatService', () => {
     it('should switch temperature, pressure and humidity units when clicking buttons', () => {
-      const setTempSpy = vi.spyOn(component.airUnitsFormatService, 'setTemperatureUnit');
-      const setPressSpy = vi.spyOn(component.airUnitsFormatService, 'setPressureUnit');
-      const setHumSpy = vi.spyOn(component.airUnitsFormatService, 'setHumidityUnit');
+      const setTempSpy = vi.spyOn(component.airUnitsFormatService, 'setTemperatureFormat');
+      const setPressSpy = vi.spyOn(component.airUnitsFormatService, 'setPressureFormat');
+      const setHumSpy = vi.spyOn(component.airUnitsFormatService, 'setHumidityFormat');
 
       const buttons = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLElement[];
       const findBtn = (label: string) =>
@@ -496,27 +496,27 @@ describe('SettingsModalComponent', () => {
 
       findBtn('°F').click();
       expect(setTempSpy).toHaveBeenCalledWith('F');
-      expect(component.airUnitsFormatService.temperatureUnit()).toBe('F');
+      expect(component.airUnitsFormatService.temperatureFormat()).toBe('F');
 
       findBtn('°C').click();
       expect(setTempSpy).toHaveBeenCalledWith('C');
-      expect(component.airUnitsFormatService.temperatureUnit()).toBe('C');
+      expect(component.airUnitsFormatService.temperatureFormat()).toBe('C');
 
       findBtn('mmHg').click();
       expect(setPressSpy).toHaveBeenCalledWith('mmHg');
-      expect(component.airUnitsFormatService.pressureUnit()).toBe('mmHg');
+      expect(component.airUnitsFormatService.pressureFormat()).toBe('mmHg');
 
       findBtn('hPa').click();
       expect(setPressSpy).toHaveBeenCalledWith('hPa');
-      expect(component.airUnitsFormatService.pressureUnit()).toBe('hPa');
+      expect(component.airUnitsFormatService.pressureFormat()).toBe('hPa');
 
       findBtn('g/m³').click();
       expect(setHumSpy).toHaveBeenCalledWith('g/m³');
-      expect(component.airUnitsFormatService.humidityUnit()).toBe('g/m³');
+      expect(component.airUnitsFormatService.humidityFormat()).toBe('g/m³');
 
       findBtn('%').click();
       expect(setHumSpy).toHaveBeenCalledWith('%');
-      expect(component.airUnitsFormatService.humidityUnit()).toBe('%');
+      expect(component.airUnitsFormatService.humidityFormat()).toBe('%');
     });
   });
 });

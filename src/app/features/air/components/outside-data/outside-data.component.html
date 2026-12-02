@@ -30,18 +30,24 @@
       <div class="flex flex-col gap-1.5">
         <div class="flex items-baseline gap-1">
           <span class="text-headline-h1-36-bold text-text-primary leading-none">
-            {{ currentWeather()?.temperature !== undefined ? currentWeather()?.temperature : '--' }}
+            {{
+              airUnitsFormatService.formatAirString(
+                'temperature',
+                currentWeather()?.temperature,
+                false
+              )
+            }}
           </span>
-          <span class="text-body-24-semibold text-text-primary leading-none">°C</span>
+          <span class="text-body-24-semibold text-text-primary leading-none">
+            {{ airUnitsFormatService.temperatureFormat() === 'F' ? '°F' : '°C' }}
+          </span>
         </div>
         <span class="text-body-14-medium text-accent capitalize">
           {{ getWeatherDescription(currentWeather()?.description) }}
         </span>
         <span class="text-body-12-regular text-text-primary">
           {{ 'outsideData.feelsLike' | translate }}
-          {{
-            currentWeather()?.feelsLike !== undefined ? currentWeather()?.feelsLike + ' °C' : '--'
-          }}
+          {{ airUnitsFormatService.formatAirString('temperature', currentWeather()?.feelsLike) }}
         </span>
       </div>
       <svg-icon
@@ -62,9 +68,18 @@
         </div>
         <div class="flex items-baseline gap-0.5">
           <span class="text-body-18-bold text-text-primary leading-none">
-            {{ currentWeather()?.humidity !== undefined ? currentWeather()?.humidity : '--' }}
+            {{
+              airUnitsFormatService.formatAirString(
+                'humidity',
+                currentWeather()?.humidity,
+                false,
+                currentWeather()?.temperature
+              )
+            }}
           </span>
-          <span class="text-body-12-regular text-text-primary">%</span>
+          <span class="text-body-12-regular text-text-primary">
+            {{ airUnitsFormatService.humidityFormat() }}
+          </span>
         </div>
       </div>
 
@@ -77,9 +92,13 @@
         </div>
         <div class="flex items-baseline gap-1">
           <span class="text-body-18-bold text-text-primary leading-none">
-            {{ currentWeather()?.pressure !== undefined ? currentWeather()?.pressure : '--' }}
+            {{
+              airUnitsFormatService.formatAirString('pressure', currentWeather()?.pressure, false)
+            }}
           </span>
-          <span class="text-body-12-regular text-text-primary">hPa</span>
+          <span class="text-body-12-regular text-text-primary">
+            {{ airUnitsFormatService.pressureFormat() }}
+          </span>
         </div>
       </div>
 
@@ -132,7 +151,9 @@
               [applyClass]="true"
               class="w-6 h-6 text-accent"
             ></svg-icon>
-            <span class="text-body-14-medium text-text-primary"> {{ item.temperature }}° </span>
+            <span class="text-body-14-medium text-text-primary">
+              {{ airUnitsFormatService.formatAirString('temperature', item.temperature, false) }}°
+            </span>
           </div>
         }
       </div>

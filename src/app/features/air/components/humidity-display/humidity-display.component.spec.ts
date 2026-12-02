@@ -66,4 +66,24 @@ describe('HumidityDisplayComponent', () => {
     });
     expect(component.humidityStatusKey()).toBe('humidityDisplay.humid');
   });
+
+  it('should render humidity in % and switch to g/m³ using indoor temperature', () => {
+    component.airUnitsFormatService.setHumidityFormat('%');
+    component.airDataService.currentAir.set({
+      _id: '1',
+      temperature: 20,
+      pressure: 1013,
+      humidity: 50,
+      createdAt: '',
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('50');
+    expect(fixture.nativeElement.textContent).toContain('%');
+
+    component.airUnitsFormatService.setHumidityFormat('g/m³');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('8.6');
+    expect(fixture.nativeElement.textContent).toContain('g/m³');
+    component.airUnitsFormatService.setHumidityFormat('%');
+  });
 });

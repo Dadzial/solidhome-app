@@ -86,4 +86,24 @@ describe('TemperatureDisplayComponent', () => {
     });
     expect(component.temperatureStatusKey()).toBe('temperatureDisplay.notComfortable');
   });
+
+  it('should render temperature in °C and switch to °F when unit changes', () => {
+    component.airUnitsFormatService.setTemperatureFormat('C');
+    component.airDataService.currentAir.set({
+      _id: '1',
+      temperature: 25,
+      pressure: 1013,
+      humidity: 50,
+      createdAt: '',
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('25');
+    expect(fixture.nativeElement.textContent).toContain('°C');
+
+    component.airUnitsFormatService.setTemperatureFormat('F');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('77');
+    expect(fixture.nativeElement.textContent).toContain('°F');
+    component.airUnitsFormatService.setTemperatureFormat('C');
+  });
 });

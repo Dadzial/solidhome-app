@@ -339,4 +339,34 @@ describe('AirChartsComponent', () => {
       expect(fixture.nativeElement.querySelector('app-error-overlay')).toBeFalsy();
     });
   });
+
+  describe('air units formatting', () => {
+    it('should convert chartSeries, yaxisConfig and tooltipConfig when units change', () => {
+      const getYFormatter = () =>
+        (component.tooltipConfig().y as { formatter?: (val: number) => string })?.formatter;
+
+      component.airUnitsFormatService.setTemperatureFormat('F');
+      expect(component.yaxisConfig().min).toBe(32);
+      expect(component.yaxisConfig().max).toBe(104);
+      expect(getYFormatter()?.(77)).toBe('77.0°F');
+      const tempData = component.chartSeries()[0].data as { x: string; y: number | null }[];
+      expect(tempData[0].y).toBe(68.9);
+
+      component.selectMetric('pressure');
+      component.airUnitsFormatService.setPressureFormat('mmHg');
+      expect(component.yaxisConfig().min).toBe(720);
+      expect(component.yaxisConfig().max).toBe(790);
+      expect(getYFormatter()?.(760)).toBe('760 mmHg');
+
+      component.selectMetric('humidity');
+      component.airUnitsFormatService.setHumidityFormat('g/m³');
+      expect(component.yaxisConfig().min).toBe(0);
+      expect(component.yaxisConfig().max).toBe(30);
+      expect(getYFormatter()?.(8.6)).toBe('8.6 g/m³');
+
+      component.airUnitsFormatService.setTemperatureFormat('C');
+      component.airUnitsFormatService.setPressureFormat('hPa');
+      component.airUnitsFormatService.setHumidityFormat('%');
+    });
+  });
 });

@@ -122,5 +122,27 @@ describe('AirWidgetComponent', () => {
       component.airDataService.currentAir.set({ temperature: 22, pressure: 1035, humidity: 50 });
       expect(component.pressureStatusKey()).toBe('home.airWidget.unstable');
     });
+
+    it('should render temperature and pressure in selected units', () => {
+      component.airUnitsFormatService.setTemperatureFormat('C');
+      component.airUnitsFormatService.setPressureFormat('hPa');
+      component.airDataService.currentAir.set({ temperature: 25, pressure: 1013, humidity: 50 });
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain('25');
+      expect(fixture.nativeElement.textContent).toContain('°C');
+      expect(fixture.nativeElement.textContent).toContain('1013');
+      expect(fixture.nativeElement.textContent).toContain('hPa');
+
+      component.airUnitsFormatService.setTemperatureFormat('F');
+      component.airUnitsFormatService.setPressureFormat('mmHg');
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain('77');
+      expect(fixture.nativeElement.textContent).toContain('°F');
+      expect(fixture.nativeElement.textContent).toContain('759.8');
+      expect(fixture.nativeElement.textContent).toContain('mmHg');
+
+      component.airUnitsFormatService.setTemperatureFormat('C');
+      component.airUnitsFormatService.setPressureFormat('hPa');
+    });
   });
 });

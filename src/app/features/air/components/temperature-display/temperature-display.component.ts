@@ -2,6 +2,7 @@ import { Component, inject, computed } from '@angular/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
+import { AirUnitsFormatService } from '@features/settings/services/air-units-format/air-units-format.service';
 
 /**
  * Komponent wyświetlający bieżącą temperaturę powietrza w aplikacji.
@@ -21,6 +22,9 @@ import { AirDataReadService } from '@features/air/services/air-data-read/air-dat
 export class TemperatureDisplayComponent {
   /** Serwis do pobierania danych o jakości powietrza. */
   public readonly airDataService = inject(AirDataReadService);
+
+  /** Serwis formatujący jednostki parametrów powietrza. */
+  public readonly airUnitsFormatService = inject(AirUnitsFormatService);
 
   /**
    * Dynamiczny status komfortu termicznego:

@@ -66,4 +66,24 @@ describe('PressureDisplayComponent', () => {
     });
     expect(component.pressureStatusKey()).toBe('pressureDisplay.high');
   });
+
+  it('should render pressure in hPa and switch to mmHg when unit changes', () => {
+    component.airUnitsFormatService.setPressureFormat('hPa');
+    component.airDataService.currentAir.set({
+      _id: '1',
+      temperature: 22,
+      pressure: 1013,
+      humidity: 50,
+      createdAt: '',
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('1013');
+    expect(fixture.nativeElement.textContent).toContain('hPa');
+
+    component.airUnitsFormatService.setPressureFormat('mmHg');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('759.8');
+    expect(fixture.nativeElement.textContent).toContain('mmHg');
+    component.airUnitsFormatService.setPressureFormat('hPa');
+  });
 });

@@ -10,7 +10,7 @@ import { AirMetric } from '@features/air/models/air.models';
  * Serwis odpowiedzialny za zarządzanie jednostkami pomiarowymi (temperatura, ciśnienie, wilgotność) w aplikacji.
  *
  * ### Zasady działania:
- * - Przechowuje aktualne jednostki pomiarowe w reaktywnych sygnałach `temperatureUnit`, `pressureUnit` i `humidityUnit`.
+ * - Przechowuje aktualne jednostki pomiarowe w reaktywnych sygnałach `temperatureFormat`, `pressureFormat` i `humidityFormat`.
  * - Odczytuje zapisane jednostki z `localStorage` lub ustawia domyślne jednostki: `'C'` dla temperatury, `'hPa'` dla ciśnienia i `'%'` dla wilgotności.
  * - Udostępnia metody do ustawiania nowych jednostek pomiarowych i zapisywania ich w pamięci lokalnej przeglądarki (`localStorage`).
  */
@@ -37,19 +37,19 @@ export class AirUnitsFormatService {
    * Sygnał przechowujący aktualną jednostkę temperatury.
    * @type {signal}
    */
-  public readonly temperatureUnit = signal<TemperatureUnit>(this.getSavedTemperatureFormat());
+  public readonly temperatureFormat = signal<TemperatureUnit>(this.getSavedTemperatureFormat());
 
   /**
    * Sygnał przechowujący aktualną jednostkę ciśnienia.
    * @type {signal}
    */
-  public readonly pressureUnit = signal<PressureUnit>(this.getSavedPressureFormat());
+  public readonly pressureFormat = signal<PressureUnit>(this.getSavedPressureFormat());
 
   /**
    * Sygnał przechowujący aktualną jednostkę wilgotności.
    * @type {signal}
    */
-  public readonly humidityUnit = signal<HumidityUnit>(this.getSavedHumidityFormat());
+  public readonly humidityFormat = signal<HumidityUnit>(this.getSavedHumidityFormat());
 
   /**
    * Ustawia nowy format temperatury i zapisuje go w pamięci lokalnej przeglądarki (`localStorage`).
@@ -57,8 +57,8 @@ export class AirUnitsFormatService {
    * @param {TemperatureUnit} unit Nowa jednostka temperatury do ustawienia (`'C'` lub `'F'`).
    * @returns {void}
    */
-  public setTemperatureUnit(unit: TemperatureUnit): void {
-    this.temperatureUnit.set(unit);
+  public setTemperatureFormat(unit: TemperatureUnit): void {
+    this.temperatureFormat.set(unit);
     localStorage.setItem(this.temperatureStorageKey, unit);
   }
 
@@ -68,8 +68,8 @@ export class AirUnitsFormatService {
    * @param {PressureUnit} unit Nowa jednostka ciśnienia do ustawienia (`'hPa'` lub `'mmHg'`).
    * @returns {void}
    */
-  public setPressureUnit(unit: PressureUnit): void {
-    this.pressureUnit.set(unit);
+  public setPressureFormat(unit: PressureUnit): void {
+    this.pressureFormat.set(unit);
     localStorage.setItem(this.pressureStorageKey, unit);
   }
 
@@ -79,8 +79,8 @@ export class AirUnitsFormatService {
    * @param {HumidityUnit} unit Nowa jednostka wilgotności do ustawienia (`'%'` lub `'g/m³'`).
    * @returns {void}
    */
-  public setHumidityUnit(unit: HumidityUnit): void {
-    this.humidityUnit.set(unit);
+  public setHumidityFormat(unit: HumidityUnit): void {
+    this.humidityFormat.set(unit);
     localStorage.setItem(this.humidityStorageKey, unit);
   }
 
@@ -100,7 +100,7 @@ export class AirUnitsFormatService {
    * @param {number | null} [tempC] Opcjonalna temperatura w `°C` wymagana do przeliczenia wilgotności względnej na `g/m³`.
    * @returns {string} Przeliczona wartość jako ciąg znaków (np. `"77 °F"`, `"77"` lub `"--"`).
    */
-  public formatAirUnit(
+  public formatAirString(
     metric: AirMetric,
     value: number | null | undefined,
     withUnit = true,
@@ -114,19 +114,19 @@ export class AirUnitsFormatService {
     let unit: string;
 
     if (metric === 'temperature') {
-      const tempUnit = this.temperatureUnit();
+      const tempUnit = this.temperatureFormat();
       unit = tempUnit === 'F' ? '°F' : '°C';
       if (tempUnit === 'F') {
         converted = (value * 9) / 5 + 32;
       }
     } else if (metric === 'pressure') {
-      const pressUnit = this.pressureUnit();
+      const pressUnit = this.pressureFormat();
       unit = pressUnit;
       if (pressUnit === 'mmHg') {
         converted = value * 0.750062;
       }
     } else {
-      const humUnit = this.humidityUnit();
+      const humUnit = this.humidityFormat();
       unit = humUnit;
       if (humUnit === 'g/m³') {
         if (tempC === undefined || tempC === null || Number.isNaN(tempC)) {

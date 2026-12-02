@@ -3,6 +3,7 @@ import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslationsService } from '@core/services/translations/translations.service';
 import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
+import { AirUnitsFormatService } from '@features/settings/services/air-units-format/air-units-format.service';
 import {
   ChartComponent,
   ApexAxisChartSeries,
@@ -61,6 +62,9 @@ export class AirChartsComponent implements OnInit {
 
   /** Serwis obsługujący preferencje formatowania czasu. */
   private timeFormatService = inject(TimeUnitsFormatService);
+
+  /** Serwis formatujący jednostki parametrów powietrza. */
+  public readonly airUnitsFormatService = inject(AirUnitsFormatService);
 
   /** Serwis zarządzający pobieraniem i historią danych jakości powietrza. */
   private airHistoryService = inject(AirHistoryService);
@@ -205,8 +209,21 @@ export class AirChartsComponent implements OnInit {
    */
   public readonly yaxisConfig = computed<ApexYAxis>(() => {
     const metric = this.selectedMetric();
-    const min = metric === 'pressure' ? 960 : 0;
-    const max = metric === 'pressure' ? 1050 : metric === 'humidity' ? 100 : 40;
+    const unit = this.getActiveUnit(metric);
+
+    let min: number;
+    let max: number;
+    if (metric === 'temperature') {
+      min = unit === '°F' ? 32 : 0;
+      max = unit === '°F' ? 104 : 40;
+    } else if (metric === 'pressure') {
+      min = unit === 'mmHg' ? 720 : 960;
+      max = unit === 'mmHg' ? 790 : 1050;
+    } else {
+      min = 0;
+      max = unit === 'g/m³' ? 30 : 100;
+    }
+
     const tickAmount = metric === 'pressure' ? 5 : 4;
 
     return {
@@ -281,7 +298,8 @@ export class AirChartsComponent implements OnInit {
     this.translationsService.currentLang();
     this.timeFormatService.timeFormat();
     const metric = this.selectedMetric();
-    const unit = metric === 'temperature' ? '°C' : metric === 'humidity' ? '%' : ' hPa';
+    const unit = this.getActiveUnit(metric);
+    const unitSuffix = metric === 'pressure' || unit === 'g/m³' ? ` ${unit}` : unit;
 
     return {
       theme: 'dark',
@@ -291,7 +309,7 @@ export class AirChartsComponent implements OnInit {
       y: {
         formatter: (val: number) =>
           typeof val === 'number'
-            ? `${metric === 'pressure' ? val.toFixed(0) : val.toFixed(1)}${unit}`
+            ? `${metric === 'pressure' ? val.toFixed(0) : val.toFixed(1)}${unitSuffix}`
             : '',
       },
     };
@@ -302,12 +320,14 @@ export class AirChartsComponent implements OnInit {
    * @type {computed}
    */
   public readonly chartSeries = computed<ApexAxisChartSeries>(() => {
+    const metric = this.selectedMetric();
     const chartData = this.chartData();
+    const temps = this.historyData()?.temperature;
     const categories = this.translatedCategories();
 
     const points = chartData.map((val, idx) => ({
       x: categories[idx] ?? `P${idx}`,
-      y: val,
+      y: this.convertChartValue(metric, val, temps?.[idx]),
     }));
 
     const seriesName = this.translationsService.instant(this.selectedMetricLabel());
@@ -394,7 +414,8 @@ export class AirChartsComponent implements OnInit {
 
     if (!data || data.length === 0) return;
 
-    const unit = metric === 'temperature' ? '°C' : metric === 'humidity' ? '%' : 'hPa';
+    const unit = this.getActiveUnit(metric);
+    const temps = this.historyData()?.temperature;
     const headers = [
       `"${this.translationsService.instant('lightsPage.time')}"`,
       `"${this.translationsService.instant(this.selectedMetricLabel())} (${unit})"`,
@@ -402,7 +423,7 @@ export class AirChartsComponent implements OnInit {
 
     const rows = categories.map((label, index) => [
       `"${timeframe === 'today' ? this.timeFormatService.formatTimeString(label) : label}"`,
-      data[index] ?? '',
+      this.convertChartValue(metric, data[index] ?? null, temps?.[index]) ?? '',
     ]);
 
     const csvContent =
@@ -441,5 +462,45 @@ export class AirChartsComponent implements OnInit {
    */
   public onRetry(): void {
     this.airHistoryService.loadAirHistory(this.selectedTimeframe());
+  }
+
+  /**
+   * Zwraca aktywną etykietę jednostki dla wybranej metryki powietrza.
+   *
+   * @param {AirMetric} metric - Metryka powietrza.
+   * @returns {string} Etykieta jednostki (np. '°C', '°F', 'hPa', 'mmHg', '%', 'g/m³').
+   */
+  private getActiveUnit(metric: AirMetric): string {
+    if (metric === 'temperature') {
+      return this.airUnitsFormatService.temperatureFormat() === 'F' ? '°F' : '°C';
+    }
+    if (metric === 'pressure') {
+      return this.airUnitsFormatService.pressureFormat();
+    }
+    return this.airUnitsFormatService.humidityFormat();
+  }
+
+  /**
+   * Konwertuje pojedynczą wartość historyczną na aktywną jednostkę użytkownika.
+   *
+   * @param {AirMetric} metric - Metryka powietrza.
+   * @param {number | null} val - Surowa wartość bazowa (°C, hPa, %).
+   * @param {number | null | undefined} tempC - Temperatura w °C dla tego samego punktu (wymagana dla g/m³).
+   * @returns {number | null} Skonwertowana wartość liczbowa lub null.
+   */
+  private convertChartValue(
+    metric: AirMetric,
+    val: number | null,
+    tempC?: number | null,
+  ): number | null {
+    if (val === null) {
+      return null;
+    }
+    const formatted = this.airUnitsFormatService.formatAirString(metric, val, false, tempC);
+    if (formatted === '--') {
+      return null;
+    }
+    const num = Number(formatted);
+    return Number.isNaN(num) ? null : num;
   }
 }

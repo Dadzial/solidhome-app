@@ -24,9 +24,18 @@
       class="text-headline-h1-36-bold text-text-primary leading-none"
       [class.!font-normal]="airDataService.humidity() === null"
     >
-      {{ airDataService.humidity() !== null ? airDataService.humidity() : '--' }}
+      {{
+        airUnitsFormatService.formatAirString(
+          'humidity',
+          airDataService.humidity(),
+          false,
+          airDataService.temperature()
+        )
+      }}
     </span>
-    <span class="text-body-24-semibold text-text-primary/50 leading-none">%</span>
+    <span class="text-body-24-semibold text-text-primary leading-none">
+      {{ airUnitsFormatService.humidityFormat() }}
+    </span>
   </div>
   <!-- Status -->
   <div

@@ -286,5 +286,40 @@ describe('OutsideDataComponent', () => {
       expect(el.textContent).toContain('16°');
       expect(el.textContent).toContain('13°');
     });
+
+    it('should convert weather values and temperatureDifference when air units change', () => {
+      component.airUnitsFormatService.setTemperatureFormat('F');
+      component.airUnitsFormatService.setPressureFormat('mmHg');
+      component.airUnitsFormatService.setHumidityFormat('g/m³');
+
+      component.outsideDataService.currentWeather.set({
+        ...mockWeather,
+        temperature: 20,
+        feelsLike: 20,
+        pressure: 1013,
+        humidity: 50,
+      });
+      component.airDataService.currentAir.set({
+        _id: '1',
+        temperature: 25,
+        humidity: 50,
+        pressure: 1013,
+        createdAt: '',
+      });
+      fixture.detectChanges();
+
+      const el: HTMLElement = fixture.nativeElement;
+      expect(el.textContent).toContain('68');
+      expect(el.textContent).toContain('°F');
+      expect(el.textContent).toContain('759.8');
+      expect(el.textContent).toContain('mmHg');
+      expect(el.textContent).toContain('8.6');
+      expect(el.textContent).toContain('g/m³');
+      expect(component.temperatureDifference()).toBe('+9.0 °F');
+
+      component.airUnitsFormatService.setTemperatureFormat('C');
+      component.airUnitsFormatService.setPressureFormat('hPa');
+      component.airUnitsFormatService.setHumidityFormat('%');
+    });
   });
 });

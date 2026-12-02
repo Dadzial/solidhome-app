@@ -24,9 +24,11 @@
       class="text-headline-h1-36-bold text-text-primary leading-none"
       [class.!font-normal]="airDataService.pressure() === null"
     >
-      {{ airDataService.pressure() !== null ? airDataService.pressure() : '--' }}
+      {{ airUnitsFormatService.formatAirString('pressure', airDataService.pressure(), false) }}
     </span>
-    <span class="text-body-24-semibold text-text-primary/50 leading-none">hPa</span>
+    <span class="text-body-24-semibold text-text-primary leading-none">
+      {{ airUnitsFormatService.pressureFormat() }}
+    </span>
   </div>
   <!-- Status -->
   <div

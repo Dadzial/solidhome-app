@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, computed } from '@angular/core';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
+import { AirUnitsFormatService } from '@features/settings/services/air-units-format/air-units-format.service';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
@@ -23,6 +24,9 @@ import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-ov
 export class AirWidgetComponent implements OnInit {
   /** Inject AirDataReadService do pobierania danych o jakości powietrza. */
   public readonly airDataService = inject(AirDataReadService);
+
+  /** Inject AirUnitsFormatService do formatowania jednostek powietrza. */
+  public readonly airUnitsFormatService = inject(AirUnitsFormatService);
 
   /**
    * Inicjalizuje komponent i aktywuje pobranie danych startowych.

@@ -24,9 +24,13 @@
       class="text-headline-h1-36-bold text-text-primary leading-none"
       [class.!font-normal]="airDataService.temperature() === null"
     >
-      {{ airDataService.temperature() !== null ? airDataService.temperature() : '--' }}
+      {{
+        airUnitsFormatService.formatAirString('temperature', airDataService.temperature(), false)
+      }}
     </span>
-    <span class="text-body-24-semibold text-text-primary/50 leading-none">°C</span>
+    <span class="text-body-24-semibold text-text-primary leading-none">
+      {{ airUnitsFormatService.temperatureFormat() === 'F' ? '°F' : '°C' }}
+    </span>
   </div>
   <!-- Status -->
   <div
