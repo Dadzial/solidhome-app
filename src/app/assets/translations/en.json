@@ -221,5 +221,8 @@
     "title": "History",
     "resetChart": "Reset chart",
     "exportData": "Export data"
+  },
+  "entrances": {
+    "title": "Gates and Doors"
   }
 }

@@ -221,5 +221,8 @@
     "title": "Historia",
     "resetChart": "Resetuj wykres",
     "exportData": "Eksportuj dane"
+  },
+  "entrances": {
+    "title": "Bramy i drzwi"
   }
 }
