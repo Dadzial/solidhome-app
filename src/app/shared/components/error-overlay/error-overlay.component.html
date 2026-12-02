@@ -17,7 +17,11 @@
   <!-- Tytuł błędu -->
   <h2
     class="text-text-primary text-shadow-sm max-w-lg mb-4"
-    [class]="mode() === 'page' ? 'text-headline-h2-28-bold' : 'text-body-18-semibold'"
+    [class]="
+      mode() === 'page'
+        ? 'text-headline-h2-28-bold max-md:text-body-24-bold'
+        : 'text-body-18-semibold'
+    "
   >
     {{ title() || 'apiErrors.server' | translate }}
   </h2>
