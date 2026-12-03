@@ -3,8 +3,8 @@ import {
   TemperatureUnit,
   PressureUnit,
   HumidityUnit,
+  AirFormatMetric,
 } from '@features/settings/models/settings.models';
-import { AirMetric } from '@features/air/models/air.models';
 
 /**
  * Serwis odpowiedzialny za zarządzanie jednostkami pomiarowymi (temperatura, ciśnienie, wilgotność) w aplikacji.
@@ -94,14 +94,14 @@ export class AirUnitsFormatService {
    * - `'humidity'`: konwertuje z `%` na `g/m³` (wzór Magnusa, wymaga `tempC` w °C), jeśli aktywna jednostka to `'g/m³'`.
    * - Gdy `value` ma wartość `null`, `undefined` lub `NaN` (albo brak `tempC` przy konwersji na `g/m³`), zwraca `'--'`.
    *
-   * @param {AirMetric} metric Rodzaj parametru powietrza (`'temperature' | 'pressure' | 'humidity'`).
+   * @param {AirFormatMetric} metric Rodzaj parametru powietrza (`'temperature' | 'pressure' | 'humidity'`).
    * @param {number | null | undefined} value Wartość pomiaru w jednostce bazowej z API (`°C`, `hPa` lub `%`).
    * @param {boolean} [withUnit=true] Określa, czy do wyniku ma zostać doklejony symbol jednostki (np. `' °C'`).
    * @param {number | null} [tempC] Opcjonalna temperatura w `°C` wymagana do przeliczenia wilgotności względnej na `g/m³`.
    * @returns {string} Przeliczona wartość jako ciąg znaków (np. `"77 °F"`, `"77"` lub `"--"`).
    */
   public formatAirString(
-    metric: AirMetric,
+    metric: AirFormatMetric,
     value: number | null | undefined,
     withUnit = true,
     tempC?: number | null,

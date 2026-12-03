@@ -47,3 +47,8 @@ export type PressureUnit = 'hPa' | 'mmHg';
  * Typ reprezentujący dostępne jednostki wilgotności w aplikacji.
  */
 export type HumidityUnit = '%' | 'g/m³';
+
+/**
+ * Typ reprezentujący parametry powietrza obsługiwane przez serwis formatujący jednostki.
+ */
+export type AirFormatMetric = 'temperature' | 'humidity' | 'pressure';
