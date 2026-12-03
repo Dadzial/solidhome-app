@@ -4,10 +4,11 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
 import { OutsideDataReadService } from '@features/air/services/outside-data-read/outside-data-read.service';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
-import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
 import { AirUnitsFormatService } from '@features/settings/services/air-units-format/air-units-format.service';
 import { TranslationsService } from '@core/services/translations/translations.service';
 import { AirFormatPipe } from '@shared/pipes/air-format/air-format.pipe';
+import { TimeFormatPipe } from '@shared/pipes/time-format/time-format-pipe';
+import { WeatherIconPipe } from '@shared/pipes/weather-icon/weather-icon-pipe';
 
 /**
  * Komponent wyświetlający dane o pogodzie zewnętrznej w aplikacji.
@@ -19,7 +20,14 @@ import { AirFormatPipe } from '@shared/pipes/air-format/air-format.pipe';
  */
 @Component({
   selector: 'app-outside-data',
-  imports: [SvgIconComponent, TranslateModule, ErrorOverlayComponent, AirFormatPipe],
+  imports: [
+    SvgIconComponent,
+    TranslateModule,
+    ErrorOverlayComponent,
+    AirFormatPipe,
+    TimeFormatPipe,
+    WeatherIconPipe,
+  ],
   standalone: true,
   templateUrl: './outside-data.component.html',
   styles: ``,
@@ -30,9 +38,6 @@ export class OutsideDataComponent implements OnInit {
 
   /** Serwis do pobierania danych o jakości powietrza. */
   public readonly airDataService = inject(AirDataReadService);
-
-  /** Serwis obsługujący format czasu w aplikacji. */
-  public readonly timeFormatService = inject(TimeUnitsFormatService);
 
   /** Serwis formatujący jednostki parametrów powietrza. */
   public readonly airUnitsFormatService = inject(AirUnitsFormatService);
@@ -53,14 +58,6 @@ export class OutsideDataComponent implements OnInit {
    * Flaga wymuszająca ukrycie lokalnej nakładki błędu (np. gdy aktywna jest globalna nakładka strony).
    */
   public hideError = input<boolean>(false);
-
-  /**
-   * Ścieżka do lokalnej ikony SVG dla aktualnych warunków pogodowych.
-   * @type {computed}
-   */
-  public readonly currentWeatherIcon = computed<string>(() =>
-    this.getWeatherIcon(this.currentWeather()?.icon),
-  );
 
   /**
    * Sformatowana różnica temperatur między wnętrzem domu a zewnętrzem (np. '+8.1 °C' lub '--').
@@ -92,44 +89,6 @@ export class OutsideDataComponent implements OnInit {
   }
 
   /**
-   * Mapuje kod ikony OpenWeatherMap (np. '01d', '02d', '10n') na ścieżkę lokalnego pliku SVG.
-   *
-   * @param {string | undefined} iconCode - Kod ikony OpenWeatherMap.
-   * @returns {string} Ścieżka do lokalnej ikony SVG odpowiadającej kodowi.
-   */
-  public getWeatherIcon(iconCode?: string): string {
-    if (!iconCode) {
-      return 'assets/icons/weather.svg';
-    }
-
-    const code = iconCode.slice(0, 2);
-    const isNight = iconCode.endsWith('n');
-
-    switch (code) {
-      case '01':
-        return isNight ? 'assets/icons/weather_moon.svg' : 'assets/icons/weather_sun.svg';
-      case '02':
-        return isNight ? 'assets/icons/cloud_moon.svg' : 'assets/icons/cloud_sun.svg';
-      case '03':
-        return 'assets/icons/cloud.svg';
-      case '04':
-        return 'assets/icons/cloudy.svg';
-      case '09':
-        return 'assets/icons/drizzle.svg';
-      case '10':
-        return isNight ? 'assets/icons/cloud_moon_rain.svg' : 'assets/icons/cloud_sun_rain.svg';
-      case '11':
-        return 'assets/icons/thunderstorm.svg';
-      case '13':
-        return 'assets/icons/snow.svg';
-      case '50':
-        return 'assets/icons/mist.svg';
-      default:
-        return 'assets/icons/weather.svg';
-    }
-  }
-
-  /**
    * Pobiera opis warunków pogodowych i tłumaczy go.
    *
    * @param {string | undefined} desc - Opis warunków pogodowych.
@@ -140,17 +99,6 @@ export class OutsideDataComponent implements OnInit {
     const key = `outsideData.weatherDesc.${desc.toLowerCase()}`;
     const translated = this.translate.instant(key);
     return translated !== key ? translated : desc;
-  }
-
-  /**
-   * Wyciąga godzinę z pola `dateTime` ('YYYY-MM-DD HH:mm:ss') i formatuje ją z ustawieniem 12h/24h.
-   *
-   * @param {string} dateTime - Ciąg daty i czasu w formacie 'YYYY-MM-DD HH:mm:ss'.
-   * @returns {string} Sformatowany czas (np. '15:00' lub '3:00 PM').
-   */
-  public formatForecastTime(dateTime: string): string {
-    const timePart = dateTime.slice(11, 16);
-    return this.timeFormatService.formatTimeString(timePart);
   }
 
   /**

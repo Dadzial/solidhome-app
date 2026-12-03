@@ -70,13 +70,9 @@
               {{ 'lightsPage.ruleActiveDuration' | translate }}
             </label>
             <div class="flex items-center gap-1.5 text-body-14-medium">
-              <span class="text-accent">{{
-                timeFormatService.formatTimeString(format(start()))
-              }}</span>
+              <span class="text-accent">{{ format(start()) | timeFormat }}</span>
               <span class="text-text-primary/40">{{ 'lightsPage.to' | translate }}</span>
-              <span class="text-text-primary">{{
-                timeFormatService.formatTimeString(format(end()))
-              }}</span>
+              <span class="text-text-primary">{{ format(end()) | timeFormat }}</span>
               <span
                 class="text-accent text-body-12-medium bg-accent/15 px-2 py-0.5 rounded-md ml-1"
               >
@@ -224,8 +220,8 @@
                     class="bg-background-secondary h-4 px-1.5 rounded-md shrink-0 inline-flex items-center justify-center"
                   >
                     <span class="text-xs font-normal text-text-primary/70 leading-none">
-                      {{ timeFormatService.formatTimeString(rule.startTime) }} -
-                      {{ timeFormatService.formatTimeString(rule.endTime) }}
+                      {{ rule.startTime | timeFormat }} -
+                      {{ rule.endTime | timeFormat }}
                     </span>
                   </div>
                 </div>

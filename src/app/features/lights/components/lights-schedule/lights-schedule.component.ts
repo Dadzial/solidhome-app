@@ -6,6 +6,7 @@ import { TimeUnitsFormatService } from '@features/settings/services/time-units-f
 import { LightsScheduleService } from '@features/lights/services/lights-schedule/lights-schedule.service';
 import { ROOMS_NAMES_TRANSLATIONS } from '@features/lights/services/lights-history/lights-history.service';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
+import { TimeFormatPipe } from '@shared/pipes/time-format/time-format-pipe';
 
 /**
  * Komponent zarządzania harmonogramem oświetlenia w systemie SolidHome.
@@ -22,7 +23,7 @@ import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-ov
  */
 @Component({
   selector: 'app-lights-schedule',
-  imports: [TranslateModule, SvgIconComponent, ErrorOverlayComponent],
+  imports: [TranslateModule, SvgIconComponent, ErrorOverlayComponent, TimeFormatPipe],
   templateUrl: './lights-schedule.component.html',
   styles: ``,
 })

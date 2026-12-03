@@ -6,6 +6,7 @@ import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-ov
 import { LightsControlService } from '@features/lights/services/lights-control/lights-control.service';
 import { LightsHistoryService } from '@features/lights/services/lights-history/lights-history.service';
 import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
+import { TimeFormatPipe } from '@shared/pipes/time-format/time-format-pipe';
 
 /**
  * Komponent widgetu sterowania oświetleniem domowym.
@@ -22,7 +23,7 @@ import { TimeUnitsFormatService } from '@features/settings/services/time-units-f
  */
 @Component({
   selector: 'app-lights-widget',
-  imports: [TranslateModule, SvgIconComponent, NgClass, ErrorOverlayComponent],
+  imports: [TranslateModule, SvgIconComponent, NgClass, ErrorOverlayComponent, TimeFormatPipe],
   standalone: true,
   templateUrl: './lights-widget.component.html',
   styles: ``,

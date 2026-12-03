@@ -45,7 +45,7 @@
         </span>
       </div>
       <svg-icon
-        [src]="currentWeatherIcon()"
+        [src]="currentWeather()?.icon | weatherIcon"
         [applyClass]="true"
         class="w-14 h-14 text-accent shrink-0"
       ></svg-icon>
@@ -132,10 +132,10 @@
             class="bg-background-primary rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5"
           >
             <span class="text-body-12-regular text-text-primary">
-              {{ formatForecastTime(item.dateTime) }}
+              {{ item.dateTime | timeFormat: true }}
             </span>
             <svg-icon
-              [src]="getWeatherIcon(item.icon)"
+              [src]="item.icon | weatherIcon"
               [applyClass]="true"
               class="w-6 h-6 text-accent"
             ></svg-icon>

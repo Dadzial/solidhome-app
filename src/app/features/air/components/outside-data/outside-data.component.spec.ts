@@ -5,6 +5,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { SvgIconRegistryService } from 'angular-svg-icon';
 import { of } from 'rxjs';
 import { OutsideDataComponent } from './outside-data.component';
+import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
 import { WeatherCurrent, WeatherForecast } from '@features/air/models/air.models';
 
 describe('OutsideDataComponent', () => {
@@ -89,43 +90,6 @@ describe('OutsideDataComponent', () => {
     });
   });
 
-  describe('getWeatherIcon and currentWeatherIcon', () => {
-    it('should return default weather icon when code is undefined', () => {
-      expect(component.getWeatherIcon(undefined)).toBe('assets/icons/weather.svg');
-    });
-
-    it('should return default weather icon when code is empty', () => {
-      expect(component.getWeatherIcon('')).toBe('assets/icons/weather.svg');
-    });
-
-    it('should map OpenWeather codes to dedicated stroke weather icons', () => {
-      expect(component.getWeatherIcon('01d')).toBe('assets/icons/weather_sun.svg');
-      expect(component.getWeatherIcon('01n')).toBe('assets/icons/weather_moon.svg');
-      expect(component.getWeatherIcon('02d')).toBe('assets/icons/cloud_sun.svg');
-      expect(component.getWeatherIcon('02n')).toBe('assets/icons/cloud_moon.svg');
-      expect(component.getWeatherIcon('03d')).toBe('assets/icons/cloud.svg');
-      expect(component.getWeatherIcon('04d')).toBe('assets/icons/cloudy.svg');
-      expect(component.getWeatherIcon('09d')).toBe('assets/icons/drizzle.svg');
-      expect(component.getWeatherIcon('10d')).toBe('assets/icons/cloud_sun_rain.svg');
-      expect(component.getWeatherIcon('10n')).toBe('assets/icons/cloud_moon_rain.svg');
-      expect(component.getWeatherIcon('11d')).toBe('assets/icons/thunderstorm.svg');
-      expect(component.getWeatherIcon('13d')).toBe('assets/icons/snow.svg');
-      expect(component.getWeatherIcon('50d')).toBe('assets/icons/mist.svg');
-      expect(component.getWeatherIcon('99d')).toBe('assets/icons/weather.svg');
-    });
-
-    it('should compute currentWeatherIcon based on currentWeather', () => {
-      component.outsideDataService.currentWeather.set(null);
-      expect(component.currentWeatherIcon()).toBe('assets/icons/weather.svg');
-
-      component.outsideDataService.currentWeather.set(mockWeather);
-      expect(component.currentWeatherIcon()).toBe('assets/icons/weather_sun.svg');
-
-      component.outsideDataService.currentWeather.set({ ...mockWeather, icon: '01n' });
-      expect(component.currentWeatherIcon()).toBe('assets/icons/weather_moon.svg');
-    });
-  });
-
   describe('temperatureDifference', () => {
     it('should return -- when indoor temperature is null', () => {
       component.airDataService.currentAir.set(null);
@@ -188,22 +152,6 @@ describe('OutsideDataComponent', () => {
         temperature: 20.0,
       });
       expect(component.temperatureDifference()).toBe('0.0 °C');
-    });
-  });
-
-  describe('formatForecastTime', () => {
-    it('should format time string using 24h format by default', () => {
-      component.timeFormatService.setTimeFormat('24h');
-      expect(component.formatForecastTime('2026-11-29 15:00:00')).toBe('15:00');
-    });
-
-    it('should format time string using 12h format when configured', () => {
-      component.timeFormatService.setTimeFormat('12h');
-      expect(component.formatForecastTime('2026-11-29 15:00:00')).toBe('3:00 PM');
-    });
-
-    it('should handle short or empty dateTime gracefully', () => {
-      expect(component.formatForecastTime('')).toBe('');
     });
   });
 
@@ -278,6 +226,8 @@ describe('OutsideDataComponent', () => {
     });
 
     it('should render forecast items in DOM', () => {
+      const timeFormatService = TestBed.inject(TimeUnitsFormatService);
+      timeFormatService.setTimeFormat('24h');
       component.outsideDataService.weatherForecast.set(mockForecast);
       fixture.detectChanges();
 
@@ -285,6 +235,12 @@ describe('OutsideDataComponent', () => {
       expect(el.textContent).toContain('14°');
       expect(el.textContent).toContain('16°');
       expect(el.textContent).toContain('13°');
+      expect(el.textContent).toContain('15:00');
+
+      timeFormatService.setTimeFormat('12h');
+      fixture.detectChanges();
+      expect(el.textContent).toContain('3:00 PM');
+      timeFormatService.setTimeFormat('24h');
     });
 
     it('should convert weather values and temperatureDifference when air units change', () => {
