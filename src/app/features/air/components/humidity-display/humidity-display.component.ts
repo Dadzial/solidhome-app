@@ -1,6 +1,6 @@
 import { Component, inject, computed } from '@angular/core';
 import { SvgIconComponent } from 'angular-svg-icon';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
 import { AirUnitsFormatService } from '@features/settings/services/air-units-format/air-units-format.service';
 import { AirFormatPipe } from '@shared/pipes/air-format/air-format.pipe';
@@ -15,7 +15,7 @@ import { AirFormatPipe } from '@shared/pipes/air-format/air-format.pipe';
  */
 @Component({
   selector: 'app-humidity-display',
-  imports: [SvgIconComponent, TranslateModule, AirFormatPipe],
+  imports: [SvgIconComponent, TranslatePipe, AirFormatPipe],
   standalone: true,
   templateUrl: './humidity-display.component.html',
   styles: ``,

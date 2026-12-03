@@ -1,5 +1,5 @@
 import { Component, inject, input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ThemeButtonComponent } from '@shared/components/theme-button/theme-button.component';
 import { LangButtonComponent } from '@shared/components/lang-button/lang-button.component';
 import { HardwareStatusService } from '@core/services/hardware-status/hardware-status.service';
@@ -15,7 +15,7 @@ import { HardwareStatusService } from '@core/services/hardware-status/hardware-s
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [TranslateModule, ThemeButtonComponent, LangButtonComponent],
+  imports: [TranslatePipe, ThemeButtonComponent, LangButtonComponent],
   templateUrl: './footer.component.html',
   styles: ``,
 })

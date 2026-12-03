@@ -1,5 +1,5 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { NgClass } from '@angular/common';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
@@ -23,7 +23,7 @@ import { TimeFormatPipe } from '@shared/pipes/time-format/time-format-pipe';
  */
 @Component({
   selector: 'app-lights-widget',
-  imports: [TranslateModule, SvgIconComponent, NgClass, ErrorOverlayComponent, TimeFormatPipe],
+  imports: [TranslatePipe, SvgIconComponent, NgClass, ErrorOverlayComponent, TimeFormatPipe],
   standalone: true,
   templateUrl: './lights-widget.component.html',
   styles: ``,

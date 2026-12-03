@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, computed, input } from '@angular/core';
 import { SvgIconComponent } from 'angular-svg-icon';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
 import { OutsideDataReadService } from '@features/air/services/outside-data-read/outside-data-read.service';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
@@ -22,7 +22,7 @@ import { WeatherIconPipe } from '@shared/pipes/weather-icon/weather-icon-pipe';
   selector: 'app-outside-data',
   imports: [
     SvgIconComponent,
-    TranslateModule,
+    TranslatePipe,
     ErrorOverlayComponent,
     AirFormatPipe,
     TimeFormatPipe,

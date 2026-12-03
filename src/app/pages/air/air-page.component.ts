@@ -9,7 +9,7 @@ import { AirChartsComponent } from '@features/air/components/air-charts/air-char
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
 import { AirHistoryService } from '@features/air/services/air-history/air-history.service';
 import { OutsideDataReadService } from '@features/air/services/outside-data-read/outside-data-read.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
 
 /**
@@ -28,7 +28,7 @@ import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-ov
   imports: [
     NavbarComponent,
     FooterComponent,
-    TranslateModule,
+    TranslatePipe,
     TemperatureDisplayComponent,
     PressureDisplayComponent,
     HumidityDisplayComponent,

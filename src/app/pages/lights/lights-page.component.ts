@@ -1,7 +1,7 @@
 import { Component, inject, computed } from '@angular/core';
 import { NavbarComponent } from '@shared/components/navbar/navbar.component';
 import { FooterComponent } from '@shared/components/footer/footer.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
 import { LightsWidgetComponent } from '@features/lights/components/lights-widget/lights-widget.component';
 import { LightsScheduleComponent } from '@features/lights/components/lights-schedule/lights-schedule.component';
@@ -26,7 +26,7 @@ import { LightsScenesService } from '@features/lights/services/lights-scenes/lig
 @Component({
   selector: 'app-lights',
   imports: [
-    TranslateModule,
+    TranslatePipe,
     NavbarComponent,
     FooterComponent,
     LightsWidgetComponent,

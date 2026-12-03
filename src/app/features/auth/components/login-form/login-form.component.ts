@@ -1,5 +1,5 @@
 import { Component, inject, output, signal } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { form, FormField, FormRoot, required, submit } from '@angular/forms/signals';
 import { Router } from '@angular/router';
@@ -26,7 +26,7 @@ import { ApiError } from '@core/models/core.models';
 @Component({
   selector: 'app-login-form',
   standalone: true,
-  imports: [SvgIconComponent, TranslateModule, FormField, FormRoot],
+  imports: [SvgIconComponent, TranslatePipe, FormField, FormRoot],
   templateUrl: './login-form.component.html',
   styles: ``,
 })

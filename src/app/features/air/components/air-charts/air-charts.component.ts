@@ -1,6 +1,6 @@
 import { Component, signal, computed, inject, OnInit, input } from '@angular/core';
 import { SvgIconComponent } from 'angular-svg-icon';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TranslationsService } from '@core/services/translations/translations.service';
 import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
 import { AirUnitsFormatService } from '@features/settings/services/air-units-format/air-units-format.service';
@@ -51,7 +51,7 @@ const MONTH_WEEKS = {
  */
 @Component({
   selector: 'app-air-charts',
-  imports: [SvgIconComponent, TranslateModule, ChartComponent, ErrorOverlayComponent],
+  imports: [SvgIconComponent, TranslatePipe, ChartComponent, ErrorOverlayComponent],
   standalone: true,
   templateUrl: './air-charts.component.html',
   styles: ``,

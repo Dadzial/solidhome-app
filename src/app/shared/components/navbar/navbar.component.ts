@@ -1,5 +1,5 @@
 import { Component, signal, inject } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { LogoutService } from '@features/auth/services/logout/logout.service';
@@ -25,7 +25,7 @@ import { SettingsModalComponent } from '@features/settings/components/settings-m
   selector: 'app-navbar',
   standalone: true,
   imports: [
-    TranslateModule,
+    TranslatePipe,
     SvgIconComponent,
     RouterLink,
     RouterLinkActive,

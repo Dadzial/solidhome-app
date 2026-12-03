@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FooterComponent } from '@shared/components/footer/footer.component';
 import { LoginFormComponent } from '@features/auth/components/login-form/login-form.component';
 import { RegisterFormComponent } from '@features/auth/components/register-form/register-form.component';
@@ -28,7 +28,7 @@ import { RestoreFormComponent } from '@features/auth/components/restore-form/res
   imports: [
     FooterComponent,
     LoginFormComponent,
-    TranslateModule,
+    TranslatePipe,
     RegisterFormComponent,
     VerifyFormComponent,
     RestoreFormComponent,

@@ -1,7 +1,7 @@
 import { Component, output, inject, signal } from '@angular/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { form, FormField, FormRoot, required, submit } from '@angular/forms/signals';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { VerifyEmailService } from '@features/auth/services/verify/verify-email.service';
 import { VerifyEmailRequest } from '@features/auth/models/auth.models';
@@ -24,7 +24,7 @@ import { ApiError } from '@core/models/core.models';
  */
 @Component({
   selector: 'app-verify-form',
-  imports: [TranslateModule, SvgIconComponent, FormRoot, FormField],
+  imports: [TranslatePipe, SvgIconComponent, FormRoot, FormField],
   standalone: true,
   templateUrl: './verify-form.component.html',
   styles: ``,

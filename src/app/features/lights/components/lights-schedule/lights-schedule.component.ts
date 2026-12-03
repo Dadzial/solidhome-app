@@ -1,5 +1,5 @@
 import { Component, signal, computed, inject, OnInit, input } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslationsService } from '@core/services/translations/translations.service';
 import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
@@ -23,7 +23,7 @@ import { TimeFormatPipe } from '@shared/pipes/time-format/time-format-pipe';
  */
 @Component({
   selector: 'app-lights-schedule',
-  imports: [TranslateModule, SvgIconComponent, ErrorOverlayComponent, TimeFormatPipe],
+  imports: [TranslatePipe, SvgIconComponent, ErrorOverlayComponent, TimeFormatPipe],
   templateUrl: './lights-schedule.component.html',
   styles: ``,
 })

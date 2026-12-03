@@ -1,6 +1,6 @@
 import { Component, output, input, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { ClickOutsideDirective } from '@shared/directives/click-outside/click-outside.directive';
 import { AccentColorService } from '@core/services/accent-color/accent-color.service';
@@ -38,7 +38,7 @@ import {
 @Component({
   selector: 'app-settings-modal',
   standalone: true,
-  imports: [TranslateModule, SvgIconComponent, ClickOutsideDirective, FormField, FormRoot],
+  imports: [TranslatePipe, SvgIconComponent, ClickOutsideDirective, FormField, FormRoot],
   templateUrl: './settings-modal.component.html',
 })
 export class SettingsModalComponent {

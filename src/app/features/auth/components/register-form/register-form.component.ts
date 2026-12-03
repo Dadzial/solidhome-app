@@ -1,6 +1,6 @@
 import { Component, output, inject, signal } from '@angular/core';
 import { SvgIconComponent } from 'angular-svg-icon';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import {
   email,
@@ -32,7 +32,7 @@ import { ApiError } from '@core/models/core.models';
 @Component({
   selector: 'app-register-form',
   standalone: true,
-  imports: [SvgIconComponent, TranslateModule, FormField, FormRoot],
+  imports: [SvgIconComponent, TranslatePipe, FormField, FormRoot],
   templateUrl: './register-form.component.html',
   styles: ``,
 })

@@ -2,14 +2,14 @@ import { Component, signal } from '@angular/core';
 import { NavbarComponent } from '@shared/components/navbar/navbar.component';
 import { FooterComponent } from '@shared/components/footer/footer.component';
 import { SvgIconComponent } from 'angular-svg-icon';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * Komponent strony reprezentujacy informacje o bramie na posesji (w rozwoju)
  */
 @Component({
   selector: 'app-gates',
-  imports: [SvgIconComponent, NavbarComponent, FooterComponent, TranslateModule],
+  imports: [SvgIconComponent, NavbarComponent, FooterComponent, TranslatePipe],
   standalone: true,
   templateUrl: './gates-page.component.html',
   styles: ``,

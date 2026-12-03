@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { LoginService } from '@features/auth/services/login/login.service';
 import { NavbarComponent } from '@shared/components/navbar/navbar.component';
 import { FooterComponent } from '@shared/components/footer/footer.component';
@@ -23,7 +23,7 @@ import { SecurityWidgetComponent } from '@features/security/components/security-
 @Component({
   selector: 'app-home',
   imports: [
-    TranslateModule,
+    TranslatePipe,
     NavbarComponent,
     FooterComponent,
     LightsWidgetComponent,

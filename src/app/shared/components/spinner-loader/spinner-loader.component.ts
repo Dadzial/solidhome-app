@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * Komponent pełnoekranowego ładowania.
@@ -12,7 +12,7 @@ import { TranslateModule } from '@ngx-translate/core';
  */
 @Component({
   selector: 'app-spinner-loader',
-  imports: [TranslateModule],
+  imports: [TranslatePipe],
   standalone: true,
   templateUrl: './spinner-loader.component.html',
   styles: ``,

@@ -1,7 +1,7 @@
 import { Component, output, inject, signal } from '@angular/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { form, FormField, FormRoot, required, submit } from '@angular/forms/signals';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { ConfirmPasswordService } from '@features/auth/services/confirm/confirm-password.service';
 import { ConfirmPasswordRequest } from '@features/auth/models/auth.models';
@@ -23,7 +23,7 @@ import { ApiError } from '@core/models/core.models';
  */
 @Component({
   selector: 'app-restore-form',
-  imports: [SvgIconComponent, TranslateModule, FormRoot, FormField],
+  imports: [SvgIconComponent, TranslatePipe, FormRoot, FormField],
   standalone: true,
   templateUrl: './restore-form.component.html',
   styles: ``,
