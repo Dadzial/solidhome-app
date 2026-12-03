@@ -4,6 +4,7 @@ import { AirUnitsFormatService } from '@features/settings/services/air-units-for
 import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
+import { AirFormatPipe } from '@shared/pipes/air-format/air-format.pipe';
 
 /**
  * Komponent widgetu prezentujący bieżące parametry powietrza (temperatura, ciśnienie z czujnika BMP280).
@@ -16,7 +17,7 @@ import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-ov
  */
 @Component({
   selector: 'app-air-widget',
-  imports: [SvgIconComponent, TranslateModule, ErrorOverlayComponent],
+  imports: [SvgIconComponent, TranslateModule, ErrorOverlayComponent, AirFormatPipe],
   standalone: true,
   templateUrl: './air-widget.component.html',
   styles: ``,

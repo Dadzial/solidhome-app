@@ -7,6 +7,7 @@ import { AirDataReadService } from '@features/air/services/air-data-read/air-dat
 import { TimeUnitsFormatService } from '@features/settings/services/time-units-format/time-units-format.service';
 import { AirUnitsFormatService } from '@features/settings/services/air-units-format/air-units-format.service';
 import { TranslationsService } from '@core/services/translations/translations.service';
+import { AirFormatPipe } from '@shared/pipes/air-format/air-format.pipe';
 
 /**
  * Komponent wyświetlający dane o pogodzie zewnętrznej w aplikacji.
@@ -18,7 +19,7 @@ import { TranslationsService } from '@core/services/translations/translations.se
  */
 @Component({
   selector: 'app-outside-data',
-  imports: [SvgIconComponent, TranslateModule, ErrorOverlayComponent],
+  imports: [SvgIconComponent, TranslateModule, ErrorOverlayComponent, AirFormatPipe],
   standalone: true,
   templateUrl: './outside-data.component.html',
   styles: ``,

@@ -41,13 +41,7 @@
           class="text-headline-h1-36-bold text-text-primary leading-none"
           [class.!font-normal]="airDataService.temperature() === null"
         >
-          {{
-            airUnitsFormatService.formatAirString(
-              'temperature',
-              airDataService.temperature(),
-              false
-            )
-          }}
+          {{ airDataService.temperature() | airFormat: 'temperature' : false }}
         </span>
         <span class="text-body-24-semibold text-text-primary leading-none">
           {{ airUnitsFormatService.temperatureFormat() === 'F' ? '°F' : '°C' }}
@@ -78,7 +72,7 @@
           class="text-headline-h1-36-bold text-text-primary leading-none"
           [class.!font-normal]="airDataService.pressure() === null"
         >
-          {{ airUnitsFormatService.formatAirString('pressure', airDataService.pressure(), false) }}
+          {{ airDataService.pressure() | airFormat: 'pressure' : false }}
         </span>
         <span class="text-body-24-semibold text-text-primary leading-none">
           {{ airUnitsFormatService.pressureFormat() }}

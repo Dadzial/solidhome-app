@@ -3,6 +3,7 @@ import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { AirDataReadService } from '@features/air/services/air-data-read/air-data-read.service';
 import { AirUnitsFormatService } from '@features/settings/services/air-units-format/air-units-format.service';
+import { AirFormatPipe } from '@shared/pipes/air-format/air-format.pipe';
 
 /**
  * Komponent wyświetlający bieżącą temperaturę powietrza w aplikacji.
@@ -14,7 +15,7 @@ import { AirUnitsFormatService } from '@features/settings/services/air-units-for
  */
 @Component({
   selector: 'app-temperature-display',
-  imports: [SvgIconComponent, TranslateModule],
+  imports: [SvgIconComponent, TranslateModule, AirFormatPipe],
   standalone: true,
   templateUrl: './temperature-display.component.html',
   styles: ``,
