@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
+import { signal } from '@angular/core';
 import { SvgIconRegistryService } from 'angular-svg-icon';
 import { of } from 'rxjs';
 import { FooterComponent } from './footer.component';
@@ -37,8 +37,13 @@ describe('FooterComponent', () => {
     await TestBed.configureTestingModule({
       imports: [FooterComponent],
       providers: [
-        provideTranslateService(),
-        TranslationsService,
+        {
+          provide: TranslationsService,
+          useValue: {
+            currentLang: signal('pl'),
+            switchLanguage: vi.fn(),
+          },
+        },
         { provide: SvgIconRegistryService, useValue: mockSvgRegistry },
       ],
     }).compileComponents();
