@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideTranslateService } from '@ngx-translate/core';
+import { SvgIconRegistryService } from 'angular-svg-icon';
+import { of } from 'rxjs';
 import { EntrancesScheduleComponent } from './entrances-schedule.component';
 
 describe('EntrancesScheduleComponent', () => {
@@ -7,8 +9,16 @@ describe('EntrancesScheduleComponent', () => {
   let fixture: ComponentFixture<EntrancesScheduleComponent>;
 
   beforeEach(async () => {
+    const mockSvgRegistry: Partial<SvgIconRegistryService> = {
+      loadSvg: () => of(undefined),
+    };
+
     await TestBed.configureTestingModule({
       imports: [EntrancesScheduleComponent],
+      providers: [
+        provideTranslateService(),
+        { provide: SvgIconRegistryService, useValue: mockSvgRegistry },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(EntrancesScheduleComponent);

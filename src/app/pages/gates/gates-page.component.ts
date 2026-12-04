@@ -1,24 +1,26 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { NavbarComponent } from '@shared/components/navbar/navbar.component';
 import { FooterComponent } from '@shared/components/footer/footer.component';
-import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslatePipe } from '@ngx-translate/core';
+import { EntrancesWidgetComponent } from '@features/entrances/components/entrances-widget/entrances-widget.component';
+import { EntrancesScheduleComponent } from '@features/entrances/components/entrances-schedule/entrances-schedule.component';
+import { EntrancesHistoryComponent } from '@features/entrances/components/entrances-history/entrances-history.component';
 
 /**
- * Komponent strony reprezentujacy informacje o bramie na posesji (w rozwoju)
+ * Komponent strony sterowania bramami i drzwiami na posesji.
  */
 @Component({
   selector: 'app-gates',
-  imports: [SvgIconComponent, NavbarComponent, FooterComponent, TranslatePipe],
+  imports: [
+    NavbarComponent,
+    FooterComponent,
+    TranslatePipe,
+    EntrancesWidgetComponent,
+    EntrancesScheduleComponent,
+    EntrancesHistoryComponent,
+  ],
   standalone: true,
   templateUrl: './gates-page.component.html',
   styles: ``,
 })
-export class GatesPageComponent {
-  /**
-   * Sygnał tymczasowy sterujący pokazaniem komunikatu o tym ze strona jest w budowie
-   *
-   * @type {signal}
-   */
-  public readonly workInProgress = signal<boolean>(true);
-}
+export class GatesPageComponent {}

@@ -145,7 +145,8 @@
     "noScenes": "Brak zdefiniowanych scen"
   },
   "gatesAndDoorsPage": {
-    "title": "Bramy i drzwi"
+    "title": "Bramy i drzwi",
+    "steering": "Sterowanie"
   },
   "airPage": {
     "title": "Powietrze"

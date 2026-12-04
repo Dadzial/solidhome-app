@@ -145,7 +145,8 @@
     "noScenes": "No defined scenes"
   },
   "gatesAndDoorsPage": {
-    "title": "Gates and Doors"
+    "title": "Gates and Doors",
+    "steering": "Steering"
   },
   "airPage": {
     "title": "Air"
