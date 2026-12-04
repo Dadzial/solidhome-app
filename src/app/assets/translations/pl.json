@@ -225,6 +225,12 @@
   "entrances": {
     "title": "Bramy i drzwi"
   },
+  "entrancesSchedule": {
+    "title": "Harmonogram"
+  },
+  "entrancesHistory": {
+    "title": "Historia"
+  },
   "security": {
     "title": "Bezpieczeństwo"
   }

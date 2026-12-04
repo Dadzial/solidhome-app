@@ -225,6 +225,12 @@
   "entrances": {
     "title": "Gates and Doors"
   },
+  "entrancesSchedule": {
+    "title": "Schedule"
+  },
+  "entrancesHistory": {
+    "title": "History"
+  },
   "security": {
     "title": "Security"
   }
