@@ -40,7 +40,6 @@ export class LightsWidgetComponent implements OnInit {
 
   /**
    * Klucz i18n tytułu widgetu wyświetlanego w nagłówku.
-   * @type {input}
    */
   public titleKey = input<string>('home.lightsWidget.title');
 
