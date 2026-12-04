@@ -117,13 +117,13 @@ export class LightsScheduleComponent implements OnInit {
    * Klucze translacji i18n dla poszczególnych dni tygodnia w siatce wyboru.
    */
   public readonly weekDayKeys = [
-    'weekdays.mon',
-    'weekdays.tue',
-    'weekdays.wed',
-    'weekdays.thu',
-    'weekdays.fri',
-    'weekdays.sat',
-    'weekdays.sun',
+    'common.weekdays.mon',
+    'common.weekdays.tue',
+    'common.weekdays.wed',
+    'common.weekdays.thu',
+    'common.weekdays.fri',
+    'common.weekdays.sat',
+    'common.weekdays.sun',
   ] as const;
 
   /**
@@ -135,7 +135,7 @@ export class LightsScheduleComponent implements OnInit {
    * Dostępne opcje wyboru pomieszczenia (cały dom oraz poszczególne pokoje) z kluczami translacji i18n.
    */
   public readonly roomOptions = [
-    { value: 'entireHouse', labelKey: 'lightsPage.entireHouse' },
+    { value: 'entireHouse', labelKey: 'lights.energy.entireHouse' },
     ...Object.entries(ROOMS_NAMES_TRANSLATIONS).map(([value, labelKey]) => ({
       value,
       labelKey,

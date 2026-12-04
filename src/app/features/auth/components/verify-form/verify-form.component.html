@@ -8,16 +8,16 @@
         (click)="switchToLogin.emit()"
         class="flex-1 py-5 text-body-18-bold transition-all duration-300 cursor-pointer text-text-primary bg-accent"
       >
-        {{ 'authPages.backToLogin' | translate }}
+        {{ 'auth.pages.backToLogin' | translate }}
       </button>
       <div class="w-px bg-divider"></div>
     </div>
     <!-- Powitanie do wysyłania kodu -->
     <h2 class="text-body-24-semibold text-text-primary mb-2 text-start px-0 sm:px-2">
-      {{ 'authPages.passwordRecovery' | translate }}
+      {{ 'auth.pages.passwordRecovery' | translate }}
     </h2>
     <p class="text-body-14-medium text-text-primary mb-8 text-start px-0 sm:px-2">
-      {{ 'authPages.passwordRecoveryDescription' | translate }}
+      {{ 'auth.pages.passwordRecoveryDescription' | translate }}
     </p>
     <!-- Formularz wysłania kodu -->
     <form
@@ -29,7 +29,7 @@
       <!-- E-mail -->
       <div class="relative">
         <label for="email" class="block text-body-16-medium mb-2 text-text-primary"
-          >{{ 'authPages.enterEmail' | translate }}
+          >{{ 'auth.pages.enterEmail' | translate }}
         </label>
         <div class="relative flex items-center">
           <svg-icon
@@ -41,7 +41,7 @@
             id="email"
             type="email"
             [formField]="verifyEmailForm.email"
-            placeholder="{{ 'authPages.emailPlaceholder' | translate }}"
+            placeholder="{{ 'auth.pages.emailPlaceholder' | translate }}"
             class="w-full pl-12 py-4 border rounded-lg text-body-16-medium text-text-primary opacity-60 focus:outline-none"
             [class.border-red-500]="showLocalErrors() && verifyEmailForm.email().invalid()"
             [class.border-text-primary]="!(showLocalErrors() && verifyEmailForm.email().invalid())"
@@ -69,7 +69,7 @@
                 class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
               ></span>
             }
-            {{ 'authPages.sendResetLink' | translate }}
+            {{ 'auth.pages.sendResetLink' | translate }}
           </button>
         </div>
         <!-- Wyświetlanie błędu serwera -->

@@ -112,8 +112,8 @@ describe('AirChartsComponent', () => {
     expect(component.activeDropdown()).toBeNull();
     expect(component.selectedTimeframe()).toBe('today');
     expect(component.selectedMetric()).toBe('temperature');
-    expect(component.selectedTimeframeLabel()).toBe('lightsPage.today');
-    expect(component.selectedMetricLabel()).toBe('temperatureDisplay.title');
+    expect(component.selectedTimeframeLabel()).toBe('common.today');
+    expect(component.selectedMetricLabel()).toBe('air.temperature.title');
   });
 
   describe('dropdown interactions', () => {
@@ -141,12 +141,12 @@ describe('AirChartsComponent', () => {
       component.selectMetric('humidity');
 
       expect(component.selectedMetric()).toBe('humidity');
-      expect(component.selectedMetricLabel()).toBe('humidityDisplay.title');
+      expect(component.selectedMetricLabel()).toBe('air.humidity.title');
       expect(component.activeDropdown()).toBeNull();
 
       component.selectMetric('pressure');
       expect(component.selectedMetric()).toBe('pressure');
-      expect(component.selectedMetricLabel()).toBe('pressureDisplay.title');
+      expect(component.selectedMetricLabel()).toBe('air.pressure.title');
     });
 
     it('should render dropdown menu options in DOM when opened and close on option click', () => {
@@ -176,7 +176,7 @@ describe('AirChartsComponent', () => {
       const series = component.chartSeries();
       expect(series).toEqual([
         {
-          name: 'temperatureDisplay.title',
+          name: 'air.temperature.title',
           data: [
             { x: '12:00', y: 20.5 },
             { x: '13:00', y: 21.0 },

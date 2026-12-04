@@ -8,21 +8,21 @@
         (click)="switchToLogin.emit()"
         class="flex-1 py-5 text-body-18-bold transition-all duration-300 cursor-pointer text-text-primary bg-background-secondary"
       >
-        {{ 'authPages.login' | translate }}
+        {{ 'auth.pages.login' | translate }}
       </button>
       <div class="w-px bg-divider"></div>
       <button
         class="flex-1 py-5 text-body-18-bold transition-all duration-300 cursor-pointer text-text-primary bg-accent"
       >
-        {{ 'authPages.signUp' | translate }}
+        {{ 'auth.pages.signUp' | translate }}
       </button>
     </div>
     <!-- Powitanie do rejestracji -->
     <h2 class="text-body-24-semibold text-text-primary mb-2 text-start px-0 sm:px-2">
-      {{ 'authPages.createAccount' | translate }}
+      {{ 'auth.pages.createAccount' | translate }}
     </h2>
     <p class="text-body-14-medium text-text-primary mb-8 text-start px-0 sm:px-2">
-      {{ 'authPages.createAccountDescription' | translate }}
+      {{ 'auth.pages.createAccountDescription' | translate }}
     </p>
     <!-- Formularz Rejestracji -->
     <form
@@ -34,7 +34,7 @@
       <!-- Nazwa użytkownika -->
       <div class="relative">
         <label class="block text-body-16-medium mb-2 text-text-primary">
-          {{ 'authPages.enterUsername' | translate }}
+          {{ 'auth.pages.enterUsername' | translate }}
         </label>
         <div class="relative flex items-center">
           <svg-icon
@@ -45,7 +45,7 @@
           <input
             type="text"
             [formField]="registerForm.userName"
-            placeholder="{{ 'authPages.userNamePlaceholder' | translate }}"
+            placeholder="{{ 'auth.pages.userNamePlaceholder' | translate }}"
             class="w-full pl-12 py-4 border rounded-lg text-body-16-medium text-text-primary opacity-60 focus:outline-none"
             [class.border-red-500]="showLocalErrors() && registerForm.userName().invalid()"
             [class.border-text-primary]="!(showLocalErrors() && registerForm.userName().invalid())"
@@ -63,7 +63,7 @@
       <!-- Email -->
       <div class="relative">
         <label class="block text-body-16-medium mb-2 text-text-primary">
-          {{ 'authPages.enterEmail' | translate }}
+          {{ 'auth.pages.enterEmail' | translate }}
         </label>
         <div class="relative flex items-center">
           <svg-icon
@@ -74,7 +74,7 @@
           <input
             type="email"
             [formField]="registerForm.email"
-            placeholder="{{ 'authPages.emailPlaceholder' | translate }}"
+            placeholder="{{ 'auth.pages.emailPlaceholder' | translate }}"
             class="w-full pl-12 py-4 border rounded-lg text-body-16-medium text-text-primary opacity-60 focus:outline-none"
             [class.border-red-500]="showLocalErrors() && registerForm.email().invalid()"
             [class.border-text-primary]="!(showLocalErrors() && registerForm.email().invalid())"
@@ -92,7 +92,7 @@
       <!-- Hasło -->
       <div class="relative">
         <label class="block text-body-16-medium mb-2 text-text-primary">
-          {{ 'authPages.enterPassword' | translate }}
+          {{ 'auth.pages.enterPassword' | translate }}
         </label>
         <div class="relative flex items-center">
           <svg-icon
@@ -103,7 +103,7 @@
           <input
             type="password"
             [formField]="registerForm.password"
-            placeholder="{{ 'authPages.passwordPlaceholder' | translate }}"
+            placeholder="{{ 'auth.pages.passwordPlaceholder' | translate }}"
             class="w-full pl-12 py-4 border rounded-lg text-body-16-medium text-text-primary opacity-60 focus:outline-none"
             [class.border-red-500]="showLocalErrors() && registerForm.password().invalid()"
             [class.border-text-primary]="!(showLocalErrors() && registerForm.password().invalid())"
@@ -131,7 +131,7 @@
                 class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
               ></span>
             }
-            {{ 'authPages.register' | translate }}
+            {{ 'auth.pages.register' | translate }}
           </button>
         </div>
         <!-- Wyświetlanie błędu serwera -->

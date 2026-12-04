@@ -18,7 +18,7 @@
         <h2
           class="text-text-primary pt-0.5 text-headline-h2-28-bold max-md:text-body-24-bold text-shadow-2xs"
         >
-          {{ 'outsideData.title' | translate }}
+          {{ 'air.outside.title' | translate }}
         </h2>
       </div>
     </div>
@@ -40,7 +40,7 @@
           {{ getWeatherDescription(currentWeather()?.description) }}
         </span>
         <span class="text-body-12-regular text-text-primary">
-          {{ 'outsideData.feelsLike' | translate }}
+          {{ 'air.outside.feelsLike' | translate }}
           {{ currentWeather()?.feelsLike | airFormat: 'temperature' }}
         </span>
       </div>
@@ -57,7 +57,7 @@
       <div class="bg-background-primary rounded-2xl p-3 flex flex-col gap-1.5">
         <div class="flex items-center justify-between">
           <span class="text-body-12-regular text-text-primary">
-            {{ 'humidityDisplay.title' | translate }}
+            {{ 'air.humidity.title' | translate }}
           </span>
         </div>
         <div class="flex items-baseline gap-0.5">
@@ -77,7 +77,7 @@
       <div class="bg-background-primary rounded-2xl p-3 flex flex-col gap-1.5">
         <div class="flex items-center justify-between">
           <span class="text-body-12-regular text-text-primary">
-            {{ 'pressureDisplay.title' | translate }}
+            {{ 'air.pressure.title' | translate }}
           </span>
         </div>
         <div class="flex items-baseline gap-1">
@@ -94,7 +94,7 @@
       <div class="bg-background-primary rounded-2xl p-3 flex flex-col gap-1.5">
         <div class="flex items-center justify-between">
           <span class="text-body-12-regular text-text-primary">
-            {{ 'outsideData.wind' | translate }}
+            {{ 'air.outside.wind' | translate }}
           </span>
         </div>
         <div class="flex items-baseline gap-1">
@@ -109,7 +109,7 @@
       <div class="bg-background-primary rounded-2xl p-3 flex flex-col gap-1.5">
         <div class="flex items-center justify-between">
           <span class="text-body-12-regular text-text-primary">
-            {{ 'outsideData.cloudiness' | translate }}
+            {{ 'air.outside.cloudiness' | translate }}
           </span>
         </div>
         <div class="flex items-baseline gap-0.5">
@@ -124,7 +124,7 @@
     <!-- Prognoza -->
     <div class="flex-1 min-h-0 flex flex-col justify-between gap-2">
       <span class="text-text-primary text-body-18-bold shrink-0">
-        {{ 'outsideData.forecast' | translate }}
+        {{ 'air.outside.forecast' | translate }}
       </span>
       <div class="grid grid-cols-4 gap-2 flex-1 min-h-0">
         @for (item of forecastItems(); track item.timestamp) {
@@ -152,7 +152,7 @@
       class="bg-background-primary rounded-2xl px-3.5 py-2.5 flex items-center justify-between shrink-0"
     >
       <span class="text-body-12-medium text-text-primary">{{
-        'outsideData.tempDifference' | translate
+        'air.outside.tempDifference' | translate
       }}</span>
       <span class="text-body-14-medium text-accent">{{ temperatureDifference() }}</span>
     </div>

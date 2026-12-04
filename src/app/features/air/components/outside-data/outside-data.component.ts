@@ -96,7 +96,7 @@ export class OutsideDataComponent implements OnInit {
    */
   public getWeatherDescription(desc?: string): string {
     if (!desc) return '--';
-    const key = `outsideData.weatherDesc.${desc.toLowerCase()}`;
+    const key = `air.outside.weatherDesc.${desc.toLowerCase()}`;
     const translated = this.translate.instant(key);
     return translated !== key ? translated : desc;
   }

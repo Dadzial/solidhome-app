@@ -70,7 +70,7 @@ export class VerifyFormComponent {
   protected verifyEmailForm = form(
     this.verifyEmailModel,
     (s) => {
-      required(s.email, { message: 'authPagesErrors.emailRequired' });
+      required(s.email, { message: 'auth.errors.emailRequired' });
     },
     {
       submission: {

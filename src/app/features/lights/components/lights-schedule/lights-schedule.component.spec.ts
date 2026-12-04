@@ -290,8 +290,8 @@ describe('LightsScheduleComponent', () => {
     });
 
     it('should expose roomTranslations matching ROOMS_NAMES_TRANSLATIONS', () => {
-      expect(component.roomTranslations['living_room']).toBe('home.lightsWidget.rooms.livingRoom');
-      expect(component.roomTranslations['boiler_room']).toBe('home.lightsWidget.rooms.boilerRoom');
+      expect(component.roomTranslations['living_room']).toBe('lights.widget.rooms.livingRoom');
+      expect(component.roomTranslations['boiler_room']).toBe('lights.widget.rooms.boilerRoom');
     });
 
     it('should disable rule active toggle button when board is offline', () => {

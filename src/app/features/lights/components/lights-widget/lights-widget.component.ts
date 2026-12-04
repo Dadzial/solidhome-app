@@ -41,7 +41,7 @@ export class LightsWidgetComponent implements OnInit {
   /**
    * Klucz i18n tytułu widgetu wyświetlanego w nagłówku.
    */
-  public titleKey = input<string>('home.lightsWidget.title');
+  public titleKey = input<string>('lights.widget.title');
 
   /**
    * Flaga wymuszająca ukrycie lokalnej nakładki błędu (np. gdy aktywna jest globalna nakładka strony).

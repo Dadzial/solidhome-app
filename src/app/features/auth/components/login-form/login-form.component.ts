@@ -83,8 +83,8 @@ export class LoginFormComponent {
   protected loginForm = form(
     this.loginModel,
     (s) => {
-      required(s.userName, { message: 'authPagesErrors.userNameRequired' });
-      required(s.password, { message: 'authPagesErrors.passwordRequired' });
+      required(s.userName, { message: 'auth.errors.userNameRequired' });
+      required(s.password, { message: 'auth.errors.passwordRequired' });
     },
     {
       submission: {

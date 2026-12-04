@@ -14,12 +14,12 @@ import {
  * Używany podczas mapowania danych historii z API na model widoku `LightHistory`.
  */
 export const ROOMS_NAMES_TRANSLATIONS: Record<string, string> = {
-  living_room: 'home.lightsWidget.rooms.livingRoom',
-  kitchen: 'home.lightsWidget.rooms.kitchen',
-  boiler_room: 'home.lightsWidget.rooms.boilerRoom',
-  bathroom: 'home.lightsWidget.rooms.bathroom',
-  hallway: 'home.lightsWidget.rooms.hallway',
-  garage: 'home.lightsWidget.rooms.garage',
+  living_room: 'lights.widget.rooms.livingRoom',
+  kitchen: 'lights.widget.rooms.kitchen',
+  boiler_room: 'lights.widget.rooms.boilerRoom',
+  bathroom: 'lights.widget.rooms.bathroom',
+  hallway: 'lights.widget.rooms.hallway',
+  garage: 'lights.widget.rooms.garage',
 };
 
 /**

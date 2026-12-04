@@ -14,14 +14,14 @@ import { LightHistory } from '@features/lights/models/lights.models';
 const mockHistory: LightHistory[] = [
   {
     id: 'h1',
-    name: 'home.lightsWidget.rooms.livingRoom',
+    name: 'lights.widget.rooms.livingRoom',
     action: 'ON',
     time: '14:35',
     user: 'admin',
   },
   {
     id: 'h2',
-    name: 'home.lightsWidget.rooms.kitchen',
+    name: 'lights.widget.rooms.kitchen',
     action: 'OFF',
     time: '13:00',
     user: 'System',
@@ -148,7 +148,7 @@ describe('LightsWidgetComponent', () => {
         fixture.nativeElement.querySelectorAll('button'),
       ) as HTMLButtonElement[];
       const clearBtn = allButtons.find(
-        (btn) => !btn.disabled && btn.textContent?.includes('home.lightsWidget.resetHistory'),
+        (btn) => !btn.disabled && btn.textContent?.includes('lights.widget.resetHistory'),
       );
 
       if (clearBtn) {
@@ -223,7 +223,7 @@ describe('LightsWidgetComponent', () => {
       lightsHistoryService.history.set([
         {
           id: 'h1',
-          name: 'home.lightsWidget.rooms.livingRoom',
+          name: 'lights.widget.rooms.livingRoom',
           action: 'ON',
           time: '18:35',
           user: 'Admin',

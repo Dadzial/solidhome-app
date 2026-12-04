@@ -1,84 +1,118 @@
 {
-  "authPages": {
-    "solidHome": "Solid <span class=\"text-accent\">Home</span>",
-    "subTitle": "Connect your,\n<span class=\"text-accent\">living</span>",
-    "description": "Solid Home is a seamless home ecosystem.\nIt is where absolute precision meets pure aesthetics.\nWe design experiences, not just technology.\nTake full control of your world—with a single, intuitive touch.",
-    "login": "Login",
-    "signUp": "Sign up",
-    "welcomeBack": "Welcome Back",
-    "welcomeBackDescription": "Enter your credentials to access your dashboard.",
-    "enterUsername": "Enter username",
-    "enterPassword": "Enter password",
-    "userNamePlaceholder": "e.g., user123",
-    "passwordPlaceholder": "e.g., P@ssword!",
-    "forgotPassword": "Forgot password?",
-    "rememberMe": "Remember me",
-    "loginButton": "Log in",
-    "createAccount": "Create account",
-    "createAccountDescription": "Join to community of  Solid Home",
-    "enterEmail": "Enter email",
-    "emailPlaceholder": "example@gmail.com",
-    "register": "Register",
-    "backToLogin": "Back to login",
-    "passwordRecovery": "Password Recovery",
-    "passwordRecoveryDescription": "Enter your email to receive a password reset link.",
-    "sendResetLink": "Send reset link",
-    "resetPassword": "Reset Password",
-    "resetPasswordDescription": "Create a new password",
-    "confirmPassword": "Confirm",
-    "enterVerificationCode": "Enter verification code",
-    "verificationCodePlaceholder": "e.g., 123456"
+  "common": {
+    "steering": "Steering",
+    "save": "Save",
+    "add": "Add",
+    "to": "to",
+    "time": "Time",
+    "today": "Today",
+    "week": "Week",
+    "month": "Month",
+    "workInProgress": "Work in progress",
+    "weekdays": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    }
   },
-  "authPagesErrors": {
-    "emailRequired": "Email is required",
-    "emailInvalid": "Enter a valid email address",
-    "userNameRequired": "Username is required",
-    "userNameMinLength": "Username must be at least 3 characters",
-    "userNameMaxLength": "Username cannot exceed 30 characters",
-    "userNamePattern": "Username can only contain letters and numbers",
-    "passwordRequired": "Password is required",
-    "passwordMinLength": "Password must be at least 8 characters",
-    "currentPasswordRequired": "Current password is required",
-    "newPasswordRequired": "New password is required",
-    "confirmPasswordRequired": "Password confirmation is required",
-    "codeRequired": "Verification code is required",
-    "passwordsMismatch": "Passwords do not match"
+  "apiErrors": {
+    "network": "No connection to the server",
+    "badRequest": "Bad request",
+    "unauthorized": "Invalid credentials",
+    "forbidden": "Forbidden action",
+    "conflict": "Email or username is already taken",
+    "rateLimit": "Too many requests. Please try again in a moment",
+    "server": "A server error occurred. Please try again later",
+    "default": "An unexpected error occurred",
+    "retryNow": "Try again"
+  },
+  "navbar": {
+    "home": "Home",
+    "lights": "Lights",
+    "gatesAndDoors": "Gates and Doors",
+    "air": "Air",
+    "security": "Security",
+    "settings": "Settings",
+    "logout": "Logout",
+    "boardOnline": "Online",
+    "boardOffline": "Offline",
+    "boardOnlineTooltip": "Connected to microcontroller",
+    "boardOfflineTooltip": "No connection to microcontroller"
+  },
+  "settings": {
+    "themeColor": "Accent color",
+    "units": "Units",
+    "account": "Account",
+    "temperature": "Temperature",
+    "pressure": "Pressure",
+    "humidity": "Humidity",
+    "timeFormat": "Time format",
+    "changeUsername": "Change username",
+    "changeEmail": "Change email",
+    "changePassword": "Change password",
+    "newUsername": "New username",
+    "newEmail": "New email",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password"
+  },
+  "auth": {
+    "pages": {
+      "solidHome": "Solid <span class=\"text-accent\">Home</span>",
+      "subTitle": "Connect your,\n<span class=\"text-accent\">living</span>",
+      "description": "Solid Home is a seamless home ecosystem.\nIt is where absolute precision meets pure aesthetics.\nWe design experiences, not just technology.\nTake full control of your world—with a single, intuitive touch.",
+      "login": "Login",
+      "signUp": "Sign up",
+      "welcomeBack": "Welcome Back",
+      "welcomeBackDescription": "Enter your credentials to access your dashboard.",
+      "enterUsername": "Enter username",
+      "enterPassword": "Enter password",
+      "userNamePlaceholder": "e.g., user123",
+      "passwordPlaceholder": "e.g., P@ssword!",
+      "forgotPassword": "Forgot password?",
+      "rememberMe": "Remember me",
+      "loginButton": "Log in",
+      "createAccount": "Create account",
+      "createAccountDescription": "Join to community of  Solid Home",
+      "enterEmail": "Enter email",
+      "emailPlaceholder": "example@gmail.com",
+      "register": "Register",
+      "backToLogin": "Back to login",
+      "passwordRecovery": "Password Recovery",
+      "passwordRecoveryDescription": "Enter your email to receive a password reset link.",
+      "sendResetLink": "Send reset link",
+      "resetPassword": "Reset Password",
+      "resetPasswordDescription": "Create a new password",
+      "confirmPassword": "Confirm",
+      "enterVerificationCode": "Enter verification code",
+      "verificationCodePlaceholder": "e.g., 123456"
+    },
+    "errors": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "userNameRequired": "Username is required",
+      "userNameMinLength": "Username must be at least 3 characters",
+      "userNameMaxLength": "Username cannot exceed 30 characters",
+      "userNamePattern": "Username can only contain letters and numbers",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 8 characters",
+      "currentPasswordRequired": "Current password is required",
+      "newPasswordRequired": "New password is required",
+      "confirmPasswordRequired": "Password confirmation is required",
+      "codeRequired": "Verification code is required",
+      "passwordsMismatch": "Passwords do not match"
+    }
   },
   "home": {
-    "welcomeMessage": "Hello",
-    "navbar": {
-      "home": "Home",
-      "lights": "Lights",
-      "gatesAndDoors": "Gates and Doors",
-      "air": "Air",
-      "security": "Security",
-      "settings": "Settings",
-      "logout": "Logout",
-      "boardOnline": "Online",
-      "boardOffline": "Offline",
-      "boardOnlineTooltip": "Connected to microcontroller",
-      "boardOfflineTooltip": "No connection to microcontroller"
-    },
-    "settingsModal": {
-      "themeColor": "Accent color",
-      "units": "Units",
-      "account": "Account",
-      "temperature": "Temperature",
-      "pressure": "Pressure",
-      "humidity": "Humidity",
-      "gasConcentration": "CO2",
-      "timeFormat": "Time format",
-      "changeUsername": "Change username",
-      "changeEmail": "Change email",
-      "changePassword": "Change password",
-      "newUsername": "New username",
-      "newEmail": "New email",
-      "currentPassword": "Current password",
-      "newPassword": "New password",
-      "confirmPassword": "Confirm new password",
-      "save": "Save"
-    },
-    "lightsWidget": {
+    "welcomeMessage": "Hello"
+  },
+  "lights": {
+    "pageTitle": "Lights",
+    "widget": {
       "title": "Lights",
       "history": "History of Usage",
       "resetHistory": "Reset history",
@@ -98,7 +132,38 @@
         "hallway": "Hallway"
       }
     },
-    "airWidget": {
+    "schedule": {
+      "title": "Rules",
+      "addRule": "Add rule",
+      "ruleName": "Rule name",
+      "ruleNamePlaceholder": "e.g. Coming back from work",
+      "ruleActiveDays": "Active days",
+      "ruleActiveDuration": "Active duration",
+      "ruleActiveRooms": "Active rooms",
+      "noRules": "No defined rules"
+    },
+    "scenes": {
+      "title": "Scenes",
+      "addScene": "Add scene",
+      "sceneName": "Scene name",
+      "sceneNamePlaceholder": "e.g. Movie night",
+      "sceneIcon": "Scene icon",
+      "noScenes": "No defined scenes"
+    },
+    "energy": {
+      "title": "Energy",
+      "label": "Energy",
+      "consumptionKwh": "Energy consumption (kWh)",
+      "resetChart": "Reset data",
+      "exportData": "Export data",
+      "cost": "Cost",
+      "entireHouse": "Entire House",
+      "greatestConsumption": "Greatest consumption"
+    }
+  },
+  "air": {
+    "pageTitle": "Air",
+    "widget": {
       "airQuality": "Air Quality",
       "temperature": "Temperature",
       "comfortable": "Comfortable",
@@ -108,131 +173,68 @@
       "stable": "Stable",
       "moderate": "Moderate",
       "unstable": "Unstable"
+    },
+    "temperature": {
+      "title": "Temperature",
+      "comfortable": "Comfortable",
+      "neutral": "Moderate",
+      "notComfortable": "Uncomfortable"
+    },
+    "pressure": {
+      "title": "Pressure",
+      "normal": "Normal",
+      "low": "Low pressure",
+      "high": "High pressure"
+    },
+    "humidity": {
+      "title": "Humidity",
+      "optimal": "Optimal",
+      "dry": "Too dry",
+      "humid": "Too humid"
+    },
+    "outside": {
+      "title": "Weather",
+      "feelsLike": "Feels like",
+      "wind": "Wind",
+      "cloudiness": "Cloudiness",
+      "forecast": "Forecast",
+      "tempDifference": "Temp. diff. (In/Out)",
+      "weatherDesc": {
+        "clear sky": "Clear sky",
+        "few clouds": "Few clouds",
+        "scattered clouds": "Scattered clouds",
+        "broken clouds": "Broken clouds",
+        "overcast clouds": "Overcast clouds",
+        "light rain": "Light rain",
+        "moderate rain": "Moderate rain",
+        "heavy intensity rain": "Heavy rain",
+        "snow": "Snow",
+        "thunderstorm": "Thunderstorm",
+        "mist": "Mist"
+      }
+    },
+    "charts": {
+      "title": "History",
+      "resetChart": "Reset chart",
+      "exportData": "Export data"
     }
-  },
-  "lightsPage": {
-    "title": "Lights",
-    "steering": "Steering",
-    "rules": "Rules",
-    "scenes": "Scenes",
-    "energyConsumption": "Energy",
-    "energyConsumptionKwh": "Energy consumption (kWh)",
-    "bestEnergyUsage": "Best energy usage",
-    "resetChart": "Reset data",
-    "exportData": "Export data",
-    "time": "Time",
-    "energy": "Energy",
-    "cost": "Cost",
-    "add": "Add",
-    "addRule": "Add rule",
-    "ruleName": "Rule name",
-    "ruleNamePlaceholder": "e.g. Coming back from work",
-    "ruleActiveDays": "Active days",
-    "ruleActiveDuration": "Active duration",
-    "ruleActiveRooms": "Active rooms",
-    "to": "to",
-    "save": "Save",
-    "addScene": "Add scene",
-    "sceneName": "Scene name",
-    "sceneNamePlaceholder": "e.g. Movie night",
-    "sceneIcon": "Scene icon",
-    "today": "Today",
-    "week": "Week",
-    "month": "Month",
-    "entireHouse": "Entire House",
-    "greatestConsumption": "Greatest consumption",
-    "noRules": "No defined rules",
-    "noScenes": "No defined scenes"
-  },
-  "gatesAndDoorsPage": {
-    "title": "Gates and Doors",
-    "steering": "Steering"
-  },
-  "airPage": {
-    "title": "Air"
-  },
-  "securityPage": {
-    "title": "Security"
-  },
-  "weekdays": {
-    "mon": "Mon",
-    "tue": "Tue",
-    "wed": "Wed",
-    "thu": "Thu",
-    "fri": "Fri",
-    "sat": "Sat",
-    "sun": "Sun"
-  },
-  "workInProgress": "Work in progress",
-  "apiErrors": {
-    "network": "No connection to the server",
-    "badRequest": "Bad request",
-    "unauthorized": "Invalid credentials",
-    "forbidden": "Forbidden action",
-    "conflict": "Email or username is already taken",
-    "rateLimit": "Too many requests. Please try again in a moment",
-    "server": "A server error occurred. Please try again later",
-    "default": "An unexpected error occurred",
-    "retryNow": "Try again"
-  },
-  "footer": {
-    "boardOffline": "Not connected",
-    "boardOnline": "Connected"
-  },
-  "temperatureDisplay": {
-    "title": "Temperature",
-    "comfortable": "Comfortable",
-    "neutral": "Moderate",
-    "notComfortable": "Uncomfortable"
-  },
-  "pressureDisplay": {
-    "title": "Pressure",
-    "normal": "Normal",
-    "low": "Low pressure",
-    "high": "High pressure"
-  },
-  "humidityDisplay": {
-    "title": "Humidity",
-    "optimal": "Optimal",
-    "dry": "Too dry",
-    "humid": "Too humid"
-  },
-  "outsideData": {
-    "title": "Weather",
-    "feelsLike": "Feels like",
-    "wind": "Wind",
-    "cloudiness": "Cloudiness",
-    "forecast": "Forecast",
-    "tempDifference": "Temp. diff. (In/Out)",
-    "weatherDesc": {
-      "clear sky": "Clear sky",
-      "few clouds": "Few clouds",
-      "scattered clouds": "Scattered clouds",
-      "broken clouds": "Broken clouds",
-      "overcast clouds": "Overcast clouds",
-      "light rain": "Light rain",
-      "moderate rain": "Moderate rain",
-      "heavy intensity rain": "Heavy rain",
-      "snow": "Snow",
-      "thunderstorm": "Thunderstorm",
-      "mist": "Mist"
-    }
-  },
-  "airCharts": {
-    "title": "History",
-    "resetChart": "Reset chart",
-    "exportData": "Export data"
   },
   "entrances": {
-    "title": "Gates and Doors"
-  },
-  "entrancesSchedule": {
-    "title": "Schedule"
-  },
-  "entrancesHistory": {
-    "title": "History"
+    "pageTitle": "Gates and Doors",
+    "widget": {
+      "title": "Gates and Doors"
+    },
+    "schedule": {
+      "title": "Schedule"
+    },
+    "history": {
+      "title": "History"
+    }
   },
   "security": {
-    "title": "Security"
+    "pageTitle": "Security",
+    "widget": {
+      "title": "Security"
+    }
   }
 }

@@ -115,10 +115,10 @@ export class SettingsModalComponent {
   protected usernameForm = form(
     this.usernameModel,
     (s) => {
-      required(s.userName, { message: 'authPagesErrors.userNameRequired' });
-      minLength(s.userName, 3, { message: 'authPagesErrors.userNameMinLength' });
-      maxLength(s.userName, 30, { message: 'authPagesErrors.userNameMaxLength' });
-      pattern(s.userName, /^[a-zA-Z0-9]+$/, { message: 'authPagesErrors.userNamePattern' });
+      required(s.userName, { message: 'auth.errors.userNameRequired' });
+      minLength(s.userName, 3, { message: 'auth.errors.userNameMinLength' });
+      maxLength(s.userName, 30, { message: 'auth.errors.userNameMaxLength' });
+      pattern(s.userName, /^[a-zA-Z0-9]+$/, { message: 'auth.errors.userNamePattern' });
     },
     {
       submission: {
@@ -152,8 +152,8 @@ export class SettingsModalComponent {
   protected emailForm = form(
     this.emailModel,
     (s) => {
-      required(s.email, { message: 'authPagesErrors.emailRequired' });
-      email(s.email, { message: 'authPagesErrors.emailInvalid' });
+      required(s.email, { message: 'auth.errors.emailRequired' });
+      email(s.email, { message: 'auth.errors.emailInvalid' });
     },
     {
       submission: {
@@ -192,17 +192,17 @@ export class SettingsModalComponent {
   protected passwordForm = form(
     this.passwordModel,
     (s) => {
-      required(s.currentPassword, { message: 'authPagesErrors.currentPasswordRequired' });
-      required(s.newPassword, { message: 'authPagesErrors.newPasswordRequired' });
-      minLength(s.newPassword, 8, { message: 'authPagesErrors.passwordMinLength' });
-      required(s.confirmPassword, { message: 'authPagesErrors.confirmPasswordRequired' });
+      required(s.currentPassword, { message: 'auth.errors.currentPasswordRequired' });
+      required(s.newPassword, { message: 'auth.errors.newPasswordRequired' });
+      minLength(s.newPassword, 8, { message: 'auth.errors.passwordMinLength' });
+      required(s.confirmPassword, { message: 'auth.errors.confirmPasswordRequired' });
     },
     {
       submission: {
         action: async () => {
           const { currentPassword, newPassword, confirmPassword } = this.passwordModel();
           if (newPassword !== confirmPassword) {
-            this.triggerTemporaryErrors('authPagesErrors.passwordsMismatch');
+            this.triggerTemporaryErrors('auth.errors.passwordsMismatch');
             return;
           }
           this.isLoading.set(true);

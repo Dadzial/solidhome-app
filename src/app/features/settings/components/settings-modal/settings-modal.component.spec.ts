@@ -365,7 +365,7 @@ describe('SettingsModalComponent', () => {
 
       await Promise.resolve();
 
-      expect(component.serverError()).toBe('authPagesErrors.passwordsMismatch');
+      expect(component.serverError()).toBe('auth.errors.passwordsMismatch');
       expect(updateSpy).not.toHaveBeenCalled();
     });
 

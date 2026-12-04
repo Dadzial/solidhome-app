@@ -35,7 +35,7 @@ describe('HumidityDisplayComponent', () => {
   });
 
   it('should return optimal status when humidity is null or between 40 and 60', () => {
-    expect(component.humidityStatusKey()).toBe('humidityDisplay.optimal');
+    expect(component.humidityStatusKey()).toBe('air.humidity.optimal');
 
     component.airDataService.currentAir.set({
       _id: '1',
@@ -44,7 +44,7 @@ describe('HumidityDisplayComponent', () => {
       humidity: 50,
       createdAt: '',
     });
-    expect(component.humidityStatusKey()).toBe('humidityDisplay.optimal');
+    expect(component.humidityStatusKey()).toBe('air.humidity.optimal');
   });
 
   it('should return dry status below 40 and humid status above 60', () => {
@@ -55,7 +55,7 @@ describe('HumidityDisplayComponent', () => {
       humidity: 32,
       createdAt: '',
     });
-    expect(component.humidityStatusKey()).toBe('humidityDisplay.dry');
+    expect(component.humidityStatusKey()).toBe('air.humidity.dry');
 
     component.airDataService.currentAir.set({
       _id: '1',
@@ -64,7 +64,7 @@ describe('HumidityDisplayComponent', () => {
       humidity: 72,
       createdAt: '',
     });
-    expect(component.humidityStatusKey()).toBe('humidityDisplay.humid');
+    expect(component.humidityStatusKey()).toBe('air.humidity.humid');
   });
 
   it('should render humidity in % and switch to g/m³ using indoor temperature', () => {

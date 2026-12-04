@@ -76,16 +76,16 @@ export class RegisterFormComponent {
   protected registerForm = form(
     this.registerModel,
     (s) => {
-      required(s.email, { message: 'authPagesErrors.emailRequired' });
-      email(s.email, { message: 'authPagesErrors.emailInvalid' });
+      required(s.email, { message: 'auth.errors.emailRequired' });
+      email(s.email, { message: 'auth.errors.emailInvalid' });
 
-      required(s.userName, { message: 'authPagesErrors.userNameRequired' });
-      minLength(s.userName, 3, { message: 'authPagesErrors.userNameMinLength' });
-      maxLength(s.userName, 30, { message: 'authPagesErrors.userNameMaxLength' });
-      pattern(s.userName, /^[a-zA-Z0-9]+$/, { message: 'authPagesErrors.userNamePattern' });
+      required(s.userName, { message: 'auth.errors.userNameRequired' });
+      minLength(s.userName, 3, { message: 'auth.errors.userNameMinLength' });
+      maxLength(s.userName, 30, { message: 'auth.errors.userNameMaxLength' });
+      pattern(s.userName, /^[a-zA-Z0-9]+$/, { message: 'auth.errors.userNamePattern' });
 
-      required(s.password, { message: 'authPagesErrors.passwordRequired' });
-      minLength(s.password, 8, { message: 'authPagesErrors.passwordMinLength' });
+      required(s.password, { message: 'auth.errors.passwordRequired' });
+      minLength(s.password, 8, { message: 'auth.errors.passwordMinLength' });
     },
     {
       submission: {

@@ -23,10 +23,7 @@
     <!-- Przełącznik Włącz / Wyłącz wszystkie światła -->
     <div class="flex items-center gap-3 max-md:gap-2">
       <span class="text-body-14-medium text-text-primary/70 select-none @max-md:hidden">
-        {{
-          (allLightsOn() ? 'home.lightsWidget.turnOffAll' : 'home.lightsWidget.turnOnAll')
-            | translate
-        }}
+        {{ (allLightsOn() ? 'lights.widget.turnOffAll' : 'lights.widget.turnOnAll') | translate }}
       </span>
       <button
         [disabled]="!isBoardOnline()"
@@ -100,7 +97,7 @@
           class="w-8 h-8 text-accent"
         ></svg-icon>
         <div class="text-text-primary text-body-18-bold max-md:text-body-16-semibold">
-          {{ 'home.lightsWidget.history' | translate }}
+          {{ 'lights.widget.history' | translate }}
         </div>
       </div>
       <!-- Przycisk czyszczenia historii — wyłączony gdy lista jest pusta -->
@@ -110,7 +107,7 @@
         class="flex items-center gap-2 max-md:gap-1 text-text-primary/70 hover:text-accent transition-colors group cursor-pointer disabled:opacity-40 disabled:pointer-events-none p-1"
       >
         <span class="text-body-16-medium @max-md:hidden">{{
-          'home.lightsWidget.resetHistory' | translate
+          'lights.widget.resetHistory' | translate
         }}</span>
         <svg-icon
           src="assets/icons/restart.svg"
@@ -153,10 +150,8 @@
               <!-- Akcja wykonana przez użytkownika — imię użytkownika wyróżnione kolorem -->
               <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
                 {{
-                  (item.action === 'ON'
-                    ? 'home.lightsWidget.turnOnBy'
-                    : 'home.lightsWidget.turnOffBy'
-                  ) | translate
+                  (item.action === 'ON' ? 'lights.widget.turnOnBy' : 'lights.widget.turnOffBy')
+                    | translate
                 }}
                 <span [ngClass]="item.action === 'ON' ? 'text-accent font-bold' : 'font-bold'">{{
                   item.user
@@ -169,10 +164,8 @@
             class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
           >
             {{
-              (item.action === 'ON'
-                ? 'home.lightsWidget.turnedOnAt'
-                : 'home.lightsWidget.turnedOffAt'
-              ) | translate
+              (item.action === 'ON' ? 'lights.widget.turnedOnAt' : 'lights.widget.turnedOffAt')
+                | translate
             }}
             <br class="hidden max-md:block" />
             <span class="text-body-12-reqular">{{ item.time | timeFormat }}</span>
@@ -183,7 +176,7 @@
         <div
           class="flex flex-col items-center justify-center h-full min-h-35 text-center text-text-primary/40 py-4"
         >
-          <span class="text-body-16-medium">{{ 'home.lightsWidget.noHistory' | translate }}</span>
+          <span class="text-body-16-medium">{{ 'lights.widget.noHistory' | translate }}</span>
         </div>
       }
     </div>

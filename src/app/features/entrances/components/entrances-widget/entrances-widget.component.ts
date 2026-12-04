@@ -12,5 +12,5 @@ export class EntrancesWidgetComponent {
   /**
    * Klucz i18n tytułu widgetu wyświetlanego w nagłówku.
    */
-  public titleKey = input<string>('entrances.title');
+  public titleKey = input<string>('entrances.widget.title');
 }

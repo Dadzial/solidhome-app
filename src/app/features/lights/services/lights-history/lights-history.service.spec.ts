@@ -159,11 +159,11 @@ describe('LightsHistoryService', () => {
       const history = service.history();
       expect(history).toHaveLength(2);
       expect(history[0].id).toBe('h1');
-      expect(history[0].name).toBe('home.lightsWidget.rooms.livingRoom');
+      expect(history[0].name).toBe('lights.widget.rooms.livingRoom');
       expect(history[0].action).toBe('ON');
       expect(history[0].user).toBe('admin');
       expect(history[1].id).toBe('h2');
-      expect(history[1].name).toBe('home.lightsWidget.rooms.kitchen');
+      expect(history[1].name).toBe('lights.widget.rooms.kitchen');
       expect(history[1].action).toBe('OFF');
       expect(history[1].user).toBe('System');
     });
@@ -254,7 +254,7 @@ describe('LightsHistoryService', () => {
       sseSubject.next(mockItems);
 
       expect(service.history()).toHaveLength(1);
-      expect(service.history()[0].name).toBe('home.lightsWidget.rooms.kitchen');
+      expect(service.history()[0].name).toBe('lights.widget.rooms.kitchen');
       expect(service.history()[0].action).toBe('ON');
       expect(service.history()[0].user).toBe('admin');
     });

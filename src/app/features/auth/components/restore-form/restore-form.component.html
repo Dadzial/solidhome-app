@@ -8,16 +8,16 @@
         (click)="switchToLogin.emit()"
         class="flex-1 py-5 text-body-18-bold transition-all duration-300 cursor-pointer text-text-primary bg-accent"
       >
-        {{ 'authPages.backToLogin' | translate }}
+        {{ 'auth.pages.backToLogin' | translate }}
       </button>
       <div class="w-px bg-divider"></div>
     </div>
     <!-- Powitanie do zmiany hasła -->
     <h2 class="text-body-24-semibold text-text-primary mb-2 text-start px-0 sm:px-2">
-      {{ 'authPages.resetPassword' | translate }}
+      {{ 'auth.pages.resetPassword' | translate }}
     </h2>
     <p class="text-body-14-medium text-text-primary mb-8 text-start px-0 sm:px-2">
-      {{ 'authPages.resetPasswordDescription' | translate }}
+      {{ 'auth.pages.resetPasswordDescription' | translate }}
     </p>
     <!-- Formularz zmiany hasła -->
     <form
@@ -29,7 +29,7 @@
       <!-- Kod Weryfikacji -->
       <div class="relative">
         <label for="code" class="block text-body-16-medium mb-2 text-text-primary"
-          >{{ 'authPages.enterVerificationCode' | translate }}
+          >{{ 'auth.pages.enterVerificationCode' | translate }}
         </label>
         <div class="relative flex items-center">
           <svg-icon
@@ -41,7 +41,7 @@
             id="code"
             type="text"
             [formField]="restoreForm.code"
-            placeholder="{{ 'authPages.verificationCodePlaceholder' | translate }}"
+            placeholder="{{ 'auth.pages.verificationCodePlaceholder' | translate }}"
             class="w-full pl-12 py-4 border rounded-lg text-body-16-medium text-text-primary opacity-60 focus:outline-none"
             [class.border-red-500]="showLocalErrors() && restoreForm.code().invalid()"
             [class.border-text-primary]="!(showLocalErrors() && restoreForm.code().invalid())"
@@ -59,7 +59,7 @@
       <!-- Hasło -->
       <div class="relative">
         <label for="password" class="block text-body-16-medium mb-2 text-text-primary"
-          >{{ 'authPages.enterPassword' | translate }}
+          >{{ 'auth.pages.enterPassword' | translate }}
         </label>
         <div class="relative flex items-center">
           <svg-icon
@@ -71,7 +71,7 @@
             id="password"
             type="password"
             [formField]="restoreForm.password"
-            placeholder="{{ 'authPages.passwordPlaceholder' | translate }}"
+            placeholder="{{ 'auth.pages.passwordPlaceholder' | translate }}"
             class="w-full pl-12 py-4 border rounded-lg text-body-16-medium text-text-primary opacity-60 focus:outline-none"
             [class.border-red-500]="showLocalErrors() && restoreForm.password().invalid()"
             [class.border-text-primary]="!(showLocalErrors() && restoreForm.password().invalid())"
@@ -99,7 +99,7 @@
                 class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
               ></span>
             }
-            {{ 'authPages.confirmPassword' | translate }}
+            {{ 'auth.pages.confirmPassword' | translate }}
           </button>
         </div>
         <!-- Wyświetlanie błędu serwera -->

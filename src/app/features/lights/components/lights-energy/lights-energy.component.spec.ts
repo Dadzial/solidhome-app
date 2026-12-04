@@ -60,10 +60,10 @@ describe('LightsEnergyComponent', () => {
     timeFormatService = TestBed.inject(TimeUnitsFormatService);
 
     vi.spyOn(translationsService, 'instant').mockImplementation((key: string) => {
-      if (key === 'lightsPage.energyConsumptionKwh') {
+      if (key === 'lights.energy.consumptionKwh') {
         return 'Zużycie energii (kWh)';
       }
-      if (key === 'lightsPage.time') {
+      if (key === 'common.time') {
         return 'Czas';
       }
       return key;
@@ -129,7 +129,7 @@ describe('LightsEnergyComponent', () => {
       const topRooms = component.topRooms();
       expect(topRooms).toHaveLength(3);
       expect(topRooms[0].name).toBe('living_room');
-      expect(topRooms[0].translationKey).toBe('home.lightsWidget.rooms.livingRoom');
+      expect(topRooms[0].translationKey).toBe('lights.widget.rooms.livingRoom');
       expect(topRooms[0].percentage).toBe(56);
       expect(topRooms[0].kwh).toBe(0.25);
     });
@@ -191,21 +191,21 @@ describe('LightsEnergyComponent', () => {
 
     it('should return correct label keys for selectedTimeframeLabel', () => {
       lightsEnergyService.currentTimeframe.set('today');
-      expect(component.selectedTimeframeLabel()).toBe('lightsPage.today');
+      expect(component.selectedTimeframeLabel()).toBe('common.today');
 
       lightsEnergyService.currentTimeframe.set('week');
-      expect(component.selectedTimeframeLabel()).toBe('lightsPage.week');
+      expect(component.selectedTimeframeLabel()).toBe('common.week');
 
       lightsEnergyService.currentTimeframe.set('month');
-      expect(component.selectedTimeframeLabel()).toBe('lightsPage.month');
+      expect(component.selectedTimeframeLabel()).toBe('common.month');
     });
 
     it('should return correct label keys for selectedRoomLabel', () => {
       lightsEnergyService.currentRoom.set('entireHouse');
-      expect(component.selectedRoomLabel()).toBe('lightsPage.entireHouse');
+      expect(component.selectedRoomLabel()).toBe('lights.energy.entireHouse');
 
       lightsEnergyService.currentRoom.set('kitchen');
-      expect(component.selectedRoomLabel()).toBe('home.lightsWidget.rooms.kitchen');
+      expect(component.selectedRoomLabel()).toBe('lights.widget.rooms.kitchen');
     });
   });
 

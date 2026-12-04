@@ -35,7 +35,7 @@ describe('TemperatureDisplayComponent', () => {
   });
 
   it('should return comfortable status when temperature is null or between 20 and 24', () => {
-    expect(component.temperatureStatusKey()).toBe('temperatureDisplay.comfortable');
+    expect(component.temperatureStatusKey()).toBe('air.temperature.comfortable');
 
     component.airDataService.currentAir.set({
       _id: '1',
@@ -44,7 +44,7 @@ describe('TemperatureDisplayComponent', () => {
       humidity: 50,
       createdAt: '',
     });
-    expect(component.temperatureStatusKey()).toBe('temperatureDisplay.comfortable');
+    expect(component.temperatureStatusKey()).toBe('air.temperature.comfortable');
   });
 
   it('should return neutral status for 18-19.9 and 24.1-26', () => {
@@ -55,7 +55,7 @@ describe('TemperatureDisplayComponent', () => {
       humidity: 50,
       createdAt: '',
     });
-    expect(component.temperatureStatusKey()).toBe('temperatureDisplay.neutral');
+    expect(component.temperatureStatusKey()).toBe('air.temperature.neutral');
 
     component.airDataService.currentAir.set({
       _id: '1',
@@ -64,7 +64,7 @@ describe('TemperatureDisplayComponent', () => {
       humidity: 50,
       createdAt: '',
     });
-    expect(component.temperatureStatusKey()).toBe('temperatureDisplay.neutral');
+    expect(component.temperatureStatusKey()).toBe('air.temperature.neutral');
   });
 
   it('should return notComfortable status below 18 or above 26', () => {
@@ -75,7 +75,7 @@ describe('TemperatureDisplayComponent', () => {
       humidity: 50,
       createdAt: '',
     });
-    expect(component.temperatureStatusKey()).toBe('temperatureDisplay.notComfortable');
+    expect(component.temperatureStatusKey()).toBe('air.temperature.notComfortable');
 
     component.airDataService.currentAir.set({
       _id: '1',
@@ -84,7 +84,7 @@ describe('TemperatureDisplayComponent', () => {
       humidity: 50,
       createdAt: '',
     });
-    expect(component.temperatureStatusKey()).toBe('temperatureDisplay.notComfortable');
+    expect(component.temperatureStatusKey()).toBe('air.temperature.notComfortable');
   });
 
   it('should render temperature in °C and switch to °F when unit changes', () => {

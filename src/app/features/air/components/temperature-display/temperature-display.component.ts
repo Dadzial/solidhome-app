@@ -37,14 +37,14 @@ export class TemperatureDisplayComponent {
   public readonly temperatureStatusKey = computed<string>(() => {
     const temp = this.airDataService.temperature();
     if (temp === null) {
-      return 'temperatureDisplay.comfortable';
+      return 'air.temperature.comfortable';
     }
     if (temp >= 20 && temp <= 24) {
-      return 'temperatureDisplay.comfortable';
+      return 'air.temperature.comfortable';
     }
     if ((temp >= 18 && temp < 20) || (temp > 24 && temp <= 26)) {
-      return 'temperatureDisplay.neutral';
+      return 'air.temperature.neutral';
     }
-    return 'temperatureDisplay.notComfortable';
+    return 'air.temperature.notComfortable';
   });
 }

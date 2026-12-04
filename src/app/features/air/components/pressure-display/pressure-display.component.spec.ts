@@ -35,7 +35,7 @@ describe('PressureDisplayComponent', () => {
   });
 
   it('should return normal status when pressure is null or between 1005 and 1020', () => {
-    expect(component.pressureStatusKey()).toBe('pressureDisplay.normal');
+    expect(component.pressureStatusKey()).toBe('air.pressure.normal');
 
     component.airDataService.currentAir.set({
       _id: '1',
@@ -44,7 +44,7 @@ describe('PressureDisplayComponent', () => {
       humidity: 50,
       createdAt: '',
     });
-    expect(component.pressureStatusKey()).toBe('pressureDisplay.normal');
+    expect(component.pressureStatusKey()).toBe('air.pressure.normal');
   });
 
   it('should return low status below 1005 and high status above 1020', () => {
@@ -55,7 +55,7 @@ describe('PressureDisplayComponent', () => {
       humidity: 50,
       createdAt: '',
     });
-    expect(component.pressureStatusKey()).toBe('pressureDisplay.low');
+    expect(component.pressureStatusKey()).toBe('air.pressure.low');
 
     component.airDataService.currentAir.set({
       _id: '1',
@@ -64,7 +64,7 @@ describe('PressureDisplayComponent', () => {
       humidity: 50,
       createdAt: '',
     });
-    expect(component.pressureStatusKey()).toBe('pressureDisplay.high');
+    expect(component.pressureStatusKey()).toBe('air.pressure.high');
   });
 
   it('should render pressure in hPa and switch to mmHg when unit changes', () => {

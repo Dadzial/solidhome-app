@@ -37,14 +37,14 @@ export class PressureDisplayComponent {
   public readonly pressureStatusKey = computed<string>(() => {
     const press = this.airDataService.pressure();
     if (press === null) {
-      return 'pressureDisplay.normal';
+      return 'air.pressure.normal';
     }
     if (press >= 1005 && press <= 1020) {
-      return 'pressureDisplay.normal';
+      return 'air.pressure.normal';
     }
     if (press < 1005) {
-      return 'pressureDisplay.low';
+      return 'air.pressure.low';
     }
-    return 'pressureDisplay.high';
+    return 'air.pressure.high';
   });
 }

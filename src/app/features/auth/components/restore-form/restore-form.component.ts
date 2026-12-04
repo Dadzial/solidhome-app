@@ -67,8 +67,8 @@ export class RestoreFormComponent {
   protected restoreForm = form(
     this.restoreModel,
     (s) => {
-      required(s.code, { message: 'authPagesErrors.codeRequired' });
-      required(s.password, { message: 'authPagesErrors.passwordRequired' });
+      required(s.code, { message: 'auth.errors.codeRequired' });
+      required(s.password, { message: 'auth.errors.passwordRequired' });
     },
     {
       submission: {

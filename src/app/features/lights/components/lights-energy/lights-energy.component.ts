@@ -91,16 +91,16 @@ export class LightsEnergyComponent implements OnInit {
    * Dostępne opcje wyboru przedziału czasowego wraz z kluczami translacji i18n.
    */
   public readonly timeframeOptions = [
-    { value: 'today', labelKey: 'lightsPage.today' },
-    { value: 'week', labelKey: 'lightsPage.week' },
-    { value: 'month', labelKey: 'lightsPage.month' },
+    { value: 'today', labelKey: 'common.today' },
+    { value: 'week', labelKey: 'common.week' },
+    { value: 'month', labelKey: 'common.month' },
   ] as const;
 
   /**
    * Dostępne opcje wyboru pomieszczenia (cały dom oraz poszczególne pokoje).
    */
   public readonly roomOptions = [
-    { value: 'entireHouse', labelKey: 'lightsPage.entireHouse' },
+    { value: 'entireHouse', labelKey: 'lights.energy.entireHouse' },
     ...Object.entries(ROOMS_NAMES_TRANSLATIONS).map(([value, labelKey]) => ({
       value,
       labelKey,
@@ -342,7 +342,7 @@ export class LightsEnergyComponent implements OnInit {
       y: val,
     }));
 
-    const seriesName = this.translationsService.instant('lightsPage.energyConsumptionKwh');
+    const seriesName = this.translationsService.instant('lights.energy.consumptionKwh');
 
     return [
       {
@@ -358,7 +358,7 @@ export class LightsEnergyComponent implements OnInit {
    */
   public selectedTimeframeLabel = computed(() => {
     const found = this.timeframeOptions.find((t) => t.value === this.selectedTimeframe());
-    return found?.labelKey ?? 'lightsPage.today';
+    return found?.labelKey ?? 'common.today';
   });
 
   /**
@@ -367,7 +367,7 @@ export class LightsEnergyComponent implements OnInit {
    */
   public selectedRoomLabel = computed(() => {
     const found = this.roomOptions.find((r) => r.value === this.selectedRoom());
-    return found?.labelKey ?? 'lightsPage.entireHouse';
+    return found?.labelKey ?? 'lights.energy.entireHouse';
   });
 
   /**
@@ -425,8 +425,8 @@ export class LightsEnergyComponent implements OnInit {
     if (!data || data.length === 0) return;
 
     const headers = [
-      `"${this.translationsService.instant('lightsPage.time')}"`,
-      `"${this.translationsService.instant('lightsPage.energyConsumptionKwh')}"`,
+      `"${this.translationsService.instant('common.time')}"`,
+      `"${this.translationsService.instant('lights.energy.consumptionKwh')}"`,
     ];
 
     const rows = categories.map((label, index) => [

@@ -37,14 +37,14 @@ export class HumidityDisplayComponent {
   public readonly humidityStatusKey = computed<string>(() => {
     const humidity = this.airDataService.humidity();
     if (humidity === null) {
-      return 'humidityDisplay.optimal';
+      return 'air.humidity.optimal';
     }
     if (humidity >= 40 && humidity <= 60) {
-      return 'humidityDisplay.optimal';
+      return 'air.humidity.optimal';
     }
     if (humidity < 40) {
-      return 'humidityDisplay.dry';
+      return 'air.humidity.dry';
     }
-    return 'humidityDisplay.humid';
+    return 'air.humidity.humid';
   });
 }

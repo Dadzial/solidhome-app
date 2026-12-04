@@ -48,15 +48,15 @@ export class AirWidgetComponent implements OnInit {
   public readonly temperatureStatusKey = computed<string>(() => {
     const temp = this.airDataService.temperature();
     if (temp === null) {
-      return 'home.airWidget.comfortable';
+      return 'air.widget.comfortable';
     }
     if (temp >= 20 && temp <= 24) {
-      return 'home.airWidget.comfortable';
+      return 'air.widget.comfortable';
     }
     if ((temp >= 18 && temp < 20) || (temp > 24 && temp <= 26)) {
-      return 'home.airWidget.neutral';
+      return 'air.widget.neutral';
     }
-    return 'home.airWidget.notComfortable';
+    return 'air.widget.notComfortable';
   });
 
   /**
@@ -69,15 +69,15 @@ export class AirWidgetComponent implements OnInit {
   public readonly pressureStatusKey = computed<string>(() => {
     const press = this.airDataService.pressure();
     if (press === null) {
-      return 'home.airWidget.stable';
+      return 'air.widget.stable';
     }
     if (press >= 1010 && press <= 1020) {
-      return 'home.airWidget.stable';
+      return 'air.widget.stable';
     }
     if ((press >= 1000 && press < 1010) || (press > 1020 && press <= 1030)) {
-      return 'home.airWidget.moderate';
+      return 'air.widget.moderate';
     }
-    return 'home.airWidget.unstable';
+    return 'air.widget.unstable';
   });
 
   /**

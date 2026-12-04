@@ -93,18 +93,18 @@ export class AirChartsComponent implements OnInit {
    * Dostępne opcje wyboru przedziału czasowego wraz z kluczami translacji i18n.
    */
   public readonly timeframeOptions = [
-    { value: 'today', labelKey: 'lightsPage.today' },
-    { value: 'week', labelKey: 'lightsPage.week' },
-    { value: 'month', labelKey: 'lightsPage.month' },
+    { value: 'today', labelKey: 'common.today' },
+    { value: 'week', labelKey: 'common.week' },
+    { value: 'month', labelKey: 'common.month' },
   ] as const;
 
   /**
    * Dostępne opcje wyboru parametru wraz z kluczami translacji i18n.
    */
   public readonly metricOptions = [
-    { value: 'temperature', labelKey: 'temperatureDisplay.title' },
-    { value: 'humidity', labelKey: 'humidityDisplay.title' },
-    { value: 'pressure', labelKey: 'pressureDisplay.title' },
+    { value: 'temperature', labelKey: 'air.temperature.title' },
+    { value: 'humidity', labelKey: 'air.humidity.title' },
+    { value: 'pressure', labelKey: 'air.pressure.title' },
   ] as const;
 
   /** Sygnał przechowujący pobrane dane historii powietrza z serwisu. */
@@ -347,7 +347,7 @@ export class AirChartsComponent implements OnInit {
   public selectedTimeframeLabel = computed(
     () =>
       this.timeframeOptions.find((t) => t.value === this.selectedTimeframe())?.labelKey ??
-      'lightsPage.today',
+      'common.today',
   );
 
   /**
@@ -357,7 +357,7 @@ export class AirChartsComponent implements OnInit {
   public selectedMetricLabel = computed(
     () =>
       this.metricOptions.find((m) => m.value === this.selectedMetric())?.labelKey ??
-      'temperatureDisplay.title',
+      'air.temperature.title',
   );
 
   /**
@@ -417,7 +417,7 @@ export class AirChartsComponent implements OnInit {
     const unit = this.getActiveUnit(metric);
     const temps = this.historyData()?.temperature;
     const headers = [
-      `"${this.translationsService.instant('lightsPage.time')}"`,
+      `"${this.translationsService.instant('common.time')}"`,
       `"${this.translationsService.instant(this.selectedMetricLabel())} (${unit})"`,
     ];
 

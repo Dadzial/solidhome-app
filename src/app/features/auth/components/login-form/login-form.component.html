@@ -7,22 +7,22 @@
       <button
         class="flex-1 py-5 text-body-18-bold transition-all duration-300 cursor-pointer text-text-primary bg-accent"
       >
-        {{ 'authPages.login' | translate }}
+        {{ 'auth.pages.login' | translate }}
       </button>
       <div class="w-px bg-divider"></div>
       <button
         (click)="switchToSignup.emit()"
         class="flex-1 py-5 text-body-18-bold transition-all duration-300 cursor-pointer text-text-primary bg-background-secondary"
       >
-        {{ 'authPages.signUp' | translate }}
+        {{ 'auth.pages.signUp' | translate }}
       </button>
     </div>
     <!-- Powitanie Nagłówek -->
     <h2 class="text-body-24-semibold text-text-primary mb-2 text-start px-0 sm:px-2">
-      {{ 'authPages.welcomeBack' | translate }}
+      {{ 'auth.pages.welcomeBack' | translate }}
     </h2>
     <p class="text-body-14-medium text-text-primary mb-8 text-start px-0 sm:px-2">
-      {{ 'authPages.welcomeBackDescription' | translate }}
+      {{ 'auth.pages.welcomeBackDescription' | translate }}
     </p>
     <!-- Formularz Logowania -->
     <form
@@ -34,7 +34,7 @@
       <!-- Nazwa użytkownika -->
       <div class="relative">
         <label class="block text-body-16-medium mb-2 text-text-primary"
-          >{{ 'authPages.enterUsername' | translate }}
+          >{{ 'auth.pages.enterUsername' | translate }}
         </label>
         <div class="relative flex items-center">
           <svg-icon
@@ -45,7 +45,7 @@
           <input
             type="text"
             [formField]="loginForm.userName"
-            placeholder="{{ 'authPages.userNamePlaceholder' | translate }}"
+            placeholder="{{ 'auth.pages.userNamePlaceholder' | translate }}"
             class="w-full pl-12 py-4 border rounded-lg text-body-16-medium text-text-primary opacity-60 focus:outline-none"
             [class.border-red-500]="showLocalErrors() && loginForm.userName().invalid()"
             [class.border-text-primary]="!(showLocalErrors() && loginForm.userName().invalid())"
@@ -64,12 +64,12 @@
       <div>
         <div class="flex justify-between items-center mb-2">
           <label class="text-body-16-medium text-text-primary"
-            >{{ 'authPages.enterPassword' | translate }}
+            >{{ 'auth.pages.enterPassword' | translate }}
           </label>
           <a
             (click)="switchToVerify.emit()"
             class="text-body-14-medium text-accent hover:underline cursor-pointer"
-            >{{ 'authPages.forgotPassword' | translate }}
+            >{{ 'auth.pages.forgotPassword' | translate }}
           </a>
         </div>
         <div class="relative">
@@ -82,7 +82,7 @@
             <input
               type="password"
               [formField]="loginForm.password"
-              placeholder="{{ 'authPages.passwordPlaceholder' | translate }}"
+              placeholder="{{ 'auth.pages.passwordPlaceholder' | translate }}"
               class="w-full pl-12 py-4 border rounded-lg text-body-16-medium text-text-primary opacity-60 focus:outline-none"
               [class.border-red-500]="showLocalErrors() && loginForm.password().invalid()"
               [class.border-text-primary]="!(showLocalErrors() && loginForm.password().invalid())"
@@ -116,7 +116,7 @@
           <label
             (click)="toggleRememberMe()"
             class="text-body-14-medium text-accent cursor-pointer select-none pt-0.5"
-            >{{ 'authPages.rememberMe' | translate }}
+            >{{ 'auth.pages.rememberMe' | translate }}
           </label>
         </div>
       </div>
@@ -128,7 +128,7 @@
             [disabled]="isLoading()"
             class="w-1/2 bg-accent text-text-primary py-4 rounded-xl text-body-18-bold transition-all duration-300 hover:brightness-110 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
-            {{ 'authPages.loginButton' | translate }}
+            {{ 'auth.pages.loginButton' | translate }}
           </button>
         </div>
         <!-- Wyświetlanie błędu serwera -->

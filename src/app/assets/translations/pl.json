@@ -1,84 +1,118 @@
 {
-  "authPages": {
-    "solidHome": "Solid <span class=\"text-accent\">Home</span>",
-    "subTitle": "Połącz swoją,\n<span class=\"text-accent\">przestrzeń</span>",
-    "description": "Solid Home to kompletny ekosystem dla Twojego domu.\nTo miejsce, gdzie absolutna precyzja spotyka się z czystą estetyką.\nProjektujemy doświadczenia, a nie tylko technologię.\nPrzejmij pełną kontrolę nad swoim światem—jednym, intuicyjnym dotknięciem.",
-    "login": "Zaloguj się",
-    "signUp": "Zarejestruj się",
-    "welcomeBack": "Witaj ponownie",
-    "welcomeBackDescription": "Wprowadź swoje dane, aby uzyskać dostęp do panelu.",
-    "enterUsername": "Wprowadź nazwę użytkownika",
-    "enterPassword": "Wprowadź hasło",
-    "userNamePlaceholder": "np. użytkownik123",
-    "passwordPlaceholder": "np. Hasło!",
-    "forgotPassword": "Zapomniałeś hasła?",
-    "rememberMe": "Zapamiętaj mnie",
-    "loginButton": "Zaloguj",
-    "createAccount": "Utwórz konto",
-    "createAccountDescription": "Dołącz do społeczności Solid Home",
-    "enterEmail": "Wprowadź email",
-    "emailPlaceholder": "przykład@gmail.com",
-    "register": "Zarejestruj",
-    "backToLogin": "Powrót do logowania",
-    "passwordRecovery": "Odzyskiwanie hasła",
-    "passwordRecoveryDescription": "Wprowadź swój email, aby otrzymać link do resetowania hasła.",
-    "sendResetLink": "Wyślij link resetujący",
-    "resetPassword": "Zresetuj hasło",
-    "resetPasswordDescription": "Utwórz nowe hasło",
-    "confirmPassword": "Potwierdź",
-    "enterVerificationCode": "Wprowadź kod weryfikacyjny",
-    "verificationCodePlaceholder": "np. 123456"
+  "common": {
+    "steering": "Sterowanie",
+    "save": "Zapisz",
+    "add": "Dodaj",
+    "to": "do",
+    "time": "Czas",
+    "today": "Dzisiaj",
+    "week": "Tydzień",
+    "month": "Miesiąc",
+    "workInProgress": "W trakcie realizacji",
+    "weekdays": {
+      "mon": "Pn",
+      "tue": "Wt",
+      "wed": "Śr",
+      "thu": "Cz",
+      "fri": "Pt",
+      "sat": "Sb",
+      "sun": "Nd"
+    }
   },
-  "authPagesErrors": {
-    "emailRequired": "Email jest wymagany",
-    "emailInvalid": "Podaj poprawny adres email",
-    "userNameRequired": "Nazwa użytkownika jest wymagana",
-    "userNameMinLength": "Nazwa użytkownika musi mieć minimum 3 znaki",
-    "userNameMaxLength": "Nazwa użytkownika może mieć maksimum 30 znaków",
-    "userNamePattern": "Nazwa użytkownika może zawierać tylko litery i cyfry",
-    "passwordRequired": "Hasło jest wymagane",
-    "passwordMinLength": "Hasło musi mieć minimum 8 znaków",
-    "currentPasswordRequired": "Obecne hasło jest wymagane",
-    "newPasswordRequired": "Nowe hasło jest wymagane",
-    "confirmPasswordRequired": "Potwierdzenie hasła jest wymagane",
-    "codeRequired": "Kod weryfikacyjny jest wymagany",
-    "passwordsMismatch": "Hasła nie są identyczne"
+  "apiErrors": {
+    "network": "Brak połączenia z serwerem",
+    "badRequest": "Nieprawidłowe żądanie",
+    "unauthorized": "Nieprawidłowe dane logowania",
+    "forbidden": "Brak uprawnień do wykonania akcji",
+    "conflict": "Email lub nazwa użytkownika jest już zajęta",
+    "rateLimit": "Zbyt wiele prób. Spróbuj ponownie za chwilę",
+    "server": "Wystąpił błąd serwera. Spróbuj ponownie później",
+    "default": "Wystąpił błąd, spróbuj ponownie później",
+    "retryNow": "Spróbuj ponownie"
+  },
+  "navbar": {
+    "home": "Strona główna",
+    "lights": "Oświetlenie",
+    "gatesAndDoors": "Bramy i drzwi",
+    "air": "Powietrze",
+    "security": "Bezpieczeństwo",
+    "settings": "Ustawienia",
+    "logout": "Wyloguj",
+    "boardOnline": "Online",
+    "boardOffline": "Offline",
+    "boardOnlineTooltip": "Połączono z mikrokontrolerem",
+    "boardOfflineTooltip": "Brak połączenia z mikrokontrolerem"
+  },
+  "settings": {
+    "themeColor": "Kolor akcentu",
+    "units": "Jednostki",
+    "account": "Konto",
+    "temperature": "Temperatura",
+    "pressure": "Ciśnienie",
+    "humidity": "Wilgotność",
+    "timeFormat": "Format czasu",
+    "changeUsername": "Zmień nazwę użytkownika",
+    "changeEmail": "Zmień adres email",
+    "changePassword": "Zmień hasło",
+    "newUsername": "Nowa nazwa użytkownika",
+    "newEmail": "Nowy email",
+    "currentPassword": "Obecne hasło",
+    "newPassword": "Nowe hasło",
+    "confirmPassword": "Potwierdź nowe hasło"
+  },
+  "auth": {
+    "pages": {
+      "solidHome": "Solid <span class=\"text-accent\">Home</span>",
+      "subTitle": "Połącz swoją,\n<span class=\"text-accent\">przestrzeń</span>",
+      "description": "Solid Home to kompletny ekosystem dla Twojego domu.\nTo miejsce, gdzie absolutna precyzja spotyka się z czystą estetyką.\nProjektujemy doświadczenia, a nie tylko technologię.\nPrzejmij pełną kontrolę nad swoim światem—jednym, intuicyjnym dotknięciem.",
+      "login": "Zaloguj się",
+      "signUp": "Zarejestruj się",
+      "welcomeBack": "Witaj ponownie",
+      "welcomeBackDescription": "Wprowadź swoje dane, aby uzyskać dostęp do panelu.",
+      "enterUsername": "Wprowadź nazwę użytkownika",
+      "enterPassword": "Wprowadź hasło",
+      "userNamePlaceholder": "np. użytkownik123",
+      "passwordPlaceholder": "np. Hasło!",
+      "forgotPassword": "Zapomniałeś hasła?",
+      "rememberMe": "Zapamiętaj mnie",
+      "loginButton": "Zaloguj",
+      "createAccount": "Utwórz konto",
+      "createAccountDescription": "Dołącz do społeczności Solid Home",
+      "enterEmail": "Wprowadź email",
+      "emailPlaceholder": "przykład@gmail.com",
+      "register": "Zarejestruj",
+      "backToLogin": "Powrót do logowania",
+      "passwordRecovery": "Odzyskiwanie hasła",
+      "passwordRecoveryDescription": "Wprowadź swój email, aby otrzymać link do resetowania hasła.",
+      "sendResetLink": "Wyślij link resetujący",
+      "resetPassword": "Zresetuj hasło",
+      "resetPasswordDescription": "Utwórz nowe hasło",
+      "confirmPassword": "Potwierdź",
+      "enterVerificationCode": "Wprowadź kod weryfikacyjny",
+      "verificationCodePlaceholder": "np. 123456"
+    },
+    "errors": {
+      "emailRequired": "Email jest wymagany",
+      "emailInvalid": "Podaj poprawny adres email",
+      "userNameRequired": "Nazwa użytkownika jest wymagana",
+      "userNameMinLength": "Nazwa użytkownika musi mieć minimum 3 znaki",
+      "userNameMaxLength": "Nazwa użytkownika może mieć maksimum 30 znaków",
+      "userNamePattern": "Nazwa użytkownika może zawierać tylko litery i cyfry",
+      "passwordRequired": "Hasło jest wymagane",
+      "passwordMinLength": "Hasło musi mieć minimum 8 znaków",
+      "currentPasswordRequired": "Obecne hasło jest wymagane",
+      "newPasswordRequired": "Nowe hasło jest wymagane",
+      "confirmPasswordRequired": "Potwierdzenie hasła jest wymagane",
+      "codeRequired": "Kod weryfikacyjny jest wymagany",
+      "passwordsMismatch": "Hasła nie są identyczne"
+    }
   },
   "home": {
-    "welcomeMessage": "Witaj",
-    "navbar": {
-      "home": "Strona główna",
-      "lights": "Oświetlenie",
-      "gatesAndDoors": "Bramy i drzwi",
-      "air": "Powietrze",
-      "security": "Bezpieczeństwo",
-      "settings": "Ustawienia",
-      "logout": "Wyloguj",
-      "boardOnline": "Online",
-      "boardOffline": "Offline",
-      "boardOnlineTooltip": "Połączono z mikrokontrolerem",
-      "boardOfflineTooltip": "Brak połączenia z mikrokontrolerem"
-    },
-    "settingsModal": {
-      "themeColor": "Kolor akcentu",
-      "units": "Jednostki",
-      "account": "Konto",
-      "temperature": "Temperatura",
-      "pressure": "Ciśnienie",
-      "humidity": "Wilgotność",
-      "gasConcentration": "CO2",
-      "timeFormat": "Format czasu",
-      "changeUsername": "Zmień nazwę użytkownika",
-      "changeEmail": "Zmień adres email",
-      "changePassword": "Zmień hasło",
-      "newUsername": "Nowa nazwa użytkownika",
-      "newEmail": "Nowy email",
-      "currentPassword": "Obecne hasło",
-      "newPassword": "Nowe hasło",
-      "confirmPassword": "Potwierdź nowe hasło",
-      "save": "Zapisz"
-    },
-    "lightsWidget": {
+    "welcomeMessage": "Witaj"
+  },
+  "lights": {
+    "pageTitle": "Oświetlenie",
+    "widget": {
       "title": "Oświetlenie",
       "history": "Historia Użytkowania",
       "resetHistory": "Zrestartuj historię",
@@ -98,7 +132,38 @@
         "hallway": "Przedpokój"
       }
     },
-    "airWidget": {
+    "schedule": {
+      "title": "Reguły",
+      "addRule": "Dodaj regułę",
+      "ruleName": "Nazwa reguły",
+      "ruleNamePlaceholder": "np. Powrót z pracy",
+      "ruleActiveDays": "Aktywne dni",
+      "ruleActiveDuration": "Czas trwania",
+      "ruleActiveRooms": "Aktywne pomieszczenia",
+      "noRules": "Brak zdefiniowanych reguł"
+    },
+    "scenes": {
+      "title": "Zachowania",
+      "addScene": "Dodaj scenę",
+      "sceneName": "Nazwa sceny",
+      "sceneNamePlaceholder": "np. Wieczór filmowy",
+      "sceneIcon": "Ikona sceny",
+      "noScenes": "Brak zdefiniowanych scen"
+    },
+    "energy": {
+      "title": "Zużycie energii",
+      "label": "Energia",
+      "consumptionKwh": "Zużycie energii (kWh)",
+      "resetChart": "Zresetuj dane",
+      "exportData": "Eksportuj dane",
+      "cost": "Koszt",
+      "entireHouse": "Cały dom",
+      "greatestConsumption": "Największe zużycie"
+    }
+  },
+  "air": {
+    "pageTitle": "Powietrze",
+    "widget": {
       "airQuality": "Jakość powietrza",
       "temperature": "Temperatura",
       "comfortable": "Komfortowa",
@@ -108,131 +173,68 @@
       "stable": "Stabilne",
       "moderate": "Umiarkowane",
       "unstable": "Niestabilne"
+    },
+    "temperature": {
+      "title": "Temperatura",
+      "comfortable": "Komfortowa",
+      "neutral": "Umiarkowana",
+      "notComfortable": "Niekomfortowa"
+    },
+    "pressure": {
+      "title": "Ciśnienie",
+      "normal": "W normie",
+      "low": "Niskie (niż)",
+      "high": "Wysokie (wyż)"
+    },
+    "humidity": {
+      "title": "Wilgotność",
+      "optimal": "Optymalna",
+      "dry": "Zbyt sucho",
+      "humid": "Zbyt wilgotno"
+    },
+    "outside": {
+      "title": "Pogoda",
+      "feelsLike": "Odczuwalna",
+      "wind": "Wiatr",
+      "cloudiness": "Zachmurzenie",
+      "forecast": "Prognoza",
+      "tempDifference": "Różn. temp. (Wewn./Zewn.)",
+      "weatherDesc": {
+        "clear sky": "Bezchmurnie",
+        "few clouds": "Niewielkie zachmurzenie",
+        "scattered clouds": "Zachmurzenie umiarkowane",
+        "broken clouds": "Pochmurno",
+        "overcast clouds": "Całkowite zachmurzenie",
+        "light rain": "Lekki deszcz",
+        "moderate rain": "Umiarkowany deszcz",
+        "heavy intensity rain": "Ulewny deszcz",
+        "snow": "Śnieg",
+        "thunderstorm": "Burza",
+        "mist": "Mgła"
+      }
+    },
+    "charts": {
+      "title": "Historia",
+      "resetChart": "Resetuj wykres",
+      "exportData": "Eksportuj dane"
     }
-  },
-  "lightsPage": {
-    "title": "Oświetlenie",
-    "steering": "Sterowanie",
-    "rules": "Reguły",
-    "scenes": "Zachowania",
-    "energyConsumption": "Zużycie energii",
-    "energyConsumptionKwh": "Zużycie energii (kWh)",
-    "bestEnergyUsage": "Największe zużycie",
-    "resetChart": "Zresetuj dane",
-    "exportData": "Eksportuj dane",
-    "time": "Czas",
-    "energy": "Energia",
-    "cost": "Koszt",
-    "add": "Dodaj",
-    "addRule": "Dodaj regułę",
-    "ruleName": "Nazwa reguły",
-    "ruleNamePlaceholder": "np. Powrót z pracy",
-    "ruleActiveDays": "Aktywne dni",
-    "ruleActiveDuration": "Czas trwania",
-    "ruleActiveRooms": "Aktywne pomieszczenia",
-    "to": "do",
-    "save": "Zapisz",
-    "addScene": "Dodaj scenę",
-    "sceneName": "Nazwa sceny",
-    "sceneNamePlaceholder": "np. Wieczór filmowy",
-    "sceneIcon": "Ikona sceny",
-    "today": "Dzisiaj",
-    "week": "Tydzień",
-    "month": "Miesiąc",
-    "entireHouse": "Cały dom",
-    "greatestConsumption": "Największe zużycie",
-    "noRules": "Brak zdefiniowanych reguł",
-    "noScenes": "Brak zdefiniowanych scen"
-  },
-  "gatesAndDoorsPage": {
-    "title": "Bramy i drzwi",
-    "steering": "Sterowanie"
-  },
-  "airPage": {
-    "title": "Powietrze"
-  },
-  "securityPage": {
-    "title": "Bezpieczeństwo"
-  },
-  "weekdays": {
-    "mon": "Pn",
-    "tue": "Wt",
-    "wed": "Śr",
-    "thu": "Cz",
-    "fri": "Pt",
-    "sat": "Sb",
-    "sun": "Nd"
-  },
-  "workInProgress": "W trakcie realizacji",
-  "apiErrors": {
-    "network": "Brak połączenia z serwerem",
-    "badRequest": "Nieprawidłowe żądanie",
-    "unauthorized": "Nieprawidłowe dane logowania",
-    "forbidden": "Brak uprawnień do wykonania akcji",
-    "conflict": "Email lub nazwa użytkownika jest już zajęta",
-    "rateLimit": "Zbyt wiele prób. Spróbuj ponownie za chwilę",
-    "server": "Wystąpił błąd serwera. Spróbuj ponownie później",
-    "default": "Wystąpił błąd, spróbuj ponownie później",
-    "retryNow": "Spróbuj ponownie"
-  },
-  "footer": {
-    "boardOffline": "Brak połączenia",
-    "boardOnline": "Połączono"
-  },
-  "temperatureDisplay": {
-    "title": "Temperatura",
-    "comfortable": "Komfortowa",
-    "neutral": "Umiarkowana",
-    "notComfortable": "Niekomfortowa"
-  },
-  "pressureDisplay": {
-    "title": "Ciśnienie",
-    "normal": "W normie",
-    "low": "Niskie (niż)",
-    "high": "Wysokie (wyż)"
-  },
-  "humidityDisplay": {
-    "title": "Wilgotność",
-    "optimal": "Optymalna",
-    "dry": "Zbyt sucho",
-    "humid": "Zbyt wilgotno"
-  },
-  "outsideData": {
-    "title": "Pogoda",
-    "feelsLike": "Odczuwalna",
-    "wind": "Wiatr",
-    "cloudiness": "Zachmurzenie",
-    "forecast": "Prognoza",
-    "tempDifference": "Różn. temp. (Wewn./Zewn.)",
-    "weatherDesc": {
-      "clear sky": "Bezchmurnie",
-      "few clouds": "Niewielkie zachmurzenie",
-      "scattered clouds": "Zachmurzenie umiarkowane",
-      "broken clouds": "Pochmurno",
-      "overcast clouds": "Całkowite zachmurzenie",
-      "light rain": "Lekki deszcz",
-      "moderate rain": "Umiarkowany deszcz",
-      "heavy intensity rain": "Ulewny deszcz",
-      "snow": "Śnieg",
-      "thunderstorm": "Burza",
-      "mist": "Mgła"
-    }
-  },
-  "airCharts": {
-    "title": "Historia",
-    "resetChart": "Resetuj wykres",
-    "exportData": "Eksportuj dane"
   },
   "entrances": {
-    "title": "Bramy i drzwi"
-  },
-  "entrancesSchedule": {
-    "title": "Harmonogram"
-  },
-  "entrancesHistory": {
-    "title": "Historia"
+    "pageTitle": "Bramy i drzwi",
+    "widget": {
+      "title": "Bramy i drzwi"
+    },
+    "schedule": {
+      "title": "Harmonogram"
+    },
+    "history": {
+      "title": "Historia"
+    }
   },
   "security": {
-    "title": "Bezpieczeństwo"
+    "pageTitle": "Bezpieczeństwo",
+    "widget": {
+      "title": "Bezpieczeństwo"
+    }
   }
 }

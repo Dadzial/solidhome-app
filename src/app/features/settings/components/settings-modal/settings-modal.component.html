@@ -10,7 +10,7 @@
   <div class="pl-5 py-5 pr-3 flex flex-col w-full">
     <!-- Nagłówek modalu — tytuł i przycisk zamknięcia -->
     <div class="flex items-center justify-between pb-4">
-      <h2 class="text-body-18-bold text-text-primary">{{ 'home.navbar.settings' | translate }}</h2>
+      <h2 class="text-body-18-bold text-text-primary">{{ 'navbar.settings' | translate }}</h2>
       <button
         (click)="closeSettings.emit()"
         class="text-text-primary hover:text-accent transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-background-tertiary"
@@ -21,7 +21,7 @@
     <!-- Sekcja Konto — rozwijane formularze zmiany danych użytkownika -->
     <div class="flex flex-col gap-2 mb-3">
       <h2 class="text-body-16-semibold text-text-primary">
-        {{ 'home.settingsModal.account' | translate }}
+        {{ 'settings.account' | translate }}
       </h2>
       <div class="flex flex-col gap-1">
         <!-- Sekcja zmiany nazwy użytkownika -->
@@ -32,7 +32,7 @@
           >
             <span
               class="text-body-14-medium text-text-primary group-hover:text-accent transition-colors"
-              >{{ 'home.settingsModal.changeUsername' | translate }}
+              >{{ 'settings.changeUsername' | translate }}
             </span>
             <!-- Strzałka obraca się o 90° gdy sekcja jest rozwinięta -->
             <svg-icon
@@ -55,7 +55,7 @@
                 <input
                   type="text"
                   [formField]="usernameForm.userName"
-                  placeholder="{{ 'home.settingsModal.newUsername' | translate }}"
+                  placeholder="{{ 'settings.newUsername' | translate }}"
                   class="w-full px-3 py-2 border rounded-lg text-body-14-medium text-text-primary bg-background-secondary focus:outline-none transition-colors"
                   [class.border-red-500]="showLocalErrors() && usernameForm.userName().invalid()"
                   [class.border-divider]="!(showLocalErrors() && usernameForm.userName().invalid())"
@@ -76,7 +76,7 @@
                 [disabled]="isLoading()"
                 class="w-full bg-accent text-text-primary py-2 rounded-lg text-body-14-medium hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
-                {{ 'home.settingsModal.save' | translate }}
+                {{ 'common.save' | translate }}
               </button>
               <!-- Wyświetlanie błędu serwera dla sekcji username -->
               @if (serverError() && expandedSection() === 'username') {
@@ -95,7 +95,7 @@
           >
             <span
               class="text-body-14-medium text-text-primary group-hover:text-accent transition-colors"
-              >{{ 'home.settingsModal.changeEmail' | translate }}
+              >{{ 'settings.changeEmail' | translate }}
             </span>
             <!-- Strzałka obraca się o 90° gdy sekcja jest rozwinięta -->
             <svg-icon
@@ -118,7 +118,7 @@
                 <input
                   type="email"
                   [formField]="emailForm.email"
-                  placeholder="{{ 'home.settingsModal.newEmail' | translate }}"
+                  placeholder="{{ 'settings.newEmail' | translate }}"
                   class="w-full px-3 py-2 border rounded-lg text-body-14-medium text-text-primary bg-background-secondary focus:outline-none transition-colors"
                   [class.border-red-500]="showLocalErrors() && emailForm.email().invalid()"
                   [class.border-divider]="!(showLocalErrors() && emailForm.email().invalid())"
@@ -139,7 +139,7 @@
                 [disabled]="isLoading()"
                 class="w-full bg-accent text-text-primary py-2 rounded-lg text-body-14-medium hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
-                {{ 'home.settingsModal.save' | translate }}
+                {{ 'common.save' | translate }}
               </button>
               <!-- Wyświetlanie błędu serwera dla sekcji email -->
               @if (serverError() && expandedSection() === 'email') {
@@ -158,7 +158,7 @@
           >
             <span
               class="text-body-14-medium text-text-primary group-hover:text-accent transition-colors"
-              >{{ 'home.settingsModal.changePassword' | translate }}
+              >{{ 'settings.changePassword' | translate }}
             </span>
             <!-- Strzałka obraca się o 90° gdy sekcja jest rozwinięta -->
             <svg-icon
@@ -181,7 +181,7 @@
                 <input
                   type="password"
                   [formField]="passwordForm.currentPassword"
-                  placeholder="{{ 'home.settingsModal.currentPassword' | translate }}"
+                  placeholder="{{ 'settings.currentPassword' | translate }}"
                   class="w-full px-3 py-2 border rounded-lg text-body-14-medium text-text-primary bg-background-secondary focus:outline-none transition-colors"
                   [class.border-red-500]="
                     showLocalErrors() && passwordForm.currentPassword().invalid()
@@ -206,7 +206,7 @@
                 <input
                   type="password"
                   [formField]="passwordForm.newPassword"
-                  placeholder="{{ 'home.settingsModal.newPassword' | translate }}"
+                  placeholder="{{ 'settings.newPassword' | translate }}"
                   class="w-full px-3 py-2 border rounded-lg text-body-14-medium text-text-primary bg-background-secondary focus:outline-none transition-colors"
                   [class.border-red-500]="showLocalErrors() && passwordForm.newPassword().invalid()"
                   [class.border-divider]="
@@ -229,7 +229,7 @@
                 <input
                   type="password"
                   [formField]="passwordForm.confirmPassword"
-                  placeholder="{{ 'home.settingsModal.confirmPassword' | translate }}"
+                  placeholder="{{ 'settings.confirmPassword' | translate }}"
                   class="w-full px-3 py-2 border rounded-lg text-body-14-medium text-text-primary bg-background-secondary focus:outline-none transition-colors"
                   [class.border-red-500]="
                     showLocalErrors() && passwordForm.confirmPassword().invalid()
@@ -254,7 +254,7 @@
                 [disabled]="isLoading()"
                 class="w-full bg-accent text-text-primary py-2 rounded-lg text-body-14-medium hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
-                {{ 'home.settingsModal.save' | translate }}
+                {{ 'common.save' | translate }}
               </button>
               <!-- Wyświetlanie błędu serwera dla sekcji password (np. niezgodność haseł) -->
               @if (serverError() && expandedSection() === 'password') {
@@ -271,7 +271,7 @@
     <!-- Sekcja wyboru koloru akcentu — 6 predefiniowanych kolorów motywu -->
     <div class="flex flex-col gap-3">
       <h2 class="text-body-16-semibold text-text-primary">
-        {{ 'home.settingsModal.themeColor' | translate }}
+        {{ 'settings.themeColor' | translate }}
       </h2>
       <!-- Przyciski kolorów — aktywny kolor oznaczony jest pierścieniem (ring) -->
       <div class="flex flex-row justify-between lg:justify-start lg:gap-4.5 pr-2 lg:pr-0">
@@ -371,12 +371,12 @@
     <!-- Sekcja jednostek — wybór jednostek wyświetlania danych środowiskowych -->
     <div class="flex flex-col gap-3 pt-4 mt-2">
       <h2 class="text-body-16-semibold text-text-primary">
-        {{ 'home.settingsModal.units' | translate }}
+        {{ 'settings.units' | translate }}
       </h2>
       <!-- Jednostki temperatury: °C / °F -->
       <div class="flex items-center justify-between">
         <span class="text-body-14-medium text-text-primary"
-          >{{ 'home.settingsModal.temperature' | translate }}
+          >{{ 'settings.temperature' | translate }}
         </span>
         <div class="flex items-center p-1">
           <button
@@ -402,7 +402,7 @@
       <!-- Jednostki ciśnienia: hPa / mmHg -->
       <div class="flex items-center justify-between">
         <span class="text-body-14-medium text-text-primary"
-          >{{ 'home.settingsModal.pressure' | translate }}
+          >{{ 'settings.pressure' | translate }}
         </span>
         <div class="flex items-center p-1">
           <button
@@ -428,7 +428,7 @@
       <!-- Jednostki wilgotności: % / g/m³ -->
       <div class="flex items-center justify-between">
         <span class="text-body-14-medium text-text-primary">{{
-          'home.settingsModal.humidity' | translate
+          'settings.humidity' | translate
         }}</span>
         <div class="flex items-center p-1">
           <button
@@ -454,7 +454,7 @@
       <!-- Format czasu: 24h / 12h -->
       <div class="flex items-center justify-between">
         <span class="text-body-14-medium text-text-primary">
-          {{ 'home.settingsModal.timeFormat' | translate }}
+          {{ 'settings.timeFormat' | translate }}
         </span>
         <div class="flex items-center p-1">
           <button
