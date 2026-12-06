@@ -29,7 +29,10 @@
       class="h-full bg-background-primary rounded-2xl p-3.5 flex flex-col justify-between gap-2 transition-all"
     >
       <div class="flex items-center justify-between">
-        <span class="text-body-14-medium text-text-primary">
+        <span
+          class="text-body-14-medium text-text-primary"
+          [class.opacity-50]="!airDataService.isBoardOnline()"
+        >
           {{ 'air.widget.temperature' | translate }}
         </span>
       </div>
@@ -60,7 +63,10 @@
       class="h-full bg-background-primary rounded-2xl p-3.5 flex flex-col justify-between gap-2 transition-all"
     >
       <div class="flex items-center justify-between">
-        <span class="text-body-14-medium text-text-primary">
+        <span
+          class="text-body-14-medium text-text-primary"
+          [class.opacity-50]="!airDataService.isBoardOnline()"
+        >
           {{ 'air.widget.pressure' | translate }}
         </span>
       </div>
