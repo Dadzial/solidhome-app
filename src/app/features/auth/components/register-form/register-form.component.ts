@@ -45,25 +45,21 @@ export class RegisterFormComponent {
 
   /**
    * Sygnał informujący o trwającym procesie wysyłania formularza i rejestracji.
-   * @type {signal}
    */
   public isLoading = signal(false);
 
   /**
    * Sygnał przechowujący komunikat o błędzie zwrócony z serwera (lub `null` przy braku błędu).
-   * @type {signal}
    */
   public serverError = signal<string | null>(null);
 
   /**
    * Sygnał sterujący widocznością błędów walidacji (lokalnych i serwerowych) w szablonie.
-   * @type {signal}
    */
   public showLocalErrors = signal(false);
 
   /**
    * Model danych formularza rejestracji (adres e-mail, nazwa użytkownika, hasło).
-   * @type {signal}
    */
   public registerModel = signal<RegisterRequest>({
     email: '',

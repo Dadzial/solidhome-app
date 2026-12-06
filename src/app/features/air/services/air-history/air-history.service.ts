@@ -33,7 +33,6 @@ export class AirHistoryService {
 
   /**
    * Sygnał przechowujący bieżące dane powietrza pobrane z API.
-   * @type {signal<AirHistoryData | null>}
    */
   public readonly historyData = signal<AirHistoryData | null>(null);
 
@@ -45,7 +44,6 @@ export class AirHistoryService {
 
   /**
    * Klucz błędu translacji i18n otrzymany z API/interceptora.
-   * @type {signal<string | null>}
    */
   public readonly errorMessage = signal<string | null>(null);
 

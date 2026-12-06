@@ -39,19 +39,16 @@ export class LightsScheduleService {
 
   /**
    * Sygnał przechowujący wpisy harmonogramu zmian świateł do wyświetlenia w widoku.
-   * @type {signal}
    */
   public readonly schedule = signal<LightScheduleRule[]>([]);
 
   /**
    * Sygnał obliczeniowy informujący, czy lista reguł harmonogramu jest pusta.
-   * @type {computed<boolean>}
    */
   public readonly empty = computed(() => this.schedule().length === 0);
 
   /**
    * Klucz błędu translacji i18n otrzymany z API/interceptora.
-   * @type {signal<string | null>}
    */
   public readonly errorMessage = signal<string | null>(null);
 

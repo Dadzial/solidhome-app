@@ -30,25 +30,21 @@ export class OutsideDataReadService {
 
   /**
    * Sygnał przechowujący bieżące dane pogodowe pobrane z API.
-   * @type {signal<WeatherCurrent | null>}
    */
   public readonly currentWeather = signal<WeatherCurrent | null>(null);
 
   /**
    * Sygnał przechowujący prognozę pogody pobraną z API.
-   * @type {signal<WeatherForecast | null>}
    */
   public readonly weatherForecast = signal<WeatherForecast | null>(null);
 
   /**
    * Klucz błędu translacji i18n otrzymany z API/interceptora (lub null w przypadku braku błędu).
-   * @type {signal<string | null>}
    */
   public readonly errorMessage = signal<string | null>(null);
 
   /**
    * Sygnał obliczeniowy zwracający tablicę 4 najbliższych slotów prognozy pogody.
-   * @type {computed}
    */
   public readonly forecastItems = computed<WeatherForecastItem[]>(
     () => this.weatherForecast()?.items ?? [],

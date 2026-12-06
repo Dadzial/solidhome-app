@@ -10,9 +10,9 @@ import { inject } from '@angular/core';
  * - W pozostałych przypadkach nawigacja jest dozwolona.
  *
  * @constant loginGuard
- * @param _route Nieużywany snapshot aktywowanej trasy.
- * @param state Stan routera zawierający docelowy adres URL (`state.url`).
- * @returns Jeśli przejście jest dozwolone, zwraca `true`, w przeciwnym razie `urltree` przekierowujący na odpowiednią stronę.
+ * @param {ActivatedRouteSnapshot} _route Nieużywany snapshot aktywowanej trasy.
+ * @param {RouterStateSnapshot} state Stan routera zawierający docelowy adres URL (`state.url`).
+ * @returns {boolean | UrlTree} Jeśli przejście jest dozwolone, zwraca `true`, w przeciwnym razie `UrlTree` przekierowujący na odpowiednią stronę.
  */
 export const loginGuard: CanActivateFn = (_route, state) => {
   const router = inject(Router);

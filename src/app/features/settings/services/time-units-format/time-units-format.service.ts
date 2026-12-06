@@ -20,7 +20,6 @@ export class TimeUnitsFormatService {
 
   /**
    * Sygnał przechowujący aktualny format czasu.
-   * @type {signal}
    */
   public readonly timeFormat = signal<TimeFormat>(this.getSavedFormat());
 

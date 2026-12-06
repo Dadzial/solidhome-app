@@ -46,7 +46,6 @@ export class AuthPageComponent {
    * - `'verify'` — formularz wysyłania kodu weryfikacyjnego na e-mail
    * - `'restore'` — formularz ustawiania nowego hasła za pomocą kodu weryfikacyjnego
    *
-   * @type {signal}
    */
   public authMode = signal<'login' | 'signUp' | 'verify' | 'restore'>('login');
 }

@@ -29,11 +29,13 @@ export class LoginService {
   /**
    * Reaktywny sygnał przechowujący nazwę aktualnie zalogowanego użytkownika.
    * Pusta wartość (`''`) oznacza brak aktywnej sesji.
-   * @type {signal}
    */
   public readonly userName = signal<string>('');
 
-  /** Konstruktor inicjalizujący metode initUserFromToken() */
+  /**
+   * @constructor
+   * Konstruktor inicjalizujący metodę `initUserFromToken()`.
+   */
   constructor() {
     this.initUserFromToken();
   }

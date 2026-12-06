@@ -29,31 +29,26 @@ export class AirDataReadService {
 
   /**
    * Główny sygnał przechowujący bieżący, pełny obiekt pomiaru powietrza.
-   * @type {signal}
    */
   public readonly currentAir = signal<AirMeasurement | null>(null);
 
   /**
    * Klucz błędu translacji i18n otrzymany z API (lub null w przypadku braku błędu).
-   * @type {signal<string | null>}
    */
   public readonly errorMessage = signal<string | null>(null);
 
   /**
    * Sygnał obliczeniowy zwracający bieżącą temperaturę powietrza w stopniach Celsjusza.
-   * @type {computed}
    */
   public readonly temperature = computed(() => this.currentAir()?.temperature ?? null);
 
   /**
    * Sygnał obliczeniowy zwracający bieżące ciśnienie atmosferyczne w hPa.
-   * @type {computed}
    */
   public readonly pressure = computed(() => this.currentAir()?.pressure ?? null);
 
   /**
    * Sygnał obliczeniowy zwracający bieżącą wilgotność powietrza w procentach.
-   * @type {computed}
    */
   public readonly humidity = computed(() => this.currentAir()?.humidity ?? null);
 

@@ -52,7 +52,6 @@ export class AirPageComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy weryfikujący, czy wszystkie 3 moduły uległy awarii (np. całkowity brak połączenia z serwerem).
-   * @type {computed}
    */
   public readonly allFailed = computed(
     () =>
@@ -63,7 +62,6 @@ export class AirPageComponent implements OnInit {
 
   /**
    * Klucz translacji błędu dla globalnej nakładki poziomu strony.
-   * @type {computed}
    */
   public readonly globalErrorMessage = computed(
     () =>

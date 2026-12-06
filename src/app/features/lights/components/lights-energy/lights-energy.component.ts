@@ -77,7 +77,6 @@ export class LightsEnergyComponent implements OnInit {
 
   /**
    * Sygnał wskazujący, które menu rozwijane (dropdown) jest aktualnie otwarte.
-   * @type {signal<'timeframe' | 'room' | null>}
    */
   public activeDropdown = signal<'timeframe' | 'room' | null>(null);
 
@@ -112,7 +111,6 @@ export class LightsEnergyComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy zwracający łączne zużycie energii w kWh dla wybranego filtra.
-   * @type {computed}
    */
   public readonly totalKwh = computed<number>(() => {
     return this.energyData()?.totalKwh ?? 0;
@@ -120,7 +118,6 @@ export class LightsEnergyComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy mapujący ranking TOP 3 pokoi na model widoku z kluczami i18n.
-   * @type {computed}
    */
   public readonly topRooms = computed<DisplayTopRoom[]>(() => {
     const data = this.energyData();
@@ -135,7 +132,6 @@ export class LightsEnergyComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy pobierający tablicę wartości punktów wykresu z danych API.
-   * @type {computed}
    */
   public chartData = computed<number[]>(() => {
     const data = this.energyData();
@@ -146,7 +142,6 @@ export class LightsEnergyComponent implements OnInit {
    * Sygnał obliczeniowy wyliczający etykiety osi X (kategorie) z uwzględnieniem danych API i i18n.
    * Dla widoku dziennego wykorzystuje kategorie czasowe z API (bufor minutowy).
    * Dla widoku tygodniowego i miesięcznego stosuje zlokalizowane skróty dni i tygodni.
-   * @type {computed}
    */
   public translatedCategories = computed<string[]>(() => {
     const timeframe = this.selectedTimeframe();
@@ -197,7 +192,6 @@ export class LightsEnergyComponent implements OnInit {
   /**
    * Sygnał obliczeniowy osi poziomej X.
    * Reaguje na zmianę języka oraz formatu czasu i aktualizuje etykiety w ng-apexcharts.
-   * @type {computed}
    */
   public readonly xaxisConfig = computed<ApexXAxis>(() => {
     this.translationsService.currentLang();
@@ -228,7 +222,6 @@ export class LightsEnergyComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy osi pionowej Y dostosowujący zakres (max) do wybranego przedziału i pokoju.
-   * @type {computed}
    */
   public readonly yaxisConfig = computed<ApexYAxis>(() => {
     const timeframe = this.selectedTimeframe();
@@ -308,7 +301,6 @@ export class LightsEnergyComponent implements OnInit {
   /**
    * Sygnał obliczeniowy konfiguracji tooltipa z formatowaniem wartości kWh.
    * Tworzy nową referencję przy zmianie języka, co wymusza natychmiastowe przerysowanie tooltipa w ApexCharts.
-   * @type {computed}
    */
   public readonly tooltipConfig = computed<ApexTooltip>(() => {
     this.translationsService.currentLang();
@@ -331,7 +323,6 @@ export class LightsEnergyComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy serii danych wykresu mapujący punkty { x, y } z wartościami i etykietami.
-   * @type {computed}
    */
   public readonly chartSeries = computed<ApexAxisChartSeries>(() => {
     const chartData = this.chartData();
@@ -354,7 +345,6 @@ export class LightsEnergyComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy zwracający klucz translacji dla aktualnie wybranego przedziału czasu.
-   * @type {computed}
    */
   public selectedTimeframeLabel = computed(() => {
     const found = this.timeframeOptions.find((t) => t.value === this.selectedTimeframe());
@@ -363,7 +353,6 @@ export class LightsEnergyComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy zwracający klucz translacji dla aktualnie wybranego pokoju.
-   * @type {computed}
    */
   public selectedRoomLabel = computed(() => {
     const found = this.roomOptions.find((r) => r.value === this.selectedRoom());

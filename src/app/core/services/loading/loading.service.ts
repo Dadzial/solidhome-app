@@ -13,21 +13,20 @@ import { Injectable, signal } from '@angular/core';
 export class LoadingService {
   /**
    * Reaktywny sygnał przechowujący aktualny stan ładowania aplikacji.
-   * @type signal
    */
   public isLoading = signal<boolean>(false);
 
   /**
-   * Ustawia sygnał isLoading na true, przez co ekran ładowania będzie widoczny w aplikacji.
-   * @returns void
+   * Ustawia sygnał `isLoading` na `true`, przez co ekran ładowania będzie widoczny w aplikacji.
+   * @returns {void}
    */
   public showLoadingWindow(): void {
     this.isLoading.set(true);
   }
 
   /**
-   * Ustawia sygnał isLoading na false, przez co ekran ładowania nie będzie widoczny w aplikacji.
-   * @returns void
+   * Ustawia sygnał `isLoading` na `false`, przez co ekran ładowania nie będzie widoczny w aplikacji.
+   * @returns {void}
    */
   public hideLoadingWindow(): void {
     this.isLoading.set(false);

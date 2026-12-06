@@ -18,7 +18,6 @@ export class SecurityPageComponent {
   /**
    * Sygnał tymczasowy sterujący pokazaniem komunikatu o tym ze strona jest w budowie
    *
-   * @type {signal}
    */
   public readonly workInProgress = signal<boolean>(true);
 }

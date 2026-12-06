@@ -58,44 +58,37 @@ export class LightsScheduleComponent implements OnInit {
 
   /**
    * Flaga sterująca widocznością formularza dodawania nowej reguły.
-   * @type {signal<boolean>}
    */
   public enableAddSchedule = signal(false);
 
   /**
    * Sygnał przechowujący wprowadzoną nazwę nowej reguły w formularzu.
-   * @type {signal<string>}
    */
   public ruleName = signal('');
 
   /**
    * Sygnał przechowujący indeksy wybranych dni tygodnia (0 = poniedziałek, ..., 6 = niedziela).
-   * @type {signal<number[]>}
    */
   public selectedDays = signal<number[]>([]);
 
   /**
    * Sygnał przechowujący listę wybranych pokoi dla nowej reguły (np. ['entireHouse'] lub poszczególne pokoje).
-   * @type {signal<string[]>}
    */
   public selectedRooms = signal<string[]>(['entireHouse']);
 
   /**
    * Godzina rozpoczęcia w formacie dziesiętnym (0-24, krok 0.25h).
-   * @type {signal<number>}
    */
   public start = signal(18);
 
   /**
    * Godzina zakończenia w formacie dziesiętnym (0-24, krok 0.25h).
-   * @type {signal<number>}
    */
   public end = signal(23);
 
   /**
    * Sygnał obliczeniowy sprawdzający, czy formularz nowej reguły spełnia minimalne kryteria zapisu
    * (niepusta nazwa oraz co najmniej jeden wybrany dzień tygodnia).
-   * @type {computed}
    */
   public canSave = computed(
     () => this.ruleName().trim().length > 0 && this.selectedDays().length > 0,
@@ -103,7 +96,6 @@ export class LightsScheduleComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy formatujący łączny czas trwania reguły (np. '5h' lub '5h 30m').
-   * @type {computed}
    */
   public duration = computed(() => {
     const d =

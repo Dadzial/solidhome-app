@@ -2,13 +2,12 @@ import { Injectable, inject, signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 
 /**
- * Dostępne tryby jezykowe aplikacji.
- * @type Language
+ * Dostępne tryby językowe aplikacji.
  */
 type Language = 'en' | 'pl';
 
 /**
- * Serwis odpowiedzialny za zarządzanie jezykiem polskim lub angielskim w aplikacji.
+ * Serwis odpowiedzialny za zarządzanie językiem polskim lub angielskim w aplikacji.
  *
  * ### Zasady działania:
  * - Rejestruje obsługiwane języki (`pl`, `en`) oraz ustawia język domyślny (`pl`).
@@ -24,12 +23,12 @@ export class TranslationsService {
 
   /**
    * Reaktywny sygnał przechowujący aktualnie aktywny język aplikacji.
-   * @type signal
    */
   public currentLang = signal<Language>(this.getSavedLang());
 
   /**
-   * Inicjalizuje serwis dodaje jezyki ustawia domyślny i wywołuje aktualny
+   * @constructor
+   * Inicjalizuje serwis, dodaje języki, ustawia język domyślny i aktywuje bieżący.
    */
   constructor() {
     this.translate.addLangs(['pl', 'en']);
@@ -43,7 +42,7 @@ export class TranslationsService {
    * Aktualizuje wartość sygnału `currentLang`, przełącza aktywny język w `TranslateService`
    * oraz zapisuje nowy wybór w `localStorage` pod kluczem `'lang'`.
    *
-   * @param lang Kod nowego języka do ustawienia (`'en'` lub `'pl'`).
+   * @param {Language} lang Kod nowego języka do ustawienia (`'en'` lub `'pl'`).
    * @returns {void}
    */
   public setLanguage(lang: Language): void {
@@ -69,7 +68,7 @@ export class TranslationsService {
   /**
    * Zwraca natychmiastowy tłumaczony tekst dla podanego klucza.
    *
-   * @param key Klucz do przetłumaczenia.
+   * @param {string} key Klucz do przetłumaczenia.
    * @returns {string} Przetłumaczony tekst.
    */
   public instant(key: string): string {

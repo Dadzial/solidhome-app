@@ -41,25 +41,21 @@ export class VerifyFormComponent {
 
   /**
    * Sygnał informujący o trwającym procesie wysyłania formularza i weryfikacji e-mail.
-   * @type {signal}
    */
   public isLoading = signal(false);
 
   /**
    * Sygnał przechowujący komunikat o błędzie zwrócony z serwera (lub `null` przy braku błędu).
-   * @type {signal}
    */
   public serverError = signal<string | null>(null);
 
   /**
    * Sygnał sterujący widocznością błędów walidacji (lokalnych i serwerowych) w szablonie.
-   * @type {signal}
    */
   public showLocalErrors = signal(false);
 
   /**
    * Model danych formularza weryfikacji e-mail (adres e-mail użytkownika).
-   * @type {signal}
    */
   public verifyEmailModel = signal<VerifyEmailRequest>({
     email: '',

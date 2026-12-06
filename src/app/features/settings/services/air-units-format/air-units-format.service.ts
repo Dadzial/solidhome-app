@@ -35,19 +35,16 @@ export class AirUnitsFormatService {
 
   /**
    * Sygnał przechowujący aktualną jednostkę temperatury.
-   * @type {signal}
    */
   public readonly temperatureFormat = signal<TemperatureUnit>(this.getSavedTemperatureFormat());
 
   /**
    * Sygnał przechowujący aktualną jednostkę ciśnienia.
-   * @type {signal}
    */
   public readonly pressureFormat = signal<PressureUnit>(this.getSavedPressureFormat());
 
   /**
    * Sygnał przechowujący aktualną jednostkę wilgotności.
-   * @type {signal}
    */
   public readonly humidityFormat = signal<HumidityUnit>(this.getSavedHumidityFormat());
 

@@ -61,7 +61,6 @@ export class OutsideDataComponent implements OnInit {
 
   /**
    * Sformatowana różnica temperatur między wnętrzem domu a zewnętrzem (np. '+8.1 °C' lub '--').
-   * @type {computed}
    */
   public readonly temperatureDifference = computed<string>(() => {
     const indoor = this.airDataService.temperature();

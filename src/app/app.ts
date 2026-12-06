@@ -25,7 +25,6 @@ import { LoginService } from '@features/auth/services/login/login.service';
 export class App {
   /**
    * Tytuł aplikacji.
-   * @type {signal}
    */
   protected readonly title = signal('SolidHomeApp');
   /** Usługa nawigacji routera Angulara. */
@@ -38,6 +37,7 @@ export class App {
   private loginService = inject(LoginService);
 
   /**
+   * @constructor
    * Otwiera połączenie SSE, jeśli użytkownik posiada aktywny token.
    */
   constructor() {

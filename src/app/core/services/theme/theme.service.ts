@@ -2,7 +2,6 @@ import { Injectable, signal, effect } from '@angular/core';
 
 /**
  * Dostępne tryby motywów w aplikacji.
- * @type Theme
  */
 type Theme = 'light' | 'dark';
 
@@ -24,11 +23,11 @@ export class ThemeService {
 
   /**
    * Reaktywny sygnał przechowujący aktualnie aktywny motyw aplikacji.
-   * @type {signal}
    */
   readonly theme = signal<Theme>(this.getSavedTheme());
 
-  /**`
+  /**
+   * @constructor
    * Inicjalizuje serwis i rejestruje reaktywny efekt (`effect`), który przy każdej zmianie
    * sygnału `theme` aktualizuje `localStorage` oraz dodaje/usuwa klasę `.dark` na elemencie `<html>`.
    */

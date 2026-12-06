@@ -51,25 +51,21 @@ export class LoginFormComponent {
 
   /**
    * Sygnał informujący o trwającym procesie wysyłania formularza i logowania.
-   * @type {signal}
    */
   public isLoading = signal(false);
 
   /**
    * Sygnał przechowujący komunikat o błędzie zwrócony z serwera (lub `null` przy braku błędu).
-   * @type {signal}
    */
   public serverError = signal<string | null>(null);
 
   /**
    * Sygnał sterujący widocznością błędów walidacji (lokalnych i serwerowych) w szablonie.
-   * @type {signal}
    */
   public showLocalErrors = signal(false);
 
   /**
    * Model danych formularza logowania (nazwa użytkownika, hasło, opcja zapamiętania).
-   * @type {signal}
    */
   public loginModel = signal<LoginRequest>({
     userName: '',

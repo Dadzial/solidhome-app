@@ -3,7 +3,7 @@ import { catchError, throwError } from 'rxjs';
 import { ApiError } from '@core/models/core.models';
 
 /**
- * Mapa statusów odpowiedzi HTTP na czytelne klucze tłumaczeń `apierrors.*`.
+ * Mapa statusów odpowiedzi HTTP na czytelne klucze tłumaczeń `apiErrors.*`.
  * @type {Record<number, string>}
  */
 const STATUS_ERROR_MAP: Record<number, string> = {
@@ -27,9 +27,9 @@ const STATUS_ERROR_MAP: Record<number, string> = {
  * - **Pozostałe błędy (np. 500): ** Ogólny błąd serwera (`apierrors.server`).
  *
  * @constant errorInterceptor
- * @param req Wychodzące żądanie HTTP.
- * @param next Następny handler w łańcuchu przetwarzania HTTP.
- * @returns Strumień Observable zdarzeń HTTP ze znormalizowaną obsługą błędów.
+ * @param {HttpRequest<unknown>} req Wychodzące żądanie HTTP.
+ * @param {HttpHandlerFn} next Następny handler w łańcuchu przetwarzania HTTP.
+ * @returns {Observable<HttpEvent<unknown>>} Strumień Observable zdarzeń HTTP ze znormalizowaną obsługą błędów.
  */
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(

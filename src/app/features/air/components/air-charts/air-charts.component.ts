@@ -79,7 +79,6 @@ export class AirChartsComponent implements OnInit {
 
   /**
    * Sygnał wskazujący, które menu rozwijane (dropdown) jest aktualnie otwarte.
-   * @type {signal<'metric' | 'timeframe' | null>}
    */
   public activeDropdown = signal<'metric' | 'timeframe' | null>(null);
 
@@ -112,7 +111,6 @@ export class AirChartsComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy pobierający tablicę wartości punktów wykresu dla aktywnej metryki.
-   * @type {computed}
    */
   public chartData = computed<(number | null)[]>(() => {
     const data = this.historyData();
@@ -124,7 +122,6 @@ export class AirChartsComponent implements OnInit {
    * Sygnał obliczeniowy wyliczający etykiety osi X (kategorie) z uwzględnieniem danych API i i18n.
    * Dla widoku dziennego wykorzystuje kategorie czasowe z API (bufor minutowy).
    * Dla widoku tygodniowego i miesięcznego stosuje zlokalizowane skróty dni i tygodni.
-   * @type {computed}
    */
   public translatedCategories = computed<string[]>(() => {
     const timeframe = this.selectedTimeframe();
@@ -175,7 +172,6 @@ export class AirChartsComponent implements OnInit {
   /**
    * Sygnał obliczeniowy osi poziomej X.
    * Reaguje na zmianę języka oraz formatu czasu i aktualizuje etykiety w ng-apexcharts.
-   * @type {computed}
    */
   public readonly xaxisConfig = computed<ApexXAxis>(() => {
     this.translationsService.currentLang();
@@ -205,7 +201,6 @@ export class AirChartsComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy osi pionowej Y dostosowujący zakres do wybranego parametru powietrza.
-   * @type {computed}
    */
   public readonly yaxisConfig = computed<ApexYAxis>(() => {
     const metric = this.selectedMetric();
@@ -292,7 +287,6 @@ export class AirChartsComponent implements OnInit {
   /**
    * Sygnał obliczeniowy konfiguracji tooltipa z formatowaniem wartości oraz jednostki.
    * Tworzy nową referencję przy zmianie języka lub metryki, co wymusza natychmiastowe przerysowanie tooltipa w ApexCharts.
-   * @type {computed}
    */
   public readonly tooltipConfig = computed<ApexTooltip>(() => {
     this.translationsService.currentLang();
@@ -317,7 +311,6 @@ export class AirChartsComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy serii danych wykresu mapujący punkty { x, y } z wartościami i etykietami.
-   * @type {computed}
    */
   public readonly chartSeries = computed<ApexAxisChartSeries>(() => {
     const metric = this.selectedMetric();
@@ -342,7 +335,6 @@ export class AirChartsComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy zwracający etykietę dla wybranego przedziału czasowego.
-   * @type {computed}
    */
   public selectedTimeframeLabel = computed(
     () =>
@@ -352,7 +344,6 @@ export class AirChartsComponent implements OnInit {
 
   /**
    * Sygnał obliczeniowy zwracający etykietę dla wybranego parametru.
-   * @type {computed}
    */
   public selectedMetricLabel = computed(
     () =>

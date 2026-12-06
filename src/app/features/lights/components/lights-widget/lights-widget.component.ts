@@ -65,7 +65,6 @@ export class LightsWidgetComponent implements OnInit {
 
   /**
    * Flaga opóźniająca włączenie animacji CSS przełącznika, aby uniknąć ruchu przy pierwszym renderze widoku.
-   * @type {signal}
    */
   public isLoaded = signal(false);
 

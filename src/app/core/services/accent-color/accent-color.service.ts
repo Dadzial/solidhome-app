@@ -20,7 +20,6 @@ export class AccentColorService {
 
   /**
    * Reaktywny sygnał przechowujący aktualnie aktywną zmienną CSS koloru akcentu.
-   * @type signal
    */
   public readonly currentThemeColor = signal<string>('var(--theme-accent-cyan)');
 
@@ -28,6 +27,7 @@ export class AccentColorService {
   private readonly storageKey = 'solidhome-accent-color';
 
   /**
+   * @constructor
    * Inicjalizuje serwis i przywraca zapisany kolor motywu z `localStorage`.
    */
   constructor() {
@@ -40,7 +40,7 @@ export class AccentColorService {
    * Aplikuje zmienną CSS do elementu głównego DOM, aktualizuje stan sygnału
    * oraz zapisuje wybór użytkownika w `localStorage`.
    *
-   * @param colorVar Zmienna CSS reprezentująca wybrany kolor (np. `'var(--theme-accent-cyan)'`).
+   * @param {string} colorVar Zmienna CSS reprezentująca wybrany kolor (np. `'var(--theme-accent-cyan)'`).
    * @returns {void}
    */
   public setAccentColor(colorVar: string): void {

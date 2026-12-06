@@ -46,13 +46,11 @@ export class LightsScenesService {
 
   /**
    * Klucz błędu translacji i18n otrzymany z API/interceptora.
-   * @type {signal<string | null>}
    */
   public readonly errorMessage = signal<string | null>(null);
 
   /**
    * Sygnał obliczeniowy informujący, czy lista scen jest pusta.
-   * @type {computed}
    */
   public readonly empty = computed(() => this.scenes().length === 0);
 

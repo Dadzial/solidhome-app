@@ -53,19 +53,16 @@ export class NavbarComponent {
 
   /**
    * Sygnał określający stan otwarcia menu mobilnego.
-   * @type {signal}
    */
   public isMobileMenuOpen = signal(false);
 
   /**
    * Sygnał określający stan otwarcia modalu ustawień.
-   * @type {signal}
    */
   public isSettingsOpen = signal(false);
 
   /**
    * Sygnał określający stan widoczności dymka (tooltipa) statusu płytki (obsługa dotyku na mobile/tablecie).
-   * @type {signal}
    */
   public isTooltipOpen = signal(false);
 

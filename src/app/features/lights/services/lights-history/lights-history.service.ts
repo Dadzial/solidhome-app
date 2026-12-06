@@ -45,7 +45,6 @@ export class LightsHistoryService {
 
   /**
    * Sygnał przechowujący przetworzone wpisy historii zmian świateł do wyświetlenia w widoku.
-   * @type {signal}
    */
   public readonly history = signal<LightHistory[]>([]);
 

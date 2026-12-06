@@ -32,7 +32,6 @@ export class PressureDisplayComponent {
    * - 1005 hPa - 1020 hPa: W normie (normal)
    * - poniżej 1005 hPa: Niskie (niż) (low)
    * - powyżej 1020 hPa: Wysokie (wyż) (high)
-   * @type {computed}
    */
   public readonly pressureStatusKey = computed<string>(() => {
     const press = this.airDataService.pressure();

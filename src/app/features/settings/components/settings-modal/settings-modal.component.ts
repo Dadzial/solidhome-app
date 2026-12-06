@@ -70,26 +70,22 @@ export class SettingsModalComponent {
 
   /**
    * Sygnał informujący o trwającym procesie zapisu danych do API.
-   * @type {signal}
    */
   public isLoading = signal(false);
 
   /**
    * Sygnał przechowujący komunikat o błędzie zwrócony z serwera (lub `null` przy braku błędu).
-   * @type {signal}
    */
   public serverError = signal<string | null>(null);
 
   /**
    * Sygnał sterujący widocznością błędów walidacji (lokalnych i serwerowych) w szablonie.
-   * @type {signal}
    */
   public showLocalErrors = signal(false);
 
   /**
    * Sygnał przechowujący identyfikator aktualnie rozwiniętej sekcji formularza
    * (`'username'`, `'email'`, `'password'`) lub `null` gdy żadna nie jest aktywna.
-   * @type {signal}
    */
   public expandedSection = signal<'username' | 'email' | 'password' | null>(null);
 
@@ -106,7 +102,6 @@ export class SettingsModalComponent {
 
   /**
    * Model danych formularza zmiany nazwy użytkownika.
-   * @type {signal}
    */
   public usernameModel = signal({ userName: '' });
   /**
@@ -143,7 +138,6 @@ export class SettingsModalComponent {
 
   /**
    * Model danych formularza zmiany adresu e-mail.
-   * @type {signal}
    */
   public emailModel = signal({ email: '' });
   /**
@@ -178,7 +172,6 @@ export class SettingsModalComponent {
 
   /**
    * Model danych formularza zmiany hasła (aktualne hasło, nowe hasło, potwierdzenie nowego hasła).
-   * @type {signal}
    */
   public passwordModel = signal({
     currentPassword: '',

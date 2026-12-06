@@ -56,19 +56,16 @@ export class LightsControlService {
 
   /**
    * Sygnał przechowujący listę lamp z ich pozycjami na mapie SVG i aktualnym stanem.
-   * @type {signal}
    */
   public readonly lights = signal<Light[]>(INITIAL_LIGHTS);
 
   /**
    * Klucz błędu translacji i18n otrzymany z API/interceptora (lub null w przypadku braku błędu).
-   * @type {signal<string | null>}
    */
   public readonly errorMessage = signal<string | null>(null);
 
   /**
    * Sygnał obliczeniowy zwracający `true`, gdy wszystkie lampy są włączone.
-   * @type {computed}
    */
   public readonly allLightsOn = computed(() => {
     const currentLights = this.lights();

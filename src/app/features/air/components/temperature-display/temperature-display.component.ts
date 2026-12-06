@@ -32,7 +32,6 @@ export class TemperatureDisplayComponent {
    * - 20°C - 24°C: Komfortowa (comfortable)
    * - 18°C - 19.9°C lub 24.1°C - 26°C: Neutralna (neutral)
    * - poniżej 18°C lub powyżej 26°C: Niekomfortowa (notComfortable)
-   * @type {computed}
    */
   public readonly temperatureStatusKey = computed<string>(() => {
     const temp = this.airDataService.temperature();

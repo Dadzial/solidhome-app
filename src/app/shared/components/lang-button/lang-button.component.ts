@@ -24,7 +24,6 @@ export class LangButtonComponent implements OnInit {
 
   /**
    * Sygnał informujący o załadowaniu komponentu (steruje animacją transition).
-   * @type {signal}
    */
   public isLoaded = signal(false);
 

@@ -32,7 +32,6 @@ export class HumidityDisplayComponent {
    * - 40% - 60%: Optymalna (optimal)
    * - poniżej 40%: Zbyt sucho (dry)
    * - powyżej 60%: Zbyt wilgotno (humid)
-   * @type {computed}
    */
   public readonly humidityStatusKey = computed<string>(() => {
     const humidity = this.airDataService.humidity();

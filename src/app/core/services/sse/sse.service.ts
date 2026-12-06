@@ -26,13 +26,11 @@ export class SseService implements OnDestroy {
 
   /**
    * Sygnał informujący czy połączenie SSE jest aktywne.
-   * @type {signal<boolean>}
    */
   public readonly isConnected = signal<boolean>(false);
 
   /**
    * Sygnał informujący o trwałej utracie połączenia SSE (np. wyłączony backend lub brak sieci).
-   * @type {signal<boolean>}
    */
   public readonly connectionFailed = signal<boolean>(false);
 

@@ -26,7 +26,6 @@ export class LightsEnergyService {
 
   /**
    * Sygnał przechowujący bieżące dane statystyk zużycia energii pobrane z API.
-   * @type {signal<LightEnergyData | null>}
    */
   public readonly energyData = signal<LightEnergyData | null>(null);
 
@@ -38,7 +37,6 @@ export class LightsEnergyService {
 
   /**
    * Klucz błędu translacji i18n otrzymany z API/interceptora.
-   * @type {signal<string | null>}
    */
   public readonly errorMessage = signal<string | null>(null);
 
