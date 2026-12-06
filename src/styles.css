@@ -2,6 +2,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
+/* Definicja wariantu niestandardowego dla motywu ciemnego */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Konfiguracja motywu Tailwind CSS */
 @theme {
   --font-app:
@@ -10,6 +13,7 @@
 
   --color-background-primary: var(--background-primary);
   --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
   --color-accent: var(--accent-color);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
@@ -24,6 +28,7 @@
 :root {
   --background-primary: #efeeee;
   --background-secondary: #ffffff;
+  --background-tertiary: #e2e1e1;
   --theme-accent-cyan: #00c7ce;
   --theme-accent-green: #22c55e;
   --theme-accent-orange: #f97316;
@@ -43,6 +48,7 @@
 .dark {
   --background-primary: #262525;
   --background-secondary: #1a1818;
+  --background-tertiary: #333232;
   --accent-color: var(--theme-accent-cyan);
   --text-primary: #ffffff;
   --text-secondary: #00c7ce;

@@ -13,7 +13,7 @@
       <h2 class="text-body-18-bold text-text-primary">{{ 'navbar.settings' | translate }}</h2>
       <button
         (click)="closeSettings.emit()"
-        class="text-text-primary hover:text-accent transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-background-tertiary"
+        class="text-text-primary hover:text-accent transition-colors w-8 h-8 flex items-center justify-center rounded-full"
       >
         <svg-icon src="assets/icons/close.svg" [applyClass]="true" class="w-6 h-6 cursor-pointer" />
       </button>
@@ -28,7 +28,7 @@
         <div class="flex flex-col">
           <button
             (click)="toggleSection('username')"
-            class="flex items-center justify-between -mx-2 px-2 py-2 hover:bg-background-tertiary rounded-lg transition-colors group cursor-pointer"
+            class="flex items-center justify-between -mx-2 px-2 py-2 rounded-lg transition-colors group cursor-pointer"
           >
             <span
               class="text-body-14-medium text-text-primary group-hover:text-accent transition-colors"
@@ -48,7 +48,7 @@
               [formRoot]="usernameForm"
               (submit)="onSubmitUsername($event)"
               novalidate
-              class="flex flex-col gap-2 p-3 -mx-2 bg-background-tertiary rounded-lg mt-1 mb-2"
+              class="flex flex-col gap-2 p-3 -mx-2 rounded-lg mt-1 mb-2"
             >
               <div class="relative">
                 <!-- Pole nazwy użytkownika — czerwona ramka przy błędzie walidacji -->
@@ -91,7 +91,7 @@
         <div class="flex flex-col">
           <button
             (click)="toggleSection('email')"
-            class="flex items-center justify-between -mx-2 px-2 py-2 hover:bg-background-tertiary rounded-lg transition-colors group cursor-pointer"
+            class="flex items-center justify-between -mx-2 px-2 py-2 rounded-lg transition-colors group cursor-pointer"
           >
             <span
               class="text-body-14-medium text-text-primary group-hover:text-accent transition-colors"
@@ -111,7 +111,7 @@
               [formRoot]="emailForm"
               (submit)="onSubmitEmail($event)"
               novalidate
-              class="flex flex-col gap-2 p-3 -mx-2 bg-background-tertiary rounded-lg mt-1 mb-2"
+              class="flex flex-col gap-2 p-3 -mx-2 rounded-lg mt-1 mb-2"
             >
               <div class="relative">
                 <!-- Pole e-mail — walidacja formatu RFC, czerwona ramka przy błędzie -->
@@ -154,7 +154,7 @@
         <div class="flex flex-col">
           <button
             (click)="toggleSection('password')"
-            class="flex items-center justify-between -mx-2 px-2 py-2 hover:bg-background-tertiary rounded-lg transition-colors group cursor-pointer"
+            class="flex items-center justify-between -mx-2 px-2 py-2 rounded-lg transition-colors group cursor-pointer"
           >
             <span
               class="text-body-14-medium text-text-primary group-hover:text-accent transition-colors"
@@ -174,7 +174,7 @@
               [formRoot]="passwordForm"
               (submit)="onSubmitPassword($event)"
               novalidate
-              class="flex flex-col gap-2 p-3 -mx-2 bg-background-tertiary rounded-lg mt-1 mb-2"
+              class="flex flex-col gap-2 p-3 -mx-2 rounded-lg mt-1 mb-2"
             >
               <!-- Pole aktualnego hasła — wymagane do weryfikacji tożsamości -->
               <div class="relative">

@@ -24,7 +24,7 @@
       </div>
 
       <!-- Kontener na elementy formularza dodawania sceny-->
-      <div class="flex-1 min-h-0 flex flex-col gap-3 pr-1 overflow-y-auto rounded-scrollbar">
+      <div class="flex-1 min-h-0 flex flex-col gap-3 overflow-y-auto rounded-scrollbar">
         <!-- Pole tekstowe do wprowadzania nazwy sceny -->
         <div class="flex flex-col gap-1.5">
           <label class="text-text-primary text-body-16-medium">
@@ -141,7 +141,7 @@
       </div>
     } @else {
       <!-- Siatka kafelków scen-->
-      <div class="flex-1 min-h-0 overflow-y-auto pr-1 rounded-scrollbar">
+      <div class="flex-1 min-h-0 overflow-y-auto  rounded-scrollbar">
         <div class="grid grid-cols-2 gap-2.5">
           @for (scene of scenes(); track scene.id) {
             <div

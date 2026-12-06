@@ -201,7 +201,7 @@
       </div>
     } @else {
       <div
-        class="flex-1 min-h-0 flex flex-col gap-2 overflow-y-auto pr-2 max-md:pr-1 rounded-scrollbar"
+        class="flex-1 min-h-0 flex flex-col gap-2 overflow-y-auto max-md:pr-1 rounded-scrollbar"
       >
         @for (rule of schedule(); track rule.id) {
           <div
@@ -280,7 +280,7 @@
               <button
                 type="button"
                 (click)="deleteRule(rule.id)"
-                class="w-8 h-8 flex items-center justify-center rounded-lg text-text-primary hover:text-text-error hover:bg-background-tertiary transition-colors cursor-pointer"
+                class="w-8 h-8 flex items-center justify-center rounded-lg text-text-primary hover:text-text-error transition-colors cursor-pointer"
               >
                 <svg-icon
                   src="assets/icons/delete.svg"
