@@ -15,7 +15,9 @@ describe('LightsScenesService', () => {
   let httpMock: HttpTestingController;
   let reconnectSubject: Subject<void>;
   let disconnectSubject: Subject<void>;
+  let scenesUpdatedSubject: Subject<LightSceneItem[]>;
   let sseServiceMock: {
+    onEvent: ReturnType<typeof vi.fn>;
     onReconnect: ReturnType<typeof vi.fn>;
     onDisconnect: ReturnType<typeof vi.fn>;
   };
@@ -50,7 +52,9 @@ describe('LightsScenesService', () => {
   beforeEach(() => {
     reconnectSubject = new Subject<void>();
     disconnectSubject = new Subject<void>();
+    scenesUpdatedSubject = new Subject<LightSceneItem[]>();
     sseServiceMock = {
+      onEvent: vi.fn().mockReturnValue(scenesUpdatedSubject.asObservable()),
       onReconnect: vi.fn().mockReturnValue(reconnectSubject.asObservable()),
       onDisconnect: vi.fn().mockReturnValue(disconnectSubject.asObservable()),
     };
@@ -253,6 +257,30 @@ describe('LightsScenesService', () => {
       disconnectSubject.next();
       expect(service.errorMessage()).toBe('apiErrors.network');
       onLineSpy.mockRestore();
+    });
+
+    it('should update scenes signal when lights:scenes_updated SSE event arrives', () => {
+      expect(sseServiceMock.onEvent).toHaveBeenCalledWith('lights', 'scenes_updated');
+
+      scenesUpdatedSubject.next([
+        {
+          _id: 'scene_sse',
+          name: 'Nowa z SSE',
+          icon: 'assets/icons/film.svg',
+          rooms: ['living_room'],
+          active: true,
+        },
+      ]);
+
+      expect(service.scenes()).toHaveLength(1);
+      expect(service.scenes()[0]).toEqual({
+        id: 'scene_sse',
+        name: 'Nowa z SSE',
+        icon: 'assets/icons/film.svg',
+        rooms: ['living_room'],
+        active: true,
+      });
+      expect(service.errorMessage()).toBeNull();
     });
 
     it('should reload scenes when SSE reconnects', () => {

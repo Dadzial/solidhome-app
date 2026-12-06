@@ -63,11 +63,28 @@ export class LightsScheduleService {
   }
 
   /**
-   * Subskrybuje zdarzenia utraty oraz przywrócenia połączenia SSE.
+   * Subskrybuje zdarzenia SSE `lights:schedule_updated` oraz utratę/przywrócenie połączenia SSE.
    *
    * @returns {void}
    */
   public listenToSseUpdates(): void {
+    this.sseService
+      .onEvent<LightScheduleRuleItem[]>('lights', 'schedule_updated')
+      .subscribe((items) => {
+        const mapped: LightScheduleRule[] = items.map((item) => ({
+          id: item._id,
+          name: item.name,
+          days: item.days,
+          startTime: item.startTime,
+          endTime: item.endTime,
+          rooms: item.rooms,
+          active: item.active,
+          createdAt: item.createdAt,
+        }));
+        this.schedule.set(mapped);
+        this.errorMessage.set(null);
+      });
+
     this.sseService.onDisconnect().subscribe(() => {
       if (!this.errorMessage()) {
         const errorKey =

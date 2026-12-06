@@ -66,11 +66,23 @@ export class LightsScenesService {
   }
 
   /**
-   * Subskrybuje zdarzenia utraty oraz przywrócenia połączenia SSE.
+   * Subskrybuje zdarzenia SSE `lights:scenes_updated` oraz utratę/przywrócenie połączenia SSE.
    *
    * @returns {void}
    */
   public listenToSseUpdates(): void {
+    this.sseService.onEvent<LightSceneItem[]>('lights', 'scenes_updated').subscribe((items) => {
+      const mapped: LightScene[] = items.map((item) => ({
+        id: item._id,
+        name: item.name,
+        icon: item.icon,
+        rooms: item.rooms,
+        active: item.active,
+      }));
+      this.scenes.set(mapped);
+      this.errorMessage.set(null);
+    });
+
     this.sseService.onDisconnect().subscribe(() => {
       if (!this.errorMessage()) {
         const errorKey =

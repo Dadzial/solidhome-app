@@ -27,7 +27,9 @@ describe('LightsScheduleService', () => {
   let isBoardOnlineMock: ReturnType<typeof signal<boolean>>;
   let reconnectSubject: Subject<void>;
   let disconnectSubject: Subject<void>;
+  let scheduleUpdatedSubject: Subject<LightScheduleRuleItem[]>;
   let sseServiceMock: {
+    onEvent: ReturnType<typeof vi.fn>;
     onReconnect: ReturnType<typeof vi.fn>;
     onDisconnect: ReturnType<typeof vi.fn>;
   };
@@ -42,7 +44,9 @@ describe('LightsScheduleService', () => {
     isBoardOnlineMock = signal<boolean>(true);
     reconnectSubject = new Subject<void>();
     disconnectSubject = new Subject<void>();
+    scheduleUpdatedSubject = new Subject<LightScheduleRuleItem[]>();
     sseServiceMock = {
+      onEvent: vi.fn().mockReturnValue(scheduleUpdatedSubject.asObservable()),
       onReconnect: vi.fn().mockReturnValue(reconnectSubject.asObservable()),
       onDisconnect: vi.fn().mockReturnValue(disconnectSubject.asObservable()),
     };
@@ -373,6 +377,24 @@ describe('LightsScheduleService', () => {
       disconnectSubject.next();
       expect(service.errorMessage()).toBe('apiErrors.network');
       onLineSpy.mockRestore();
+    });
+
+    it('should update schedule signal when lights:schedule_updated SSE event arrives', () => {
+      expect(sseServiceMock.onEvent).toHaveBeenCalledWith('lights', 'schedule_updated');
+
+      scheduleUpdatedSubject.next([
+        {
+          ...mockRuleItem,
+          _id: 'r_sse',
+          name: 'SSE Rule',
+          active: false,
+        },
+      ]);
+
+      expect(service.schedule()).toHaveLength(1);
+      expect(service.schedule()[0].id).toBe('r_sse');
+      expect(service.schedule()[0].active).toBe(false);
+      expect(service.errorMessage()).toBeNull();
     });
 
     it('should reload rules when SSE reconnects', () => {
