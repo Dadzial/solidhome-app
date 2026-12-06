@@ -13,7 +13,7 @@ import { HardwareStatusService } from '@core/services/hardware-status/hardware-s
 import { SseService } from '@core/services/sse/sse.service';
 
 /**
- * Serwis zarządzający scenami oświetlenia w systemie SolidHome.
+ * Serwis odpowiedzialny za zarządzanie scenami oświetlenia w systemie SolidHome.
  *
  *
  * ### Zasady działania:

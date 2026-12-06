@@ -3,7 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 
 /**
- * Komponent nakładki błędu dla widgetów dashboardu oraz widoków poziomu strony..
+ * Komponent nakładki błędu dla widgetów dashboardu oraz widoków poziomu strony.
  *
  * ### Zasady działania:
  * - Wyświetla ikonę błędu, tytuł błędu (opcjonalny) oraz przycisk "Spróbuj ponownie".

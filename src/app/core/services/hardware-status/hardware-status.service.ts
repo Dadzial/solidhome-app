@@ -5,7 +5,7 @@ import { LoginService } from '@features/auth/services/login/login.service';
 import { BoardStatusEvent } from '@core/models/core.models';
 
 /**
- * Serwis monitorujący stan fizycznej płytki mikrokontrolera (NXP).
+ * Serwis odpowiedzialny za monitorowanie stanu fizycznej płytki mikrokontrolera (NXP).
  *
  * ### Zasady działania:
  * - Przechowuje stan płytki w reaktywnym sygnale `isBoardOnline`.

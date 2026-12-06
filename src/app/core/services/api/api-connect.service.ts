@@ -5,7 +5,7 @@ import { environment } from '@environments/environment';
 import { Observable } from 'rxjs';
 
 /**
- * Centralny serwis narzędziowy odpowiedzialny za komunikację HTTP z backendem API.
+ * Serwis odpowiedzialny za komunikację HTTP z backendem API.
  *
  * ### Zasady działania:
  * - Automatycznie dokleja bazowy prefiks API (`baseUrl`) do przekazywanych ścieżek endpointów.
