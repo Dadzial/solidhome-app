@@ -26,7 +26,7 @@ const STATUS_ERROR_MAP: Record<number, string> = {
  * - **Status 429: ** Limit zapytań do API (`apierrors.rateLimit`).
  * - **Pozostałe błędy (np. 500): ** Ogólny błąd serwera (`apierrors.server`).
  *
- * @constant errorInterceptor
+ * @const errorInterceptor
  * @param {HttpRequest<unknown>} req Wychodzące żądanie HTTP.
  * @param {HttpHandlerFn} next Następny handler w łańcuchu przetwarzania HTTP.
  * @returns {Observable<HttpEvent<unknown>>} Strumień Observable zdarzeń HTTP ze znormalizowaną obsługą błędów.

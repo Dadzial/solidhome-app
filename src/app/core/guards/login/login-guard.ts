@@ -9,7 +9,7 @@ import { inject } from '@angular/core';
  * - Niezalogowany użytkownik próbujący wejść na chronioną trasę jest przekierowywany na `/`.
  * - W pozostałych przypadkach nawigacja jest dozwolona.
  *
- * @constant loginGuard
+ * @const loginGuard
  * @param {ActivatedRouteSnapshot} _route Nieużywany snapshot aktywowanej trasy.
  * @param {RouterStateSnapshot} state Stan routera zawierający docelowy adres URL (`state.url`).
  * @returns {boolean | UrlTree} Jeśli przejście jest dozwolone, zwraca `true`, w przeciwnym razie `UrlTree` przekierowujący na odpowiednią stronę.

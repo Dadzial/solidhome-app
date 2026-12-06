@@ -15,7 +15,7 @@ import { catchError, switchMap, throwError } from 'rxjs';
  * - Po pomyślnym odświeżeniu zapisuje nowe tokeny i automatycznie ponawia pierwotne zapytanie.
  * - W razie niepowodzenia odświeżenia lub braku `refreshToken` czyści sesję i przekierowuje na stronę logowania (`/`).
  *
- * @constant authInterceptor
+ * @const authInterceptor
  * @param {HttpRequest<unknown>} req Wychodzące żądanie HTTP.
  * @param {HttpHandlerFn} next Następny handler w łańcuchu przetwarzania HTTP.
  * @returns {Observable<HttpEvent<unknown>>} Strumień Observable zdarzeń HTTP.
