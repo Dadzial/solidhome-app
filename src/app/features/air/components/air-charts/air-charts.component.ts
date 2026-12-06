@@ -458,7 +458,7 @@ export class AirChartsComponent implements OnInit {
   /**
    * Zwraca aktywną etykietę jednostki dla wybranej metryki powietrza.
    *
-   * @param {AirMetric} metric - Metryka powietrza.
+   * @param {AirMetric} metric Metryka powietrza.
    * @returns {string} Etykieta jednostki (np. '°C', '°F', 'hPa', 'mmHg', '%', 'g/m³').
    */
   private getActiveUnit(metric: AirMetric): string {
@@ -474,9 +474,9 @@ export class AirChartsComponent implements OnInit {
   /**
    * Konwertuje pojedynczą wartość historyczną na aktywną jednostkę użytkownika.
    *
-   * @param {AirMetric} metric - Metryka powietrza.
-   * @param {number | null} val - Surowa wartość bazowa (°C, hPa, %).
-   * @param {number | null | undefined} tempC - Temperatura w °C dla tego samego punktu (wymagana dla g/m³).
+   * @param {AirMetric} metric Metryka powietrza.
+   * @param {number | null} val Surowa wartość bazowa (°C, hPa, %).
+   * @param {number | null | undefined} tempC Temperatura w °C dla tego samego punktu (wymagana dla g/m³).
    * @returns {number | null} Skonwertowana wartość liczbowa lub null.
    */
   private convertChartValue(

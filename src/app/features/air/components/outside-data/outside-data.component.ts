@@ -90,7 +90,7 @@ export class OutsideDataComponent implements OnInit {
   /**
    * Pobiera opis warunków pogodowych i tłumaczy go.
    *
-   * @param {string | undefined} desc - Opis warunków pogodowych.
+   * @param {string | undefined} desc Opis warunków pogodowych.
    * @returns {string} Przetłumaczony opis lub oryginalny opis, jeśli tłumaczenie nie jest dostępne.
    */
   public getWeatherDescription(desc?: string): string {
