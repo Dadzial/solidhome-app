@@ -17,7 +17,7 @@
         <!-- Przycisk zamknięcia formularza -->
         <button
           (click)="toggleAddSchedule()"
-          class="w-8 h-8 flex items-center justify-center rounded-full text-text-primary/50 hover:text-accent hover:bg-background-tertiary transition-colors cursor-pointer"
+          class="w-8 h-8 flex items-center justify-center rounded-full text-text-primary hover:text-accent hover:bg-background-tertiary transition-colors cursor-pointer"
         >
           <svg-icon src="assets/icons/close.svg" [applyClass]="true" class="w-9 h-9"></svg-icon>
         </button>
@@ -71,7 +71,7 @@
             </label>
             <div class="flex items-center gap-1.5 text-body-14-medium">
               <span class="text-accent">{{ format(start()) | timeFormat }}</span>
-              <span class="text-text-primary/40">{{ 'common.to' | translate }}</span>
+              <span class="text-text-primary">{{ 'common.to' | translate }}</span>
               <span class="text-text-primary">{{ format(end()) | timeFormat }}</span>
               <span
                 class="text-accent text-body-12-medium bg-accent/15 px-2 py-0.5 rounded-md ml-1"
@@ -205,9 +205,9 @@
       >
         @for (rule of schedule(); track rule.id) {
           <div
-            class="flex items-center justify-between p-3 max-md:p-2.5 rounded-2xl bg-background-primary hover:brightness-95 dark:hover:brightness-110 transition-all"
+            class="flex items-center justify-between p-3 max-md:p-2.5 rounded-2xl bg-background-primary transition-all"
           >
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex items-center gap-3 min-w-0" [class.opacity-50]="!rule.active">
               <!-- Informacje o regule -->
               <div class="flex flex-col min-w-0">
                 <div class="flex items-center gap-2">
@@ -219,21 +219,19 @@
                   <div
                     class="bg-background-secondary h-4 px-1.5 rounded-md shrink-0 inline-flex items-center justify-center"
                   >
-                    <span class="text-xs font-normal text-text-primary/70 leading-none">
+                    <span class="text-xs font-normal text-text-primary leading-none">
                       {{ rule.startTime | timeFormat }} -
                       {{ rule.endTime | timeFormat }}
                     </span>
                   </div>
                 </div>
-                <div
-                  class="flex items-center gap-2 text-body-12-regular text-text-primary/60 mt-0.5"
-                >
+                <div class="flex items-center gap-2 text-body-12-regular text-text-primary mt-0.5">
                   <div class="flex items-center gap-1">
                     @for (key of weekDayKeys; track $index) {
                       <span
                         class="text-body-12-medium"
                         [class.text-accent]="rule.days.includes($index)"
-                        [class.text-text-primary30]="!rule.days.includes($index)"
+                        [class.text-text-primary]="!rule.days.includes($index)"
                       >
                         {{ key | translate }}
                       </span>
@@ -282,7 +280,7 @@
               <button
                 type="button"
                 (click)="deleteRule(rule.id)"
-                class="w-8 h-8 flex items-center justify-center rounded-lg text-text-primary/40 hover:text-text-error hover:bg-background-tertiary transition-colors cursor-pointer"
+                class="w-8 h-8 flex items-center justify-center rounded-lg text-text-primary hover:text-text-error hover:bg-background-tertiary transition-colors cursor-pointer"
               >
                 <svg-icon
                   src="assets/icons/delete.svg"

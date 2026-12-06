@@ -17,7 +17,7 @@
         <!-- Przycisk zamknięcia formularza -->
         <button
           (click)="toggleAddScene()"
-          class="w-8 h-8 flex items-center justify-center rounded-full text-text-primary/50 hover:text-accent hover:bg-background-tertiary transition-colors cursor-pointer"
+          class="w-8 h-8 flex items-center justify-center rounded-full text-text-primary hover:text-accent hover:bg-background-tertiary transition-colors cursor-pointer"
         >
           <svg-icon src="assets/icons/close.svg" [applyClass]="true" class="w-9 h-9"></svg-icon>
         </button>
@@ -149,7 +149,6 @@
               class="group relative h-26 p-3 rounded-2xl bg-background-primary flex flex-col justify-between transition-all select-none"
               [class.cursor-pointer]="isBoardOnline()"
               [class.cursor-not-allowed]="!isBoardOnline()"
-              [class.opacity-50]="!isBoardOnline()"
               [class.border-accent]="scene.active"
               [class.bg-accent10]="scene.active"
             >
@@ -157,6 +156,7 @@
               <div class="flex items-center justify-between">
                 <div
                   class="w-9 h-9 p-0 -ml-0.5 rounded-2xl flex items-center justify-center shrink-0 transition-colors"
+                  [class.opacity-50]="!isBoardOnline()"
                   [class.bg-accent]="scene.active"
                   [class.text-white]="scene.active"
                   [class.bg-background-secondary]="!scene.active"
@@ -187,11 +187,11 @@
               </div>
 
               <!-- Dolny wiersz: nazwa sceny + wybrane pokoje -->
-              <div class="flex flex-col min-w-0 mt-1">
+              <div class="flex flex-col min-w-0 mt-1" [class.opacity-50]="!isBoardOnline()">
                 <span class="text-body-16-semibold text-text-primary truncate" [title]="scene.name">
                   {{ scene.name }}
                 </span>
-                <span class="text-body-14-medium text-text-primary/60 truncate mt-0.5">
+                <span class="text-body-14-medium text-text-primary truncate mt-0.5">
                   @for (room of scene.rooms; track room; let last = $last) {
                     {{ roomTranslations[room] ?? room | translate }}{{ last ? '' : ', ' }}
                   }
