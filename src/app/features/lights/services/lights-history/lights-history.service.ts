@@ -92,7 +92,6 @@ export class LightsHistoryService {
   /**
    * Mapuje surowe wpisy historii z API na model widoku `LightHistory`.
    *
-   * @private
    * @param {LightHistoryItem[]} items Lista wpisów z API.
    * @returns {LightHistory[]} Przetworzona lista wpisów historii.
    */

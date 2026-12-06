@@ -273,7 +273,6 @@ export class SettingsModalComponent {
    * Aktywuje wyświetlanie błędów walidacji lub błędu serwera na określony czas (3 sekundy),
    * po czym resetuje stan błędów i czyści wszystkie kontrolki formularzy.
    *
-   * @private
    * @param {string | null} [backendError=null] Opcjonalna treść błędu zwrócona z API.
    * @returns {void}
    */

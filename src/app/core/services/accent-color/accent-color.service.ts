@@ -53,7 +53,6 @@ export class AccentColorService {
   /**
    * Odczytuje zapisany kolor z pamięci podręcznej przeglądarki i aplikuje go przy starcie aplikacji.
    *
-   * @private
    * @returns {void}
    */
   private initTheme(): void {

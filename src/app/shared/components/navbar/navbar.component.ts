@@ -124,7 +124,6 @@ export class NavbarComponent {
    * Czyści tokeny autoryzacyjne i przekierowuje użytkownika do widoku autoryzacji (`/`).
    * Zamyka również połączenie SSE, aby uniknąć dalszych powiadomień z serwera.
    *
-   * @private
    * @returns {void}
    */
   private handleSuccessfulLogout(): void {
