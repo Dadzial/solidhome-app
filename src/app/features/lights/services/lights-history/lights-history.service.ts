@@ -40,7 +40,7 @@ export class LightsHistoryService {
   /** Inject ApiConnectService do wykonywania żądań do backendu. */
   private api = inject(ApiConnectService);
 
-  /** Inject SseService do odbierania aktualizacji historii świateł w czasie rzeczywistym. */
+  /** Inject SseService do subskrybowania zdarzeń SSE z backendu. */
   private sseService = inject(SseService);
 
   /**
