@@ -1,6 +1,7 @@
 <div
   class="@container w-full h-87.5 lg:h-full p-4 max-md:p-4 flex flex-col bg-background-secondary rounded-3xl shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] relative overflow-hidden transition-all"
 >
+  <!-- Nagłówek historii wejść i przycisk resetu -->
   <div class="flex flex-row items-center justify-between mb-4 max-md:mb-3">
     <div class="flex items-center gap-2">
       <svg-icon
@@ -13,6 +14,79 @@
       >
         {{ 'entrances.history.title' | translate }}
       </h2>
+    </div>
+
+    <button
+      type="button"
+      class="flex items-center gap-2 max-md:gap-1 text-text-primary/70 hover:text-accent transition-colors group cursor-pointer p-1"
+    >
+      <span class="text-body-16-medium @max-md:hidden">
+        {{ 'lights.widget.resetHistory' | translate }}
+      </span>
+      <svg-icon
+        src="assets/icons/restart.svg"
+        [applyClass]="true"
+        class="w-6 h-6 pb-0.5 group-hover:-rotate-180 transition-transform duration-500"
+      ></svg-icon>
+    </button>
+  </div>
+
+  <!-- Mockup listy historii zdarzeń wejść -->
+  <div class="flex-1 min-h-0 flex flex-col gap-3 overflow-y-auto max-md:pr-1 rounded-scrollbar">
+    <!-- Wpis otwarcia -->
+    <div
+      class="flex items-center justify-between h-16 px-3 max-md:px-4 rounded-xl bg-background-primary transition-all"
+    >
+      <div class="flex items-center gap-4 max-md:gap-3">
+        <div
+          class="w-10 h-10 rounded-full bg-accent/20 text-accent flex shrink-0 items-center justify-center"
+        >
+          <svg-icon src="assets/icons/gate.svg" [applyClass]="true" class="w-5 h-5"></svg-icon>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-body-16-semibold max-md:text-body-14-medium text-text-primary">
+            Brama garażowa
+          </span>
+          <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
+            Otwarta przez <span class="text-accent font-bold">Damian</span>
+          </span>
+        </div>
+      </div>
+      <span
+        class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
+      >
+        Otwarto o
+        <br class="hidden max-md:block" />
+        <span class="text-body-12-regular">18:42</span>
+      </span>
+    </div>
+
+    <!-- Wpis zamknięcia -->
+    <div
+      class="flex items-center justify-between h-16 px-3 max-md:px-4 rounded-xl bg-background-primary transition-all"
+    >
+      <div class="flex items-center gap-4 max-md:gap-3">
+        <div
+          class="w-10 h-10 rounded-full bg-text-primary/10 text-text-primary/50 flex shrink-0 items-center justify-center"
+        >
+          <svg-icon src="assets/icons/gate.svg" [applyClass]="true" class="w-5 h-5"></svg-icon>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-body-16-semibold max-md:text-body-14-medium text-text-primary">
+            Brama garażowa
+          </span>
+          <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
+            Zamknięta przez <span class="font-bold">System</span>
+          </span>
+        </div>
+      </div>
+      <span
+        class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
+      >
+        Zamknięto o
+        <br class="hidden max-md:block" />
+        <span class="text-body-12-regular">18:30</span>
+      </span>
     </div>
   </div>
 </div>
