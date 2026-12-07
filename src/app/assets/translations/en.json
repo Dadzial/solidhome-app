@@ -222,7 +222,10 @@
   "entrances": {
     "pageTitle": "Gates and Doors",
     "widget": {
-      "title": "Gates and Doors"
+      "title": "Gates and Doors",
+      "open": "Open",
+      "closed": "Closed",
+      "empty": "No entrances available"
     },
     "schedule": {
       "title": "Schedule"

@@ -222,7 +222,10 @@
   "entrances": {
     "pageTitle": "Bramy i drzwi",
     "widget": {
-      "title": "Bramy i drzwi"
+      "title": "Bramy i drzwi",
+      "open": "Otwarta",
+      "closed": "Zamknięta",
+      "empty": "Brak dostępnych wejść"
     },
     "schedule": {
       "title": "Harmonogram"
