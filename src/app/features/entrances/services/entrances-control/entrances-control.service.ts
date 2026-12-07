@@ -9,6 +9,7 @@ import {
 } from '@features/entrances/models/enterances.models';
 import { SseService } from '@core/services/sse/sse.service';
 import { HardwareStatusService } from '@core/services/hardware-status/hardware-status.service';
+import { EntrancesHistoryService } from '../entrances-history/entrances-history.service';
 
 /**
  * Serwis odpowiedzialny za pobieranie i aktualizację stanu wejść (bram i drzwi) w aplikacji.
@@ -34,6 +35,9 @@ export class EntrancesControlService {
 
   /** Inject HardwareStatusService do monitorowania stanu fizycznej płytki sterownika. */
   public hardwareStatusService = inject(HardwareStatusService);
+
+  /** Inject EntrancesHistoryService do automatycznego odświeżania historii po akcjach użytkownika. */
+  private entrancesHistoryService = inject(EntrancesHistoryService);
 
   /**
    * Sygnał przechowujący listę wejść z aktualnym stanem.
@@ -94,6 +98,7 @@ export class EntrancesControlService {
     this.updateStatus(id, newState).subscribe({
       next: () => {
         this.errorMessage.set(null);
+        this.entrancesHistoryService.loadHistory();
       },
       error: (err: ApiError) => {
         console.error('Failed to update entrance status', err);
@@ -144,10 +149,12 @@ export class EntrancesControlService {
             entrance.id === event.name ? { ...entrance, open: Boolean(event.state) } : entrance,
           ),
         );
+        this.entrancesHistoryService.loadHistory();
       });
 
     this.sseService.onReconnect().subscribe(() => {
       this.loadEntrances();
+      this.entrancesHistoryService.loadHistory();
     });
 
     this.sseService.onDisconnect().subscribe(() => {
