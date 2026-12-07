@@ -6,7 +6,7 @@ import {
   Entrance,
   EntranceItem,
   EntranceUpdatedEvent,
-} from '@features/entrances/models/enterances.models';
+} from '@features/entrances/models/entrances.models';
 import { SseService } from '@core/services/sse/sse.service';
 import { HardwareStatusService } from '@core/services/hardware-status/hardware-status.service';
 import { EntrancesHistoryService } from '../entrances-history/entrances-history.service';

@@ -6,7 +6,7 @@ import {
   EntranceHistory,
   EntranceHistoryItem,
   ResetEntranceHistoryResponse,
-} from '@features/entrances/models/enterances.models';
+} from '@features/entrances/models/entrances.models';
 
 /**
  * Serwis odpowiedzialny za pobieranie, przetwarzanie i resetowanie historii zmian stanu wejść.
