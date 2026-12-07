@@ -221,6 +221,9 @@
   },
   "entrances": {
     "pageTitle": "Bramy i drzwi",
+    "names": {
+      "garageGate": "Brama garażowa"
+    },
     "widget": {
       "title": "Bramy i drzwi",
       "open": "Otwarta",

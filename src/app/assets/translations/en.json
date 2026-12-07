@@ -221,6 +221,9 @@
   },
   "entrances": {
     "pageTitle": "Gates and Doors",
+    "names": {
+      "garageGate": "Garage gate"
+    },
     "widget": {
       "title": "Gates and Doors",
       "open": "Open",

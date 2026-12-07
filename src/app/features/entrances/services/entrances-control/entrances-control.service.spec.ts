@@ -122,7 +122,7 @@ describe('EntrancesControlService', () => {
         },
         {
           id: 'garage_gate',
-          name: 'garage_gate',
+          name: 'entrances.names.garageGate',
           open: true,
         },
       ]);

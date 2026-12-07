@@ -102,7 +102,7 @@ describe('EntrancesHistoryService', () => {
 
       expect(history[1]).toMatchObject({
         id: 'hist-2',
-        name: 'garage_gate',
+        name: 'entrances.names.garageGate',
         action: 'CLOSE',
         user: 'System',
       });

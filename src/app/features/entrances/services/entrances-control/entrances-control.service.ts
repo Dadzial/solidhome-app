@@ -12,6 +12,15 @@ import { HardwareStatusService } from '@core/services/hardware-status/hardware-s
 import { EntrancesHistoryService } from '../entrances-history/entrances-history.service';
 
 /**
+ * Słownik mapujący identyfikatory wejść (klucze API) na klucze i18n tłumaczeń nazw wejść.
+ * Używany podczas mapowania danych wejść oraz historii z API na modele widoku.
+ * @type {Record<string, string>}
+ */
+export const ENTRANCES_NAMES_TRANSLATIONS: Record<string, string> = {
+  garage_gate: 'entrances.names.garageGate'
+};
+
+/**
  * Serwis odpowiedzialny za pobieranie i aktualizację stanu wejść (bram i drzwi) w aplikacji.
  *
  * Zarządza reaktywnym stanem wejść (`entrances`) oraz komunikatem błędu (`errorMessage`).
@@ -66,7 +75,7 @@ export class EntrancesControlService {
       next: (items) => {
         const mapped: Entrance[] = items.map((item) => ({
           id: item.name,
-          name: item.name,
+          name: ENTRANCES_NAMES_TRANSLATIONS[item.name] || item.name,
           open: item.state === 1,
         }));
         this.entrances.set(mapped);

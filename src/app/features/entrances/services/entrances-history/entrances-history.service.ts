@@ -7,6 +7,7 @@ import {
   EntranceHistoryItem,
   ResetEntranceHistoryResponse,
 } from '@features/entrances/models/entrances.models';
+import { ENTRANCES_NAMES_TRANSLATIONS } from '../entrances-control/entrances-control.service';
 
 /**
  * Serwis odpowiedzialny za pobieranie, przetwarzanie i resetowanie historii zmian stanu wejść.
@@ -86,7 +87,7 @@ export class EntrancesHistoryService {
   private mapHistoryItems(items: EntranceHistoryItem[]): EntranceHistory[] {
     return items.map((item) => ({
       id: item._id,
-      name: item.name,
+      name: ENTRANCES_NAMES_TRANSLATIONS[item.name] || item.name,
       action: item.state === 1 ? 'OPEN' : 'CLOSE',
       time: new Date(item.createdAt).toLocaleTimeString([], {
         hour: '2-digit',
