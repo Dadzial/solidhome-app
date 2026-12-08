@@ -111,4 +111,27 @@ describe('EntrancesHistoryComponent', () => {
 
     expect(serviceClearSpy).toHaveBeenCalled();
   });
+
+  describe('error overlay and retry', () => {
+    it('should render error overlay when errorMessage is set and trigger loadHistory on retry', () => {
+      entrancesHistoryService.errorMessage.set('apiErrors.network');
+      fixture.detectChanges();
+
+      const overlay = fixture.nativeElement.querySelector('app-error-overlay');
+      expect(overlay).toBeTruthy();
+
+      const retryBtn = overlay.querySelector('button') as HTMLButtonElement;
+      retryBtn.click();
+      expect(entrancesHistoryService.loadHistory).toHaveBeenCalledWith(30);
+    });
+
+    it('should hide error overlay when hideError is true', () => {
+      entrancesHistoryService.errorMessage.set('apiErrors.network');
+      fixture.componentRef.setInput('hideError', true);
+      fixture.detectChanges();
+
+      const overlay = fixture.nativeElement.querySelector('app-error-overlay');
+      expect(overlay).toBeNull();
+    });
+  });
 });

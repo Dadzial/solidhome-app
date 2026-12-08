@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ApiConnectService } from '@core/services/api/api-connect.service';
 import { SseService } from '@core/services/sse/sse.service';
 import { EntranceHistoryItem } from '@features/entrances/models/entrances.models';
-import { of, Subject } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { EntrancesHistoryService } from './entrances-history.service';
 
@@ -14,8 +14,12 @@ describe('EntrancesHistoryService', () => {
   };
   let sseServiceMock: {
     onEvent: ReturnType<typeof vi.fn>;
+    onReconnect: ReturnType<typeof vi.fn>;
+    onDisconnect: ReturnType<typeof vi.fn>;
   };
   let sseHistorySubject: Subject<EntranceHistoryItem[]>;
+  let sseReconnectSubject: Subject<void>;
+  let sseDisconnectSubject: Subject<void>;
 
   const mockApiItems: EntranceHistoryItem[] = [
     {
@@ -35,6 +39,8 @@ describe('EntrancesHistoryService', () => {
 
   beforeEach(() => {
     sseHistorySubject = new Subject<EntranceHistoryItem[]>();
+    sseReconnectSubject = new Subject<void>();
+    sseDisconnectSubject = new Subject<void>();
 
     apiServiceMock = {
       get: vi.fn().mockReturnValue(of(mockApiItems)),
@@ -43,6 +49,8 @@ describe('EntrancesHistoryService', () => {
 
     sseServiceMock = {
       onEvent: vi.fn().mockReturnValue(sseHistorySubject.asObservable()),
+      onReconnect: vi.fn().mockReturnValue(sseReconnectSubject.asObservable()),
+      onDisconnect: vi.fn().mockReturnValue(sseDisconnectSubject.asObservable()),
     };
 
     TestBed.configureTestingModule({
@@ -115,6 +123,14 @@ describe('EntrancesHistoryService', () => {
         params: { limit: '5' },
       });
     });
+
+    it('should set errorMessage when loadHistory fails', () => {
+      apiServiceMock.get.mockReturnValue(throwError(() => ({ error: 'apiErrors.server' })));
+
+      service.loadHistory();
+
+      expect(service.errorMessage()).toBe('apiErrors.server');
+    });
   });
 
   describe('clearHistory', () => {
@@ -130,8 +146,10 @@ describe('EntrancesHistoryService', () => {
   });
 
   describe('listenToSseUpdates', () => {
-    it('should subscribe to entrances history_updated SSE event and update history signal', () => {
+    it('should subscribe to entrances history_updated, reconnect, and disconnect SSE events', () => {
       expect(sseServiceMock.onEvent).toHaveBeenCalledWith('entrances', 'history_updated');
+      expect(sseServiceMock.onReconnect).toHaveBeenCalled();
+      expect(sseServiceMock.onDisconnect).toHaveBeenCalled();
 
       sseHistorySubject.next([mockApiItems[0]]);
 
@@ -142,6 +160,15 @@ describe('EntrancesHistoryService', () => {
         name: 'gate',
         action: 'OPEN',
         user: 'Damian',
+      });
+
+      sseDisconnectSubject.next();
+      expect(service.errorMessage()).toBeTruthy();
+
+      apiServiceMock.get.mockClear();
+      sseReconnectSubject.next();
+      expect(apiServiceMock.get).toHaveBeenCalledWith('entrances/history', {
+        params: { limit: '20' },
       });
     });
   });

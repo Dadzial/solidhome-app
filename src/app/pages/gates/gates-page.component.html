@@ -1,4 +1,8 @@
-<div class="w-full min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-background-primary">
+<div
+  class="w-full min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-background-primary"
+  [class.h-screen]="allFailed()"
+  [class.overflow-hidden]="allFailed()"
+>
   <!-- Navbar -->
   <app-navbar class="shrink-0"></app-navbar>
   <!-- Zawartość strony -->
@@ -8,16 +12,37 @@
         {{ 'entrances.pageTitle' | translate }}
       </h2>
     </div>
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1 min-h-0">
-      <!-- Sterowanie wejściami -->
-      <app-entrances-widget
-        class="col-span-1 block h-full min-h-0"
-        titleKey="common.steering"
-      ></app-entrances-widget>
-      <!-- Harmonogram otwierania -->
-      <app-entrances-schedule class="col-span-1 block h-full min-h-0"></app-entrances-schedule>
-      <!-- Historia otwarć i zamknięć -->
-      <app-entrances-history class="col-span-1 block h-full min-h-0"></app-entrances-history>
+
+    <!-- Kontener zawartości (siatka kafelków + globalna nakładka z rozmyciem w razie błędu) -->
+    <div class="relative flex-1 min-h-0" [class.overflow-hidden]="allFailed()">
+      <!-- Globalna nakładka błędu: rozmywa wszystkie widgety w tle i wyświetla komunikat z przyciskiem -->
+      @if (allFailed()) {
+        <app-error-overlay
+          data-testid="page-error-overlay"
+          mode="page"
+          [title]="globalErrorMessage()"
+          (retry)="retryAll()"
+        ></app-error-overlay>
+      }
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full min-h-0">
+        <!-- Sterowanie wejściami -->
+        <app-entrances-widget
+          class="col-span-1 block h-full min-h-0"
+          titleKey="common.steering"
+          [hideError]="allFailed()"
+        ></app-entrances-widget>
+        <!-- Harmonogram otwierania -->
+        <app-entrances-schedule
+          class="col-span-1 block h-full min-h-0"
+          [hideError]="allFailed()"
+        ></app-entrances-schedule>
+        <!-- Historia otwarć i zamknięć -->
+        <app-entrances-history
+          class="col-span-1 block h-full min-h-0"
+          [hideError]="allFailed()"
+        ></app-entrances-history>
+      </div>
     </div>
   </div>
   <!-- Stopka -->

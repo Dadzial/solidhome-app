@@ -1,5 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { ApiConnectService } from '@core/services/api/api-connect.service';
+import { ApiError } from '@core/models/core.models';
 import { SseService } from '@core/services/sse/sse.service';
 import { Observable } from 'rxjs';
 import {
@@ -37,6 +38,11 @@ export class EntrancesHistoryService {
   public readonly history = signal<EntranceHistory[]>([]);
 
   /**
+   * Klucz błędu translacji i18n otrzymany z API/interceptora (lub null w przypadku braku błędu).
+   */
+  public readonly errorMessage = signal<string | null>(null);
+
+  /**
    * @constructor
    */
   constructor() {
@@ -54,7 +60,22 @@ export class EntrancesHistoryService {
       .onEvent<EntranceHistoryItem[]>('entrances', 'history_updated')
       .subscribe((items) => {
         this.history.set(this.mapHistoryItems(items));
+        this.errorMessage.set(null);
       });
+
+    this.sseService.onReconnect().subscribe(() => {
+      this.loadHistory();
+    });
+
+    this.sseService.onDisconnect().subscribe(() => {
+      if (!this.errorMessage()) {
+        const errorKey =
+          typeof navigator !== 'undefined' && !navigator.onLine
+            ? 'apiErrors.network'
+            : 'apiErrors.server';
+        this.errorMessage.set(errorKey);
+      }
+    });
   }
 
   /**
@@ -71,9 +92,11 @@ export class EntrancesHistoryService {
     this.getHistory(limit).subscribe({
       next: (items) => {
         this.history.set(this.mapHistoryItems(items));
+        this.errorMessage.set(null);
       },
-      error: (err) => {
+      error: (err: ApiError) => {
         console.error('Failed to load entrances history', err);
+        this.errorMessage.set(err?.error ?? 'apiErrors.server');
       },
     });
   }
@@ -106,9 +129,11 @@ export class EntrancesHistoryService {
     this.resetHistory().subscribe({
       next: () => {
         this.history.set([]);
+        this.errorMessage.set(null);
       },
-      error: (err) => {
+      error: (err: ApiError) => {
         console.error('Failed to reset entrances history', err);
+        this.errorMessage.set(err?.error ?? 'apiErrors.server');
       },
     });
   }
