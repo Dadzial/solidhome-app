@@ -104,7 +104,7 @@
       <button
         (click)="clearHistory()"
         [disabled]="history().length === 0"
-        class="flex items-center gap-2 max-md:gap-1 text-text-primary/70 hover:text-accent transition-colors group cursor-pointer disabled:opacity-40 disabled:pointer-events-none p-1"
+        class="flex items-center gap-2 max-md:gap-1 text-text-primary opacity-70 hover:opacity-100 hover:text-accent transition-all group cursor-pointer disabled:opacity-70 disabled:pointer-events-none p-1"
       >
         <span class="text-body-16-medium @max-md:hidden">{{
           'lights.widget.resetHistory' | translate
@@ -174,12 +174,12 @@
       } @empty {
         <!-- Stan pusty — wyświetlany gdy historia jest pusta -->
         <div
-          class="flex flex-col items-center justify-center h-full min-h-35 text-center text-text-primary/40 py-4"
+          class="flex flex-col items-center justify-center h-full min-h-35 text-center text-text-primary opacity-70 py-4"
         >
           <svg-icon
             src="assets/icons/light_history_empty.svg"
             [applyClass]="true"
-            class="w-12 h-12 text-text-primary opacity-25 mb-2"
+            class="w-12 h-12 text-text-primary mb-2"
           ></svg-icon>
           <span class="text-body-14-medium">{{ 'lights.widget.noHistory' | translate }}</span>
         </div>
