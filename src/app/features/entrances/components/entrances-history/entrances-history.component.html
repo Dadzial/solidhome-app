@@ -16,9 +16,12 @@
       </h2>
     </div>
 
+    <!-- Przycisk czyszczenia historii — wyłączony gdy lista jest pusta -->
     <button
       type="button"
-      class="flex items-center gap-2 max-md:gap-1 text-text-primary/70 hover:text-accent transition-colors group cursor-pointer p-1"
+      (click)="clearHistory()"
+      [disabled]="history().length === 0"
+      class="flex items-center gap-2 max-md:gap-1 text-text-primary/70 hover:text-accent transition-colors group cursor-pointer disabled:opacity-40 disabled:pointer-events-none p-1"
     >
       <span class="text-body-16-medium @max-md:hidden">
         {{ 'lights.widget.resetHistory' | translate }}
@@ -31,62 +34,62 @@
     </button>
   </div>
 
-  <!-- Mockup listy historii zdarzeń wejść -->
+  <!-- Lista historii zdarzeń wejść -->
   <div class="flex-1 min-h-0 flex flex-col gap-3 overflow-y-auto max-md:pr-1 rounded-scrollbar">
-    <!-- Wpis otwarcia -->
-    <div
-      class="flex items-center justify-between h-16 px-3 max-md:px-4 rounded-xl bg-background-primary transition-all"
-    >
-      <div class="flex items-center gap-4 max-md:gap-3">
-        <div
-          class="w-10 h-10 rounded-full bg-accent/20 text-accent flex shrink-0 items-center justify-center"
-        >
-          <svg-icon src="assets/icons/gate.svg" [applyClass]="true" class="w-5 h-5"></svg-icon>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-body-16-semibold max-md:text-body-14-medium text-text-primary">
-            Brama garażowa
-          </span>
-          <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
-            Otwarta przez <span class="text-accent font-bold">Damian</span>
-          </span>
-        </div>
-      </div>
-      <span
-        class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
+    @for (item of history(); track item.id) {
+      <div
+        class="flex items-center justify-between h-16 px-3 max-md:px-4 rounded-xl bg-background-primary transition-all shrink-0"
       >
-        Otwarto o
-        <br class="hidden max-md:block" />
-        <span class="text-body-12-regular">18:42</span>
-      </span>
-    </div>
-
-    <!-- Wpis zamknięcia -->
-    <div
-      class="flex items-center justify-between h-16 px-3 max-md:px-4 rounded-xl bg-background-primary transition-all"
-    >
-      <div class="flex items-center gap-4 max-md:gap-3">
-        <div
-          class="w-10 h-10 rounded-full bg-text-primary/10 text-text-primary/50 flex shrink-0 items-center justify-center"
+        <div class="flex items-center gap-4 max-md:gap-3">
+          <div
+            class="w-10 h-10 rounded-full flex shrink-0 items-center justify-center transition-colors"
+            [ngClass]="
+              item.action === 'OPEN'
+                ? 'bg-accent/20 text-accent'
+                : 'bg-text-primary/10 text-text-primary/50'
+            "
+          >
+            <svg-icon src="assets/icons/gate.svg" [applyClass]="true" class="w-5 h-5"></svg-icon>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-body-16-semibold max-md:text-body-14-medium text-text-primary">
+              {{ item.name | translate }}
+            </span>
+            <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
+              {{
+                (item.action === 'OPEN'
+                  ? 'entrances.history.openedBy'
+                  : 'entrances.history.closedBy'
+                ) | translate
+              }}
+              <span [ngClass]="item.action === 'OPEN' ? 'text-accent font-bold' : 'font-bold'">{{
+                item.user
+              }}</span>
+            </span>
+          </div>
+        </div>
+        <span
+          class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
         >
-          <svg-icon src="assets/icons/gate.svg" [applyClass]="true" class="w-5 h-5"></svg-icon>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-body-16-semibold max-md:text-body-14-medium text-text-primary">
-            Brama garażowa
-          </span>
-          <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
-            Zamknięta przez <span class="font-bold">System</span>
-          </span>
-        </div>
+          {{
+            (item.action === 'OPEN' ? 'entrances.history.openedAt' : 'entrances.history.closedAt')
+              | translate
+          }}
+          <br class="hidden max-md:block" />
+          <span class="text-body-12-regular">{{ item.time | timeFormat }}</span>
+        </span>
       </div>
-      <span
-        class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
+    } @empty {
+      <div
+        class="flex flex-col items-center justify-center h-full min-h-35 text-center text-text-primary/40 py-6"
       >
-        Zamknięto o
-        <br class="hidden max-md:block" />
-        <span class="text-body-12-regular">18:30</span>
-      </span>
-    </div>
+        <svg-icon
+          src="assets/icons/gate_history_empty.svg"
+          [applyClass]="true"
+          class="w-16 h-16 text-text-primary opacity-25 mb-2"
+        ></svg-icon>
+        <span class="text-body-14-medium">{{ 'entrances.history.noHistory' | translate }}</span>
+      </div>
+    }
   </div>
 </div>

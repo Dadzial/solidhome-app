@@ -1,177 +1,298 @@
 <div
   class="@container w-full h-87.5 lg:h-full p-4 max-md:p-4 flex flex-col bg-background-secondary rounded-3xl shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] relative overflow-hidden transition-all"
 >
-  <!-- Nagłówek harmonogramu wejść i przycisk dodawania -->
-  <div class="flex flex-row items-center justify-between mb-4 max-md:mb-3">
-    <div class="flex items-center gap-2">
-      <svg-icon
-        src="assets/icons/gate_schedule.svg"
-        [applyClass]="true"
-        class="w-8 h-8 text-accent"
-      ></svg-icon>
-      <h2
-        class="text-text-primary text-headline-h2-28-bold max-md:text-body-24-bold text-shadow-2xs"
+  <!-- Nakładka błędu — wyświetlana gdy wystąpił błąd pobierania danych -->
+  @if (errorMessage() && !hideError()) {
+    <app-error-overlay [title]="errorMessage() ?? ''" (retry)="onRetry()"></app-error-overlay>
+  }
+
+  @if (enableAddSchedule()) {
+    <!-- Przestrzeń formularza dodania reguły aktywowana przez signal 'enableAddSchedule' -->
+    <div class="flex flex-col flex-1 h-full min-h-0 animate-fade-in">
+      <div class="flex flex-row items-center justify-between mb-4 max-md:mb-3 shrink-0">
+        <h2
+          class="text-text-primary text-headline-h2-28-bold max-md:text-body-24-bold text-shadow-2xs"
+        >
+          {{ 'entrances.schedule.addRule' | translate }}
+        </h2>
+        <!-- Przycisk zamknięcia formularza -->
+        <button
+          type="button"
+          (click)="toggleAddSchedule()"
+          class="w-8 h-8 flex items-center justify-center rounded-full text-text-primary hover:text-accent hover:bg-background-tertiary transition-colors cursor-pointer"
+        >
+          <svg-icon src="assets/icons/close.svg" [applyClass]="true" class="w-9 h-9"></svg-icon>
+        </button>
+      </div>
+
+      <!-- Kontener na elementy formularza dodawania reguły -->
+      <div class="flex-1 min-h-0 flex flex-col gap-3 pr-1 overflow-y-auto rounded-scrollbar">
+        <!-- Pole tekstowe do wprowadzania nazwy reguły -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-text-primary text-body-16-medium">
+            {{ 'entrances.schedule.ruleName' | translate }}
+          </label>
+          <input
+            type="text"
+            [value]="ruleName()"
+            (input)="ruleName.set($any($event.target).value)"
+            placeholder="{{ 'entrances.schedule.ruleNamePlaceholder' | translate }}"
+            class="w-full px-4.5 py-2 bg-background-primary text-text-primary text-body-14-medium rounded-2xl focus:outline-none transition-all"
+          />
+        </div>
+
+        <!-- Wybór dni tygodnia dla reguły -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-text-primary text-body-14-medium">
+            {{ 'entrances.schedule.ruleActiveDays' | translate }}
+          </label>
+          <div class="grid grid-cols-7 gap-1.5 w-full">
+            @for (key of weekDayKeys; track $index) {
+              <button
+                type="button"
+                (click)="toggleDay($index)"
+                class="w-full py-1 flex items-center justify-center rounded-2xl text-body-12-medium transition-all cursor-pointer select-none"
+                [class.bg-accent]="isDaySelected($index)"
+                [class.text-white]="isDaySelected($index)"
+                [class.shadow-sm]="isDaySelected($index)"
+                [class.bg-background-primary]="!isDaySelected($index)"
+                [class.text-text-primary]="!isDaySelected($index)"
+                [class.opacity-60]="!isDaySelected($index)"
+                [class.hover:opacity-100]="!isDaySelected($index)"
+                [class.hover:bg-background-tertiary]="!isDaySelected($index)"
+              >
+                {{ key | translate }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Wybór godziny otwarcia i zamknięcia reguły -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-text-primary text-body-14-medium">
+              {{ 'entrances.schedule.ruleActiveDuration' | translate }}
+            </label>
+            <div class="flex items-center gap-1.5 text-body-14-medium">
+              <span class="text-accent">{{ format(start()) | timeFormat }}</span>
+              <span class="text-text-primary">{{ 'common.to' | translate }}</span>
+              <span class="text-text-primary">{{ format(end()) | timeFormat }}</span>
+              <span
+                class="text-accent text-body-12-medium bg-accent/15 px-2 py-0.5 rounded-md ml-1"
+              >
+                {{ duration() }}
+              </span>
+            </div>
+          </div>
+          <div
+            class="relative w-full h-7 flex items-center bg-background-primary px-3 rounded-2xl select-none"
+          >
+            <div
+              class="absolute inset-x-3 h-1.5 bg-background-secondary rounded-full overflow-hidden"
+            >
+              @if (end() >= start()) {
+                <div
+                  class="absolute h-full bg-accent rounded-full transition-all duration-75"
+                  [style.left.%]="(start() / 24) * 100"
+                  [style.width.%]="((end() - start()) / 24) * 100"
+                ></div>
+              } @else {
+                <div
+                  class="absolute h-full bg-accent rounded-full"
+                  [style.left.%]="(start() / 24) * 100"
+                  [style.width.%]="100 - (start() / 24) * 100"
+                ></div>
+                <div
+                  class="absolute h-full bg-accent rounded-full"
+                  [style.left.%]="0"
+                  [style.width.%]="(end() / 24) * 100"
+                ></div>
+              }
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="24"
+              step="0.25"
+              [value]="start()"
+              (input)="start.set(+$any($event.target).value)"
+              class="absolute inset-x-3 h-1.5 appearance-none bg-transparent pointer-events-none z-10 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-accent [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-background-secondary [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:hover:scale-110 [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-accent [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-background-secondary [&::-moz-range-thumb]:shadow-md [&::-moz-range-thumb]:cursor-pointer"
+            />
+
+            <input
+              type="range"
+              min="0"
+              max="24"
+              step="0.25"
+              [value]="end()"
+              (input)="end.set(+$any($event.target).value)"
+              class="absolute inset-x-3 h-1.5 appearance-none bg-transparent pointer-events-none z-20 hover:z-30 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-accent [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-background-secondary [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:hover:scale-110 [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-accent [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-background-secondary [&::-moz-range-thumb]:shadow-md [&::-moz-range-thumb]:cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <!-- Wybór wejść, dla których reguła będzie aktywna -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-text-primary text-body-16-medium">
+            {{ 'entrances.schedule.ruleActiveEntrances' | translate }}
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 w-full">
+            @for (option of entranceOptions; track option.value) {
+              <button
+                type="button"
+                (click)="toggleEntrance(option.value)"
+                class="w-full py-1.5 px-2 flex items-center justify-center rounded-xl text-body-12-medium transition-all cursor-pointer select-none truncate"
+                [class.bg-accent]="isEntranceSelected(option.value)"
+                [class.text-white]="isEntranceSelected(option.value)"
+                [class.bg-background-primary]="!isEntranceSelected(option.value)"
+                [class.text-text-primary]="!isEntranceSelected(option.value)"
+                [class.opacity-60]="!isEntranceSelected(option.value)"
+                [class.hover:opacity-100]="!isEntranceSelected(option.value)"
+              >
+                {{ option.labelKey | translate }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Przycisk zapisu reguły -->
+        <button
+          type="button"
+          (click)="saveRule()"
+          [disabled]="!canSave()"
+          [class.opacity-50]="!canSave()"
+          [class.cursor-not-allowed]="!canSave()"
+          class="mt-auto bg-accent h-8 p-2 rounded-lg text-body-14-medium text-text-primary transition-all cursor-pointer shrink-0"
+        >
+          {{ 'common.save' | translate }}
+        </button>
+      </div>
+    </div>
+  } @else {
+    <!-- Nagłówek harmonogramu wejść i przycisk dodawania -->
+    <div class="flex flex-row items-center justify-between mb-4 max-md:mb-3">
+      <div class="flex items-center gap-2">
+        <svg-icon
+          src="assets/icons/gate_schedule.svg"
+          [applyClass]="true"
+          class="w-8 h-8 text-accent"
+        ></svg-icon>
+        <h2
+          class="text-text-primary text-headline-h2-28-bold max-md:text-body-24-bold text-shadow-2xs"
+        >
+          {{ 'entrances.schedule.title' | translate }}
+        </h2>
+      </div>
+
+      <button
+        type="button"
+        (click)="toggleAddSchedule()"
+        class="bg-accent hover:bg-accent/90 h-8 p-2 rounded-lg text-body-14-medium text-text-primary transition-all active:scale-95 cursor-pointer"
       >
-        {{ 'entrances.schedule.title' | translate }}
-      </h2>
+        {{ 'common.add' | translate }}
+      </button>
     </div>
 
-    <button
-      type="button"
-      class="bg-accent hover:bg-accent/90 h-8 p-2 rounded-lg text-body-14-medium text-text-primary transition-all active:scale-95 cursor-pointer"
-    >
-      {{ 'common.add' | translate }}
-    </button>
-  </div>
-
-  <!-- Mockup listy reguł harmonogramu wejść -->
-  <div class="flex-1 min-h-0 flex flex-col gap-3 overflow-y-auto max-md:pr-1 rounded-scrollbar">
-    <!-- Aktywna reguła -->
-    <div
-      class="flex items-center justify-between h-16 px-3 max-md:px-2.5 rounded-2xl bg-background-primary transition-all"
-    >
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="flex flex-col min-w-0">
-          <div class="flex items-center gap-2">
-            <span
-              class="text-body-16-semibold max-md:text-body-14-semibold text-text-primary truncate"
-            >
-              Poranny wyjazd
-            </span>
-            <div
-              class="bg-background-secondary h-4 px-1.5 rounded-md shrink-0 inline-flex items-center justify-center"
-            >
-              <span class="text-xs font-normal text-text-primary leading-none">
-                07:00 - 07:15
-              </span>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2 text-body-12-regular text-text-primary mt-0.5">
-            <div class="flex items-center gap-1">
-              <span class="text-body-12-medium text-accent">{{
-                'common.weekdays.mon' | translate
-              }}</span>
-              <span class="text-body-12-medium text-accent">{{
-                'common.weekdays.tue' | translate
-              }}</span>
-              <span class="text-body-12-medium text-accent">{{
-                'common.weekdays.wed' | translate
-              }}</span>
-              <span class="text-body-12-medium text-accent">{{
-                'common.weekdays.thu' | translate
-              }}</span>
-              <span class="text-body-12-medium text-accent">{{
-                'common.weekdays.fri' | translate
-              }}</span>
-              <span class="text-body-12-medium text-text-primary">{{
-                'common.weekdays.sat' | translate
-              }}</span>
-              <span class="text-body-12-medium text-text-primary">{{
-                'common.weekdays.sun' | translate
-              }}</span>
-            </div>
-            <span>•</span>
-            <span class="truncate">Brama garażowa</span>
-          </div>
-        </div>
+    <!-- Lista istniejących reguł -->
+    @if (empty()) {
+      <div
+        class="flex flex-col items-center justify-center flex-1 h-full min-h-35 text-center text-text-primary/40 py-6"
+      >
+        <svg-icon
+          src="assets/icons/gate_schedule_empty.svg"
+          [applyClass]="true"
+          class="w-16 h-16 text-text-primary opacity-25 mb-2"
+        ></svg-icon>
+        <p class="text-body-14-medium">
+          {{ 'entrances.schedule.noRules' | translate }}
+        </p>
       </div>
-
-      <div class="flex items-center gap-2 shrink-0 ml-2">
-        <button
-          type="button"
-          class="w-10 h-5 rounded-full relative shadow-inner border border-accent bg-accent shrink-0 flex items-center px-0.5 transition-colors cursor-pointer"
-        >
+    } @else {
+      <div class="flex-1 min-h-0 flex flex-col gap-2 overflow-y-auto max-md:pr-1 rounded-scrollbar">
+        @for (rule of schedule(); track rule.id) {
           <div
-            class="w-3.5 h-3.5 rounded-full bg-white shadow-sm transition-transform duration-200 translate-x-5"
-          ></div>
-        </button>
+            class="flex items-center justify-between p-3 max-md:p-2.5 rounded-2xl bg-background-primary transition-all shrink-0"
+          >
+            <div class="flex items-center gap-3 min-w-0" [class.opacity-50]="!rule.active">
+              <!-- Informacje o regule -->
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="text-body-16-semibold max-md:text-body-14-semibold text-text-primary truncate"
+                  >
+                    {{ rule.name }}
+                  </span>
+                  <div
+                    class="bg-background-secondary h-4 px-1.5 rounded-md shrink-0 inline-flex items-center justify-center"
+                  >
+                    <span class="text-xs font-normal text-text-primary leading-none">
+                      {{ rule.startTime | timeFormat }} -
+                      {{ rule.endTime | timeFormat }}
+                    </span>
+                  </div>
+                </div>
 
-        <button
-          type="button"
-          class="w-8 h-8 flex items-center justify-center rounded-lg text-text-primary hover:text-text-error transition-colors cursor-pointer"
-        >
-          <svg-icon
-            src="assets/icons/delete.svg"
-            [applyClass]="true"
-            class="w-4.5 h-4.5"
-          ></svg-icon>
-        </button>
-      </div>
-    </div>
+                <div class="flex items-center gap-2 text-body-12-regular text-text-primary mt-0.5">
+                  <div class="flex items-center gap-1">
+                    @for (key of weekDayKeys; track $index) {
+                      <span
+                        class="text-body-12-medium"
+                        [class.text-accent]="rule.days.includes($index)"
+                        [class.text-text-primary]="!rule.days.includes($index)"
+                      >
+                        {{ key | translate }}
+                      </span>
+                    }
+                  </div>
+                  @if (rule.entrances && rule.entrances.length > 0) {
+                    <span>•</span>
+                    <span class="truncate">
+                      @for (entrance of rule.entrances; track entrance; let last = $last) {
+                        {{ entranceTranslations[entrance] ?? entrance | translate
+                        }}{{ last ? '' : ', ' }}
+                      }
+                    </span>
+                  }
+                </div>
+              </div>
+            </div>
 
-    <!-- Nieaktywna reguła -->
-    <div
-      class="flex items-center justify-between h-16 px-3 max-md:px-2.5 rounded-2xl bg-background-primary transition-all"
-    >
-      <div class="flex items-center gap-3 min-w-0 opacity-50">
-        <div class="flex flex-col min-w-0">
-          <div class="flex items-center gap-2">
-            <span
-              class="text-body-16-semibold max-md:text-body-14-semibold text-text-primary truncate"
-            >
-              Wieczorny powrót
-            </span>
-            <div
-              class="bg-background-secondary h-4 px-1.5 rounded-md shrink-0 inline-flex items-center justify-center"
-            >
-              <span class="text-xs font-normal text-text-primary leading-none">
-                18:00 - 18:15
-              </span>
+            <!-- Akcje: przełącznik aktywności i przycisk usunięcia -->
+            <div class="flex items-center gap-2 shrink-0 ml-2">
+              <button
+                type="button"
+                [disabled]="!isBoardOnline()"
+                (click)="toggleRuleActive(rule.id)"
+                class="w-10 h-5 rounded-full relative shadow-inner border border-divider shrink-0 flex items-center px-0.5 transition-colors"
+                [class.cursor-pointer]="isBoardOnline()"
+                [class.cursor-not-allowed]="!isBoardOnline()"
+                [class.opacity-50]="!isBoardOnline()"
+                [class.bg-accent]="rule.active"
+                [class.border-accent]="rule.active"
+                [class.bg-background-tertiary]="!rule.active"
+              >
+                <div
+                  class="w-3.5 h-3.5 rounded-full bg-white shadow-sm transition-transform duration-200"
+                  [class.translate-x-5]="rule.active"
+                  [class.translate-x-0]="!rule.active"
+                ></div>
+              </button>
+
+              <button
+                type="button"
+                (click)="deleteRule(rule.id)"
+                class="w-8 h-8 flex items-center justify-center rounded-lg text-text-primary hover:text-text-error transition-colors cursor-pointer"
+              >
+                <svg-icon
+                  src="assets/icons/delete.svg"
+                  [applyClass]="true"
+                  class="w-4.5 h-4.5"
+                ></svg-icon>
+              </button>
             </div>
           </div>
-
-          <div class="flex items-center gap-2 text-body-12-regular text-text-primary mt-0.5">
-            <div class="flex items-center gap-1">
-              <span class="text-body-12-medium text-text-primary">{{
-                'common.weekdays.mon' | translate
-              }}</span>
-              <span class="text-body-12-medium text-text-primary">{{
-                'common.weekdays.tue' | translate
-              }}</span>
-              <span class="text-body-12-medium text-text-primary">{{
-                'common.weekdays.wed' | translate
-              }}</span>
-              <span class="text-body-12-medium text-text-primary">{{
-                'common.weekdays.thu' | translate
-              }}</span>
-              <span class="text-body-12-medium text-text-primary">{{
-                'common.weekdays.fri' | translate
-              }}</span>
-              <span class="text-body-12-medium text-accent">{{
-                'common.weekdays.sat' | translate
-              }}</span>
-              <span class="text-body-12-medium text-accent">{{
-                'common.weekdays.sun' | translate
-              }}</span>
-            </div>
-            <span>•</span>
-            <span class="truncate">Brama garażowa</span>
-          </div>
-        </div>
+        }
       </div>
-
-      <div class="flex items-center gap-2 shrink-0 ml-2">
-        <button
-          type="button"
-          class="w-10 h-5 rounded-full relative shadow-inner border border-divider bg-background-tertiary shrink-0 flex items-center px-0.5 transition-colors cursor-pointer"
-        >
-          <div
-            class="w-3.5 h-3.5 rounded-full bg-white shadow-sm transition-transform duration-200 translate-x-0"
-          ></div>
-        </button>
-
-        <button
-          type="button"
-          class="w-8 h-8 flex items-center justify-center rounded-lg text-text-primary hover:text-text-error transition-colors cursor-pointer"
-        >
-          <svg-icon
-            src="assets/icons/delete.svg"
-            [applyClass]="true"
-            class="w-4.5 h-4.5"
-          ></svg-icon>
-        </button>
-      </div>
-    </div>
-  </div>
+    }
+  }
 </div>

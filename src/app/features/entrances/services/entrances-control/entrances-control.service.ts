@@ -17,7 +17,7 @@ import { EntrancesHistoryService } from '../entrances-history/entrances-history.
  * @type {Record<string, string>}
  */
 export const ENTRANCES_NAMES_TRANSLATIONS: Record<string, string> = {
-  garage_gate: 'entrances.names.garageGate'
+  garage_gate: 'entrances.names.garageGate',
 };
 
 /**

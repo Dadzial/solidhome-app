@@ -210,7 +210,8 @@
         "heavy intensity rain": "Heavy rain",
         "snow": "Snow",
         "thunderstorm": "Thunderstorm",
-        "mist": "Mist"
+        "mist": "Mist",
+        "light snow": "Light snow"
       }
     },
     "charts": {
@@ -231,10 +232,22 @@
       "empty": "No entrances available"
     },
     "schedule": {
-      "title": "Schedule"
+      "title": "Schedule",
+      "addRule": "Add rule",
+      "ruleName": "Rule name",
+      "ruleNamePlaceholder": "e.g. Morning departure",
+      "ruleActiveDays": "Active days",
+      "ruleActiveDuration": "Open duration",
+      "ruleActiveEntrances": "Selected entrances",
+      "noRules": "No defined rules"
     },
     "history": {
-      "title": "History"
+      "title": "History",
+      "openedBy": "Opened by",
+      "closedBy": "Closed by",
+      "openedAt": "Opened at",
+      "closedAt": "Closed at",
+      "noHistory": "No event history"
     }
   },
   "security": {

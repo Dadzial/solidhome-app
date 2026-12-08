@@ -210,7 +210,8 @@
         "heavy intensity rain": "Ulewny deszcz",
         "snow": "Śnieg",
         "thunderstorm": "Burza",
-        "mist": "Mgła"
+        "mist": "Mgła",
+        "light snow": "Lekki śnieg"
       }
     },
     "charts": {
@@ -231,10 +232,22 @@
       "empty": "Brak dostępnych wejść"
     },
     "schedule": {
-      "title": "Harmonogram"
+      "title": "Harmonogram",
+      "addRule": "Dodaj regułę",
+      "ruleName": "Nazwa reguły",
+      "ruleNamePlaceholder": "np. Poranny wyjazd",
+      "ruleActiveDays": "Aktywne dni",
+      "ruleActiveDuration": "Czas otwarcia",
+      "ruleActiveEntrances": "Wybrane wejścia",
+      "noRules": "Brak zdefiniowanych reguł"
     },
     "history": {
-      "title": "Historia"
+      "title": "Historia",
+      "openedBy": "Otwarta przez",
+      "closedBy": "Zamknięta przez",
+      "openedAt": "Otwarto o",
+      "closedAt": "Zamknięto o",
+      "noHistory": "Brak historii zdarzeń"
     }
   },
   "security": {
