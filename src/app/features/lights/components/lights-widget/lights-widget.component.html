@@ -176,7 +176,12 @@
         <div
           class="flex flex-col items-center justify-center h-full min-h-35 text-center text-text-primary/40 py-4"
         >
-          <span class="text-body-16-medium">{{ 'lights.widget.noHistory' | translate }}</span>
+          <svg-icon
+            src="assets/icons/light_history_empty.svg"
+            [applyClass]="true"
+            class="w-12 h-12 text-text-primary opacity-25 mb-2"
+          ></svg-icon>
+          <span class="text-body-14-medium">{{ 'lights.widget.noHistory' | translate }}</span>
         </div>
       }
     </div>
