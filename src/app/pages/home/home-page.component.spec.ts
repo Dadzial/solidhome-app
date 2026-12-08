@@ -61,6 +61,7 @@ describe('HomePageComponent', () => {
     httpMock.expectOne(`${environment.apiUrl}/lights/status/app`).flush([]);
     httpMock.expectOne(`${environment.apiUrl}/lights/history?limit=20`).flush([]);
     httpMock.expectOne(`${environment.apiUrl}/air/current`).flush(null);
+    httpMock.expectOne(`${environment.apiUrl}/entrances/status/app`).flush([]);
 
     await fixture.whenStable();
   });
