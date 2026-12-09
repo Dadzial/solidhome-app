@@ -1,6 +1,7 @@
 <div
   class="@container w-full h-87.5 lg:h-full p-4 max-md:p-4 flex flex-col bg-background-secondary rounded-3xl shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] relative overflow-hidden transition-all"
 >
+  <!-- Nagłówek widgetu -->
   <div class="flex flex-row items-center justify-between mb-4 max-md:mb-3">
     <div class="flex items-center gap-2">
       <svg-icon
@@ -9,10 +10,47 @@
         class="w-8 h-8 text-accent"
       ></svg-icon>
       <h2
-        class="text-text-primary text-headline-h2-28-bold max-md:text-body-24-bold text-shadow-2xs"
+        class="text-text-primary pt-0.5 text-headline-h2-28-bold max-md:text-body-24-bold text-shadow-2xs"
       >
-        {{ 'security.widget.title' | translate }}
+        {{ titleKey() | translate }}
       </h2>
+    </div>
+  </div>
+
+  <!-- Mockup listy czujników bezpieczeństwa -->
+  <div class="flex-1 min-h-0 flex flex-col gap-3 overflow-y-auto max-md:pr-1 rounded-scrollbar">
+    <!-- Czujnik ruchu (aktywny) -->
+    <div
+      class="flex items-center justify-between h-16 px-4 max-md:px-3 rounded-2xl bg-background-primary transition-all shrink-0"
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        <div
+          class="w-10 h-10 rounded-full bg-accent/20 text-accent flex shrink-0 items-center justify-center"
+        >
+          <svg-icon
+            src="assets/icons/motion_sensor.svg"
+            [applyClass]="true"
+            class="w-5 h-5"
+          ></svg-icon>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span
+            class="text-body-16-semibold max-md:text-body-14-semibold text-text-primary truncate"
+          >
+            Czujnik ruchu
+          </span>
+          <span class="text-body-12-regular text-accent"> Aktywny </span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="w-10 h-5 rounded-full relative shadow-inner border border-accent bg-accent shrink-0 flex items-center px-0.5 cursor-pointer transition-colors"
+      >
+        <div
+          class="w-3.5 h-3.5 rounded-full bg-white shadow-sm transition-transform duration-200 translate-x-5"
+        ></div>
+      </button>
     </div>
   </div>
 </div>

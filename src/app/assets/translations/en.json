@@ -254,6 +254,12 @@
     "pageTitle": "Security",
     "widget": {
       "title": "Security"
+    },
+    "schedule": {
+      "title": "Schedule"
+    },
+    "history": {
+      "title": "History"
     }
   }
 }

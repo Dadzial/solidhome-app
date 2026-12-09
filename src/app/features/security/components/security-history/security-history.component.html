@@ -1,0 +1,100 @@
+<div
+  class="@container w-full h-87.5 lg:h-full p-4 max-md:p-4 flex flex-col bg-background-secondary rounded-3xl shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] relative overflow-hidden transition-all"
+>
+  <!-- Nagłówek historii bezpieczeństwa i przycisk resetu -->
+  <div class="flex flex-row items-center justify-between mb-4 max-md:mb-3">
+    <div class="flex items-center gap-2">
+      <svg-icon
+        src="assets/icons/history_of_use.svg"
+        [applyClass]="true"
+        class="w-8 h-8 text-accent"
+      ></svg-icon>
+      <h2
+        class="text-text-primary pt-0.5 text-headline-h2-28-bold max-md:text-body-24-bold text-shadow-2xs"
+      >
+        {{ 'security.history.title' | translate }}
+      </h2>
+    </div>
+
+    <button
+      type="button"
+      class="flex items-center gap-2 max-md:gap-1 text-text-primary opacity-70 hover:opacity-100 hover:text-accent transition-all group cursor-pointer p-1"
+    >
+      <span class="text-body-16-medium @max-md:hidden">
+        {{ 'lights.widget.resetHistory' | translate }}
+      </span>
+      <svg-icon
+        src="assets/icons/restart.svg"
+        [applyClass]="true"
+        class="w-6 h-6 pb-0.5 group-hover:-rotate-180 transition-transform duration-500"
+      ></svg-icon>
+    </button>
+  </div>
+
+  <!-- Mockup listy historii zdarzeń bezpieczeństwa -->
+  <div class="flex-1 min-h-0 flex flex-col gap-3 overflow-y-auto max-md:pr-1 rounded-scrollbar">
+    <!-- Wpis włączenia czujnika ruchu -->
+    <div
+      class="flex items-center justify-between h-16 px-3 max-md:px-4 rounded-xl bg-background-primary transition-all shrink-0"
+    >
+      <div class="flex items-center gap-4 max-md:gap-3">
+        <div
+          class="w-10 h-10 rounded-full bg-accent/20 text-accent flex shrink-0 items-center justify-center"
+        >
+          <svg-icon
+            src="assets/icons/motion_sensor.svg"
+            [applyClass]="true"
+            class="w-5 h-5"
+          ></svg-icon>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-body-16-semibold max-md:text-body-14-medium text-text-primary">
+            Czujnik ruchu
+          </span>
+          <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
+            Włączony przez <span class="text-accent font-bold">Damian</span>
+          </span>
+        </div>
+      </div>
+      <span
+        class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
+      >
+        Włączono o
+        <br class="hidden max-md:block" />
+        <span class="text-body-12-regular">21:15</span>
+      </span>
+    </div>
+
+    <!-- Wpis wyłączenia czujnika ruchu -->
+    <div
+      class="flex items-center justify-between h-16 px-3 max-md:px-4 rounded-xl bg-background-primary transition-all shrink-0"
+    >
+      <div class="flex items-center gap-4 max-md:gap-3">
+        <div
+          class="w-10 h-10 rounded-full bg-text-primary/10 text-text-primary/50 flex shrink-0 items-center justify-center"
+        >
+          <svg-icon
+            src="assets/icons/motion_sensor.svg"
+            [applyClass]="true"
+            class="w-5 h-5"
+          ></svg-icon>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-body-16-semibold max-md:text-body-14-medium text-text-primary">
+            Czujnik ruchu
+          </span>
+          <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
+            Wyłączony przez <span class="font-bold">System</span>
+          </span>
+        </div>
+      </div>
+      <span
+        class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
+      >
+        Wyłączono o
+        <br class="hidden max-md:block" />
+        <span class="text-body-12-regular">18:05</span>
+      </span>
+    </div>
+  </div>
+</div>

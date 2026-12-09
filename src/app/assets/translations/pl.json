@@ -254,6 +254,12 @@
     "pageTitle": "Bezpieczeństwo",
     "widget": {
       "title": "Bezpieczeństwo"
+    },
+    "schedule": {
+      "title": "Harmonogram"
+    },
+    "history": {
+      "title": "Historia"
     }
   }
 }
