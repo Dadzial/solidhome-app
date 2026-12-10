@@ -260,6 +260,8 @@
       "active": "Aktywny",
       "inactive": "Nieaktywny",
       "motionDetected": "Wykryto ruch!",
+      "triggered": "Alarm wyzwolony!",
+      "monitoring": "Monitorowanie",
       "empty": "Brak dostępnych czujników"
     },
     "schedule": {

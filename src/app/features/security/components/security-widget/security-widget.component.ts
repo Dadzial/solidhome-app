@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
 import { Component, inject, input, OnInit, signal } from '@angular/core';
+import { SecuritySensor } from '@features/security/models/security.models';
 import { SecurityControlService } from '@features/security/services/security-control/security-control.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
@@ -77,5 +78,37 @@ export class SecurityWidgetComponent implements OnInit {
    */
   public onRetry(): void {
     this.securityControlService.loadSensors();
+  }
+
+  /**
+   * Zwraca ścieżkę ikony SVG odpowiednią dla danego czujnika bezpieczeństwa.
+   *
+   * @param {SecuritySensor} sensor Model czujnika bezpieczeństwa.
+   * @returns {string} Ścieżka do pliku ikony SVG.
+   */
+  public getSensorIcon(sensor: SecuritySensor): string {
+    if (sensor.id === 'motion_sensor' || sensor.type === 'motion') {
+      return 'assets/icons/motion_sensor.svg';
+    }
+    return 'assets/icons/security.svg';
+  }
+
+  /**
+   * Zwraca klucz i18n etykiety stanu dla czujników bez bezpośredniego odczytu `value`.
+   *
+   * @param {SecuritySensor} sensor Model czujnika bezpieczeństwa.
+   * @returns {string} Klucz tłumaczenia i18n.
+   */
+  public getSensorStatusKey(sensor: SecuritySensor): string {
+    if (sensor.motionDetected) {
+      return 'security.widget.motionDetected';
+    }
+    if (sensor.triggered) {
+      return 'security.widget.triggered';
+    }
+    if (sensor.controllable === false && !sensor.active) {
+      return 'security.widget.monitoring';
+    }
+    return sensor.active ? 'security.widget.active' : 'security.widget.inactive';
   }
 }

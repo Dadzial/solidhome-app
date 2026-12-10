@@ -32,20 +32,19 @@
           <div
             class="w-10 h-10 rounded-full flex shrink-0 items-center justify-center transition-colors"
             [ngClass]="
-              sensor.motionDetected
+              sensor.motionDetected || sensor.triggered
                 ? 'bg-text-error/20 text-text-error'
-                : sensor.active
+                : sensor.active || sensor.controllable === false
                   ? 'bg-accent/20 text-accent'
                   : 'bg-text-primary/10 text-text-primary/50'
             "
           >
-            <svg-icon
-              src="assets/icons/motion_sensor.svg"
-              [applyClass]="true"
-              class="w-5 h-5"
-            ></svg-icon>
+            <svg-icon [src]="getSensorIcon(sensor)" [applyClass]="true" class="w-5 h-5"></svg-icon>
           </div>
-          <div class="flex flex-col min-w-0 transition-opacity" [class.opacity-50]="!sensor.active">
+          <div
+            class="flex flex-col min-w-0 transition-opacity"
+            [class.opacity-50]="!sensor.active && sensor.controllable !== false"
+          >
             <span
               class="text-body-16-semibold max-md:text-body-14-semibold text-text-primary truncate"
             >
@@ -54,45 +53,44 @@
             <span
               class="text-body-12-regular"
               [ngClass]="
-                sensor.motionDetected
+                sensor.motionDetected || sensor.triggered
                   ? 'text-text-error font-bold'
-                  : sensor.active
+                  : sensor.active || sensor.controllable === false
                     ? 'text-accent'
                     : 'text-text-primary'
               "
             >
-              {{
-                (sensor.motionDetected
-                  ? 'security.widget.motionDetected'
-                  : sensor.active
-                    ? 'security.widget.active'
-                    : 'security.widget.inactive'
-                ) | translate
-              }}
+              @if (sensor.value !== undefined) {
+                {{ sensor.value }}{{ sensor.unit ? ' ' + sensor.unit : '' }}
+              } @else {
+                {{ getSensorStatusKey(sensor) | translate }}
+              }
             </span>
           </div>
         </div>
 
-        <button
-          type="button"
-          [disabled]="!isBoardOnline()"
-          (click)="toggleSensor(sensor.id)"
-          class="w-10 h-5 rounded-full relative shadow-inner border shrink-0 flex items-center px-0.5"
-          [class.cursor-pointer]="isBoardOnline()"
-          [class.cursor-not-allowed]="!isBoardOnline()"
-          [class.opacity-50]="!isBoardOnline()"
-          [class.transition-colors]="isLoaded()"
-          [ngClass]="
-            sensor.active ? 'border-accent bg-accent' : 'border-divider bg-background-tertiary'
-          "
-        >
-          <div
-            class="w-3.5 h-3.5 rounded-full bg-white shadow-sm"
-            [class.transition-transform]="isLoaded()"
-            [class.duration-200]="isLoaded()"
-            [ngClass]="sensor.active ? 'translate-x-5' : 'translate-x-0'"
-          ></div>
-        </button>
+        @if (sensor.controllable !== false) {
+          <button
+            type="button"
+            [disabled]="!isBoardOnline()"
+            (click)="toggleSensor(sensor.id)"
+            class="w-10 h-5 rounded-full relative shadow-inner border shrink-0 flex items-center px-0.5"
+            [class.cursor-pointer]="isBoardOnline()"
+            [class.cursor-not-allowed]="!isBoardOnline()"
+            [class.opacity-50]="!isBoardOnline()"
+            [class.transition-colors]="isLoaded()"
+            [ngClass]="
+              sensor.active ? 'border-accent bg-accent' : 'border-divider bg-background-tertiary'
+            "
+          >
+            <div
+              class="w-3.5 h-3.5 rounded-full bg-white shadow-sm"
+              [class.transition-transform]="isLoaded()"
+              [class.duration-200]="isLoaded()"
+              [ngClass]="sensor.active ? 'translate-x-5' : 'translate-x-0'"
+            ></div>
+          </button>
+        }
       </div>
     } @empty {
       <div

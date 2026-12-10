@@ -72,12 +72,7 @@ export class SecurityControlService {
   public loadSensors(): void {
     this.getStatus().subscribe({
       next: (items) => {
-        const mapped: SecuritySensor[] = items.map((item) => ({
-          id: item.name,
-          name: SECURITY_NAMES_TRANSLATIONS[item.name] || item.name,
-          active: item.state === 1,
-          motionDetected: item.motionState === 1,
-        }));
+        const mapped: SecuritySensor[] = items.map((item) => this.mapSensorToView(item));
         this.sensors.set(mapped);
         this.errorMessage.set(null);
       },
@@ -101,7 +96,7 @@ export class SecurityControlService {
 
     const previousSensors = this.sensors();
     const target = previousSensors.find((s) => s.id === id);
-    if (!target) {
+    if (!target || target.controllable === false) {
       return;
     }
 
@@ -109,7 +104,12 @@ export class SecurityControlService {
     this.sensors.update((sensors) =>
       sensors.map((s) =>
         s.id === id
-          ? { ...s, active: newState, motionDetected: newState ? s.motionDetected : false }
+          ? {
+              ...s,
+              active: newState,
+              motionDetected: newState ? s.motionDetected : false,
+              triggered: newState ? s.triggered : false,
+            }
           : s,
       ),
     );
@@ -165,11 +165,22 @@ export class SecurityControlService {
             sensor.id === event.name
               ? {
                   ...sensor,
-                  active: Boolean(event.state),
+                  active: this.isStateActive(event.state),
                   motionDetected:
                     event.motionState !== undefined
-                      ? Boolean(event.motionState)
+                      ? event.motionState === 1
                       : sensor.motionDetected,
+                  triggered:
+                    event.triggered !== undefined
+                      ? this.isFlagTriggered(event.triggered)
+                      : event.motionState !== undefined
+                        ? event.motionState === 1
+                        : sensor.triggered,
+                  value: event.value !== undefined ? event.value : sensor.value,
+                  unit: event.unit !== undefined ? event.unit : sensor.unit,
+                  type: event.type !== undefined ? event.type : sensor.type,
+                  controllable:
+                    event.controllable !== undefined ? event.controllable : sensor.controllable,
                 }
               : sensor,
           ),
@@ -191,5 +202,59 @@ export class SecurityControlService {
         this.errorMessage.set(errorKey);
       }
     });
+  }
+
+  /**
+   * Mapuje pojedynczy rekord czujnika z API na model widoku `SecuritySensor`.
+   *
+   * @param {SecuritySensorItem} item Dane czujnika zwrócone przez API.
+   * @returns {SecuritySensor} Zmapowany model widoku czujnika.
+   */
+  private mapSensorToView(item: SecuritySensorItem): SecuritySensor {
+    const motionDetected = item.motionState === 1;
+    const sensor: SecuritySensor = {
+      id: item.name,
+      name: SECURITY_NAMES_TRANSLATIONS[item.name] || item.name,
+      active: this.isStateActive(item.state),
+      motionDetected,
+    };
+
+    if (item.triggered !== undefined) {
+      sensor.triggered = this.isFlagTriggered(item.triggered);
+    }
+    if (item.type !== undefined) {
+      sensor.type = item.type;
+    }
+    if (item.value !== undefined) {
+      sensor.value = item.value;
+    }
+    if (item.unit !== undefined) {
+      sensor.unit = item.unit;
+    }
+    if (item.controllable !== undefined) {
+      sensor.controllable = item.controllable;
+    }
+
+    return sensor;
+  }
+
+  /**
+   * Określa, czy wartość `state` z API oznacza stan aktywny czujnika.
+   *
+   * @param {0 | 1 | number | string} state Wartość stanu z API lub SSE.
+   * @returns {boolean} `true` dla stanu aktywnego (`1`, `'on'`, `'active'`).
+   */
+  private isStateActive(state: 0 | 1 | number | string): boolean {
+    return state === 1 || state === 'on' || state === 'active';
+  }
+
+  /**
+   * Określa, czy flaga wyzwolenia alertu jest aktywna.
+   *
+   * @param {0 | 1 | boolean} flag Flaga alarmu z API lub SSE.
+   * @returns {boolean} `true`, gdy alert został wyzwolony.
+   */
+  private isFlagTriggered(flag: 0 | 1 | boolean): boolean {
+    return flag === 1 || flag === true;
   }
 }

@@ -6,12 +6,22 @@
  * @property name Czytelna nazwa lub klucz i18n czujnika wyświetlana w widoku.
  * @property active Flaga określająca stan aktywności czujnika (`true` — włączony, `false` — wyłączony).
  * @property motionDetected Flaga określająca wykrycie ruchu (`true` — wykryto ruch, `false` — brak ruchu).
+ * @property type Opcjonalny typ elementu bezpieczeństwa (np. `'motion'`, `'smoke'`, `'contact'`).
+ * @property triggered Opcjonalna ogólna flaga wyzwolenia alertu/alarmu.
+ * @property value Opcjonalna wartość pomiaru lub stanu dla czujników niebinarnych (np. stężenie dymu, status tekstowy).
+ * @property unit Opcjonalna jednostka pomiaru dla pola `value` (np. `'ppm'`, `'%'`).
+ * @property controllable Czy element posiada przełącznik ON/OFF sterowany z aplikacji (domyślnie `true`).
  */
 export interface SecuritySensor {
   id: string;
   name: string;
   active: boolean;
   motionDetected: boolean;
+  type?: string;
+  triggered?: boolean;
+  value?: number | string;
+  unit?: string;
+  controllable?: boolean;
 }
 
 /**
@@ -20,15 +30,25 @@ export interface SecuritySensor {
  * @interface SecuritySensorItem
  * @property _id Opcjonalny unikalny identyfikator czujnika w bazie danych MongoDB.
  * @property name Nazwa/klucz czujnika w systemie (np. `'motion_sensor'`).
- * @property state Stan aktywności zwracany przez API: `1` — włączony, `0` — wyłączony.
+ * @property state Stan aktywności zwracany przez API (`1` — włączony, `0` — wyłączony; wspiera też inne wartości dla nowych czujników).
  * @property motionState Opcjonalny stan detekcji ruchu zwracany przez API: `1` — ruch wykryty, `0` — brak ruchu.
+ * @property type Opcjonalny typ czujnika (np. `'motion'`, `'smoke'`, `'contact'`).
+ * @property triggered Opcjonalna ogólna flaga alarmu/wyzwolenia (`1`/`true` lub `0`/`false`).
+ * @property value Opcjonalny odczyt liczbowy lub tekstowy czujnika niebinarnego.
+ * @property unit Opcjonalna jednostka odczytu `value`.
+ * @property controllable Czy element może być przełączany z poziomu aplikacji (domyślnie `true`).
  * @property updatedAt Opcjonalna data i godzina ostatniej zmiany stanu (format ISO 8601).
  */
 export interface SecuritySensorItem {
   _id?: string;
   name: string;
-  state: 0 | 1;
+  state: 0 | 1 | number | string;
   motionState?: 0 | 1;
+  type?: string;
+  triggered?: 0 | 1 | boolean;
+  value?: number | string;
+  unit?: string;
+  controllable?: boolean;
   updatedAt?: string;
 }
 
@@ -37,13 +57,23 @@ export interface SecuritySensorItem {
  *
  * @interface SecurityUpdatedEvent
  * @property name Nazwa czujnika, którego stan uległ zmianie.
- * @property state Stan aktywności zwracany przez API: `1` — włączony, `0` — wyłączony.
+ * @property state Stan aktywności zwracany przez API (`1` — włączony, `0` — wyłączony lub wartość niestandardowa).
  * @property motionState Opcjonalny stan detekcji ruchu: `1` — ruch wykryty, `0` — brak ruchu.
+ * @property type Opcjonalny typ czujnika.
+ * @property triggered Opcjonalna ogólna flaga alarmu/wyzwolenia.
+ * @property value Opcjonalna wartość odczytu czujnika niebinarnego.
+ * @property unit Opcjonalna jednostka odczytu `value`.
+ * @property controllable Czy element może być przełączany z poziomu aplikacji.
  */
 export interface SecurityUpdatedEvent {
   name: string;
-  state: 0 | 1;
+  state: 0 | 1 | number | string;
   motionState?: 0 | 1;
+  type?: string;
+  triggered?: 0 | 1 | boolean;
+  value?: number | string;
+  unit?: string;
+  controllable?: boolean;
 }
 
 /**

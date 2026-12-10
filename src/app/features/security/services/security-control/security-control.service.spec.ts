@@ -170,4 +170,48 @@ describe('SecurityControlService', () => {
     sseDisconnectSubject.next();
     expect(service.errorMessage()).toBeTruthy();
   });
+
+  it('should support extensible non-0/1 and read-only sensors', () => {
+    apiServiceMock.get.mockReturnValue(
+      of([
+        {
+          name: 'smoke_sensor',
+          state: 'active',
+          type: 'smoke',
+          value: 42,
+          unit: 'ppm',
+          triggered: true,
+          controllable: false,
+        },
+      ]),
+    );
+
+    service.loadSensors();
+
+    expect(service.sensors()[0]).toEqual({
+      id: 'smoke_sensor',
+      name: 'smoke_sensor',
+      active: true,
+      motionDetected: false,
+      triggered: true,
+      type: 'smoke',
+      value: 42,
+      unit: 'ppm',
+      controllable: false,
+    });
+
+    service.toggleSensor('smoke_sensor');
+    expect(apiServiceMock.post).not.toHaveBeenCalled();
+
+    sseUpdatedSubject.next({
+      name: 'smoke_sensor',
+      state: 'inactive',
+      value: 10,
+      triggered: false,
+    });
+
+    expect(service.sensors()[0].active).toBe(false);
+    expect(service.sensors()[0].value).toBe(10);
+    expect(service.sensors()[0].triggered).toBe(false);
+  });
 });

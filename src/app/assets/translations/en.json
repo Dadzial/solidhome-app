@@ -260,6 +260,8 @@
       "active": "Active",
       "inactive": "Inactive",
       "motionDetected": "Motion detected!",
+      "triggered": "Triggered!",
+      "monitoring": "Monitoring",
       "empty": "No sensors available"
     },
     "schedule": {

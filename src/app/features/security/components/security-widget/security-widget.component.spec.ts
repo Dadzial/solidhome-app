@@ -81,4 +81,24 @@ describe('SecurityWidgetComponent', () => {
 
     expect(toggleSpy).not.toHaveBeenCalled();
   });
+
+  it('should render extensible read-only sensor with value, fallback icon, and no toggle button', () => {
+    const readOnlySensor: SecuritySensor = {
+      id: 'smoke_sensor',
+      name: 'Smoke sensor',
+      active: true,
+      motionDetected: false,
+      type: 'smoke',
+      value: 42,
+      unit: 'ppm',
+      triggered: true,
+      controllable: false,
+    };
+    securityControlService.sensors.set([readOnlySensor]);
+    fixture.detectChanges();
+
+    expect(component.getSensorIcon(readOnlySensor)).toBe('assets/icons/security.svg');
+    expect(fixture.nativeElement.textContent).toContain('42 ppm');
+    expect(fixture.nativeElement.querySelector('button')).toBeNull();
+  });
 });
