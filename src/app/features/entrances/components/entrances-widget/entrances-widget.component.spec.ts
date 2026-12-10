@@ -173,5 +173,17 @@ describe('EntrancesWidgetComponent', () => {
 
       expect(loadSpy).toHaveBeenCalled();
     });
+
+    it('should return door icon for door entrances and gate icon for gates', () => {
+      expect(component.getEntranceIcon({ id: 'front_door', name: 'Front door', open: false })).toBe(
+        'assets/icons/door.svg',
+      );
+      expect(
+        component.getEntranceIcon({ id: 'custom', name: 'Custom', open: false, type: 'door' }),
+      ).toBe('assets/icons/door.svg');
+      expect(
+        component.getEntranceIcon({ id: 'garage_gate', name: 'Garage gate', open: false }),
+      ).toBe('assets/icons/garage_gate.svg');
+    });
   });
 });

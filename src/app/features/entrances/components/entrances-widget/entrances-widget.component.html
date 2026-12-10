@@ -35,7 +35,11 @@
               entrance.open ? 'bg-accent/20 text-accent' : 'bg-text-primary/10 text-text-primary/50'
             "
           >
-            <svg-icon src="assets/icons/gate.svg" [applyClass]="true" class="w-5 h-5"></svg-icon>
+            <svg-icon
+              [src]="getEntranceIcon(entrance)"
+              [applyClass]="true"
+              class="w-5 h-5"
+            ></svg-icon>
           </div>
           <div class="flex flex-col min-w-0 transition-opacity" [class.opacity-50]="!entrance.open">
             <span

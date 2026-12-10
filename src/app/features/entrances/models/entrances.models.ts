@@ -5,11 +5,13 @@
  * @property id Unikalny identyfikator wejścia (np. `'garage_gate'`).
  * @property name Czytelna nazwa lub klucz i18n wejścia wyświetlana w widoku.
  * @property open Flaga określająca aktualny stan wejścia (`true` — otwarte, `false` — zamknięte).
+ * @property type Opcjonalny typ wejścia (`'gate'` — brama, `'door'` — drzwi).
  */
 export interface Entrance {
   id: string;
   name: string;
   open: boolean;
+  type?: 'gate' | 'door' | string;
 }
 
 /**

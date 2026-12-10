@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { NgClass } from '@angular/common';
 import { ErrorOverlayComponent } from '@shared/components/error-overlay/error-overlay.component';
+import { Entrance } from '@features/entrances/models/entrances.models';
 import { EntrancesControlService } from '@features/entrances/services/entrances-control/entrances-control.service';
 
 /**
@@ -83,5 +84,18 @@ export class EntrancesWidgetComponent implements OnInit {
    */
   public onRetry(): void {
     this.entrancesControlService.loadEntrances();
+  }
+
+  /**
+   * Zwraca ścieżkę ikony SVG odpowiednią dla typu wejścia (drzwi lub brama).
+   *
+   * @param {Entrance} entrance Model wejścia.
+   * @returns {string} Ścieżka do pliku ikony SVG.
+   */
+  public getEntranceIcon(entrance: Entrance): string {
+    if (entrance.type === 'door' || entrance.id.includes('door')) {
+      return 'assets/icons/door.svg';
+    }
+    return 'assets/icons/garage_gate.svg';
   }
 }
