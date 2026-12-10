@@ -6,11 +6,17 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { SvgIconRegistryService } from 'angular-svg-icon';
 import { SecurityPageComponent } from './security-page.component';
 import { of } from 'rxjs';
+import { SecurityControlService } from '@features/security/services/security-control/security-control.service';
+import { SecurityScheduleService } from '@features/security/services/security-schedule/security-schedule.service';
+import { SecurityHistoryService } from '@features/security/services/security-history/security-history.service';
 
 describe('SecurityPageComponent', () => {
   let component: SecurityPageComponent;
   let fixture: ComponentFixture<SecurityPageComponent>;
   let httpMock: HttpTestingController;
+  let controlService: SecurityControlService;
+  let scheduleService: SecurityScheduleService;
+  let historyService: SecurityHistoryService;
 
   const mockMatchMedia = (matches: boolean) => {
     Object.defineProperty(window, 'matchMedia', {
@@ -48,8 +54,15 @@ describe('SecurityPageComponent', () => {
     }).compileComponents();
 
     httpMock = TestBed.inject(HttpTestingController);
+    controlService = TestBed.inject(SecurityControlService);
+    scheduleService = TestBed.inject(SecurityScheduleService);
+    historyService = TestBed.inject(SecurityHistoryService);
+
     fixture = TestBed.createComponent(SecurityPageComponent);
     component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    httpMock.match((req) => req.url.includes('/api/security/')).forEach((req) => req.flush([]));
     await fixture.whenStable();
   });
 
@@ -60,5 +73,31 @@ describe('SecurityPageComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show page-level error overlay when all 3 modules fail', () => {
+    expect(component.allFailed()).toBe(false);
+    expect(fixture.nativeElement.querySelector('[data-testid="page-error-overlay"]')).toBeNull();
+
+    controlService.errorMessage.set('apiErrors.network');
+    scheduleService.errorMessage.set('apiErrors.network');
+    historyService.errorMessage.set('apiErrors.network');
+    fixture.detectChanges();
+
+    expect(component.allFailed()).toBe(true);
+    expect(component.globalErrorMessage()).toBe('apiErrors.network');
+    expect(fixture.nativeElement.querySelector('[data-testid="page-error-overlay"]')).toBeTruthy();
+  });
+
+  it('should call loadSensors, loadRules, and loadHistory(30) on retryAll', () => {
+    const loadSensorsSpy = vi.spyOn(controlService, 'loadSensors').mockImplementation(() => {});
+    const loadRulesSpy = vi.spyOn(scheduleService, 'loadRules').mockImplementation(() => {});
+    const loadHistorySpy = vi.spyOn(historyService, 'loadHistory').mockImplementation(() => {});
+
+    component.retryAll();
+
+    expect(loadSensorsSpy).toHaveBeenCalled();
+    expect(loadRulesSpy).toHaveBeenCalled();
+    expect(loadHistorySpy).toHaveBeenCalledWith(30);
   });
 });

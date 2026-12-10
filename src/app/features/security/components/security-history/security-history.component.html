@@ -1,6 +1,11 @@
 <div
   class="@container w-full h-87.5 lg:h-full p-4 max-md:p-4 flex flex-col bg-background-secondary rounded-3xl shadow-[0_35px_60px_-15px_rgba(0,0,0,0.3)] relative overflow-hidden transition-all"
 >
+  <!-- Nakładka błędu — wyświetlana gdy wystąpił błąd pobierania historii -->
+  @if (errorMessage() && !hideError()) {
+    <app-error-overlay [title]="errorMessage() ?? ''" (retry)="onRetry()"></app-error-overlay>
+  }
+
   <!-- Nagłówek historii bezpieczeństwa i przycisk resetu -->
   <div class="flex flex-row items-center justify-between mb-4 max-md:mb-3">
     <div class="flex items-center gap-2">
@@ -18,7 +23,9 @@
 
     <button
       type="button"
-      class="flex items-center gap-2 max-md:gap-1 text-text-primary opacity-70 hover:opacity-100 hover:text-accent transition-all group cursor-pointer p-1"
+      (click)="clearHistory()"
+      [disabled]="history().length === 0"
+      class="flex items-center gap-2 max-md:gap-1 text-text-primary opacity-70 hover:opacity-100 hover:text-accent transition-all group cursor-pointer disabled:opacity-70 disabled:pointer-events-none p-1"
     >
       <span class="text-body-16-medium @max-md:hidden">
         {{ 'lights.widget.resetHistory' | translate }}
@@ -31,70 +38,66 @@
     </button>
   </div>
 
-  <!-- Mockup listy historii zdarzeń bezpieczeństwa -->
+  <!-- Lista historii zdarzeń bezpieczeństwa -->
   <div class="flex-1 min-h-0 flex flex-col gap-3 overflow-y-auto max-md:pr-1 rounded-scrollbar">
-    <!-- Wpis włączenia czujnika ruchu -->
-    <div
-      class="flex items-center justify-between h-16 px-3 max-md:px-4 rounded-xl bg-background-primary transition-all shrink-0"
-    >
-      <div class="flex items-center gap-4 max-md:gap-3">
-        <div
-          class="w-10 h-10 rounded-full bg-accent/20 text-accent flex shrink-0 items-center justify-center"
-        >
-          <svg-icon
-            src="assets/icons/motion_sensor.svg"
-            [applyClass]="true"
-            class="w-5 h-5"
-          ></svg-icon>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-body-16-semibold max-md:text-body-14-medium text-text-primary">
-            Czujnik ruchu
-          </span>
-          <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
-            Włączony przez <span class="text-accent font-bold">Damian</span>
-          </span>
-        </div>
-      </div>
-      <span
-        class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
+    @for (item of history(); track item.id) {
+      <div
+        class="flex items-center justify-between h-16 px-3 max-md:px-4 rounded-xl bg-background-primary transition-all shrink-0"
       >
-        Włączono o
-        <br class="hidden max-md:block" />
-        <span class="text-body-12-regular">21:15</span>
-      </span>
-    </div>
-
-    <!-- Wpis wyłączenia czujnika ruchu -->
-    <div
-      class="flex items-center justify-between h-16 px-3 max-md:px-4 rounded-xl bg-background-primary transition-all shrink-0"
-    >
-      <div class="flex items-center gap-4 max-md:gap-3">
-        <div
-          class="w-10 h-10 rounded-full bg-text-primary/10 text-text-primary/50 flex shrink-0 items-center justify-center"
+        <div class="flex items-center gap-4 max-md:gap-3">
+          <div
+            class="w-10 h-10 rounded-full flex shrink-0 items-center justify-center transition-colors"
+            [ngClass]="
+              item.action === 'ON'
+                ? 'bg-accent/20 text-accent'
+                : 'bg-text-primary/10 text-text-primary/50'
+            "
+          >
+            <svg-icon
+              src="assets/icons/motion_sensor.svg"
+              [applyClass]="true"
+              class="w-5 h-5"
+            ></svg-icon>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-body-16-semibold max-md:text-body-14-medium text-text-primary">
+              {{ item.name | translate }}
+            </span>
+            <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
+              {{
+                (item.action === 'ON'
+                  ? 'security.history.enabledBy'
+                  : 'security.history.disabledBy'
+                ) | translate
+              }}
+              <span [ngClass]="item.action === 'ON' ? 'text-accent font-bold' : 'font-bold'">{{
+                item.user
+              }}</span>
+            </span>
+          </div>
+        </div>
+        <span
+          class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
         >
-          <svg-icon
-            src="assets/icons/motion_sensor.svg"
-            [applyClass]="true"
-            class="w-5 h-5"
-          ></svg-icon>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-body-16-semibold max-md:text-body-14-medium text-text-primary">
-            Czujnik ruchu
-          </span>
-          <span class="text-body-14-medium max-md:text-body-12-regular text-text-primary">
-            Wyłączony przez <span class="font-bold">System</span>
-          </span>
-        </div>
+          {{
+            (item.action === 'ON' ? 'security.history.enabledAt' : 'security.history.disabledAt')
+              | translate
+          }}
+          <br class="hidden max-md:block" />
+          <span class="text-body-12-regular">{{ item.time | timeFormat }}</span>
+        </span>
       </div>
-      <span
-        class="text-body-12-regular pt-0.5 max-md:text-body-10-medium text-text-primary text-right shrink-0"
+    } @empty {
+      <div
+        class="flex flex-col items-center justify-center h-full min-h-35 text-center text-text-primary opacity-70 py-6"
       >
-        Wyłączono o
-        <br class="hidden max-md:block" />
-        <span class="text-body-12-regular">18:05</span>
-      </span>
-    </div>
+        <svg-icon
+          src="assets/icons/gate_history_empty.svg"
+          [applyClass]="true"
+          class="w-16 h-16 text-text-primary mb-2"
+        ></svg-icon>
+        <span class="text-body-14-medium">{{ 'security.history.noHistory' | translate }}</span>
+      </div>
+    }
   </div>
 </div>

@@ -252,14 +252,33 @@
   },
   "security": {
     "pageTitle": "Security",
+    "names": {
+      "motionSensor": "Motion sensor"
+    },
     "widget": {
-      "title": "Security"
+      "title": "Security",
+      "active": "Active",
+      "inactive": "Inactive",
+      "motionDetected": "Motion detected!",
+      "empty": "No sensors available"
     },
     "schedule": {
-      "title": "Schedule"
+      "title": "Schedule",
+      "addRule": "Add rule",
+      "ruleName": "Rule name",
+      "ruleNamePlaceholder": "e.g. Night protection",
+      "ruleActiveDays": "Active days",
+      "ruleActiveDuration": "Active duration",
+      "ruleActiveSensors": "Selected sensors",
+      "noRules": "No defined rules"
     },
     "history": {
-      "title": "History"
+      "title": "History",
+      "enabledBy": "Enabled by",
+      "disabledBy": "Disabled by",
+      "enabledAt": "Enabled at",
+      "disabledAt": "Disabled at",
+      "noHistory": "No event history"
     }
   }
 }

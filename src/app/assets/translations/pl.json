@@ -252,14 +252,33 @@
   },
   "security": {
     "pageTitle": "Bezpieczeństwo",
+    "names": {
+      "motionSensor": "Czujnik ruchu"
+    },
     "widget": {
-      "title": "Bezpieczeństwo"
+      "title": "Bezpieczeństwo",
+      "active": "Aktywny",
+      "inactive": "Nieaktywny",
+      "motionDetected": "Wykryto ruch!",
+      "empty": "Brak dostępnych czujników"
     },
     "schedule": {
-      "title": "Harmonogram"
+      "title": "Harmonogram",
+      "addRule": "Dodaj regułę",
+      "ruleName": "Nazwa reguły",
+      "ruleNamePlaceholder": "np. Ochrona nocna",
+      "ruleActiveDays": "Aktywne dni",
+      "ruleActiveDuration": "Czas aktywności",
+      "ruleActiveSensors": "Wybrane czujniki",
+      "noRules": "Brak zdefiniowanych reguł"
     },
     "history": {
-      "title": "Historia"
+      "title": "Historia",
+      "enabledBy": "Włączony przez",
+      "disabledBy": "Wyłączony przez",
+      "enabledAt": "Włączono o",
+      "disabledAt": "Wyłączono o",
+      "noHistory": "Brak historii zdarzeń"
     }
   }
 }
