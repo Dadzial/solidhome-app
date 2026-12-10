@@ -130,13 +130,12 @@ describe('LightsWidgetComponent', () => {
     it('should click light button in SVG template to toggle light', () => {
       const toggleSpy = vi.spyOn(component, 'toggleLight');
       const lightButton = fixture.nativeElement.querySelector(
-        'svg foreignObject button',
-      ) as HTMLButtonElement;
+        'svg g[role="button"]',
+      ) as SVGGElement;
 
-      if (lightButton) {
-        lightButton.click();
-        expect(toggleSpy).toHaveBeenCalled();
-      }
+      expect(lightButton).toBeTruthy();
+      lightButton.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      expect(toggleSpy).toHaveBeenCalled();
     });
 
     it('should call clearHistory when clear button is clicked in template', () => {
