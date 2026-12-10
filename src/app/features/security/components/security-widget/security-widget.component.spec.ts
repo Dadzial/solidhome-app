@@ -93,12 +93,14 @@ describe('SecurityWidgetComponent', () => {
       unit: 'ppm',
       triggered: true,
       controllable: false,
+      room: 'lights.widget.rooms.garage',
     };
     securityControlService.sensors.set([readOnlySensor]);
     fixture.detectChanges();
 
     expect(component.getSensorIcon(readOnlySensor)).toBe('assets/icons/security.svg');
     expect(fixture.nativeElement.textContent).toContain('42 ppm');
+    expect(fixture.nativeElement.textContent).toContain('lights.widget.rooms.garage •');
     expect(fixture.nativeElement.querySelector('button')).toBeNull();
   });
 });

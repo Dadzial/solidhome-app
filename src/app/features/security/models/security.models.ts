@@ -11,6 +11,7 @@
  * @property value Opcjonalna wartość pomiaru lub stanu dla czujników niebinarnych (np. stężenie dymu, status tekstowy).
  * @property unit Opcjonalna jednostka pomiaru dla pola `value` (np. `'ppm'`, `'%'`).
  * @property controllable Czy element posiada przełącznik ON/OFF sterowany z aplikacji (domyślnie `true`).
+ * @property room Opcjonalna nazwa/klucz i18n pomieszczenia, w którym znajduje się czujnik.
  */
 export interface SecuritySensor {
   id: string;
@@ -22,6 +23,7 @@ export interface SecuritySensor {
   value?: number | string;
   unit?: string;
   controllable?: boolean;
+  room?: string;
 }
 
 /**
@@ -37,6 +39,7 @@ export interface SecuritySensor {
  * @property value Opcjonalny odczyt liczbowy lub tekstowy czujnika niebinarnego.
  * @property unit Opcjonalna jednostka odczytu `value`.
  * @property controllable Czy element może być przełączany z poziomu aplikacji (domyślnie `true`).
+ * @property room Opcjonalna nazwa/klucz pomieszczenia z API (np. `'garage'`).
  * @property updatedAt Opcjonalna data i godzina ostatniej zmiany stanu (format ISO 8601).
  */
 export interface SecuritySensorItem {
@@ -49,6 +52,7 @@ export interface SecuritySensorItem {
   value?: number | string;
   unit?: string;
   controllable?: boolean;
+  room?: string;
   updatedAt?: string;
 }
 
@@ -64,6 +68,7 @@ export interface SecuritySensorItem {
  * @property value Opcjonalna wartość odczytu czujnika niebinarnego.
  * @property unit Opcjonalna jednostka odczytu `value`.
  * @property controllable Czy element może być przełączany z poziomu aplikacji.
+ * @property room Opcjonalna nazwa/klucz pomieszczenia z API.
  */
 export interface SecurityUpdatedEvent {
   name: string;
@@ -74,6 +79,7 @@ export interface SecurityUpdatedEvent {
   value?: number | string;
   unit?: string;
   controllable?: boolean;
+  room?: string;
 }
 
 /**

@@ -182,6 +182,7 @@ describe('SecurityControlService', () => {
           unit: 'ppm',
           triggered: true,
           controllable: false,
+          room: 'garage',
         },
       ]),
     );
@@ -198,6 +199,7 @@ describe('SecurityControlService', () => {
       value: 42,
       unit: 'ppm',
       controllable: false,
+      room: 'lights.widget.rooms.garage',
     });
 
     service.toggleSensor('smoke_sensor');

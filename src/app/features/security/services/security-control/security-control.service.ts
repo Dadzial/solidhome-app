@@ -9,6 +9,7 @@ import {
 } from '@features/security/models/security.models';
 import { SseService } from '@core/services/sse/sse.service';
 import { HardwareStatusService } from '@core/services/hardware-status/hardware-status.service';
+import { ROOMS_NAMES_TRANSLATIONS } from '@features/lights/services/lights-history/lights-history.service';
 import { SecurityHistoryService } from '../security-history/security-history.service';
 
 /**
@@ -181,6 +182,10 @@ export class SecurityControlService {
                   type: event.type !== undefined ? event.type : sensor.type,
                   controllable:
                     event.controllable !== undefined ? event.controllable : sensor.controllable,
+                  room:
+                    event.room !== undefined
+                      ? ROOMS_NAMES_TRANSLATIONS[event.room] || event.room
+                      : sensor.room,
                 }
               : sensor,
           ),
@@ -233,6 +238,9 @@ export class SecurityControlService {
     }
     if (item.controllable !== undefined) {
       sensor.controllable = item.controllable;
+    }
+    if (item.room !== undefined) {
+      sensor.room = ROOMS_NAMES_TRANSLATIONS[item.room] || item.room;
     }
 
     return sensor;

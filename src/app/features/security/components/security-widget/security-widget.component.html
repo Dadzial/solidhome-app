@@ -50,21 +50,25 @@
             >
               {{ sensor.name | translate }}
             </span>
-            <span
-              class="text-body-12-regular"
-              [ngClass]="
-                sensor.motionDetected || sensor.triggered
-                  ? 'text-text-error font-bold'
-                  : sensor.active || sensor.controllable === false
-                    ? 'text-accent'
-                    : 'text-text-primary'
-              "
-            >
-              @if (sensor.value !== undefined) {
-                {{ sensor.value }}{{ sensor.unit ? ' ' + sensor.unit : '' }}
-              } @else {
-                {{ getSensorStatusKey(sensor) | translate }}
+            <span class="text-body-12-regular">
+              @if (sensor.room) {
+                <span class="text-text-primary">{{ sensor.room | translate }} • </span>
               }
+              <span
+                [ngClass]="
+                  sensor.motionDetected || sensor.triggered
+                    ? 'text-text-error font-bold'
+                    : sensor.active || sensor.controllable === false
+                      ? 'text-accent'
+                      : 'text-text-primary'
+                "
+              >
+                @if (sensor.value !== undefined) {
+                  {{ sensor.value }}{{ sensor.unit ? ' ' + sensor.unit : '' }}
+                } @else {
+                  {{ getSensorStatusKey(sensor) | translate }}
+                }
+              </span>
             </span>
           </div>
         </div>
